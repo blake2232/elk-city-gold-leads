@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Elk City Gold Leads: ranked placer-gold target reaches, lidar chips, terrace/bench patches, MRDS gold sites, South Fork Clearwater rules and district history for the Elk City area, Idaho County, Idaho. Desk research only.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<title>Elk City Gold Leads</title>
+</head>
+<body>
+<div id="map"></div>
+
+<header id="top">
+  <div class="search">
+    <svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search mines, creeks, districts, targets…" autocomplete="off" enterkeyhint="search" aria-label="Search sites">
+    <button id="qclear" class="x" aria-label="Clear" hidden>✕</button>
+  </div>
+</header>
+
+<div id="fabs">
+  <button id="btn-base" class="fab" aria-label="Change basemap"><svg viewBox="0 0 24 24" class="ico"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span id="base-name">Dark</span></button>
+  <button id="btn-locate" class="fab" aria-label="Show my location"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
+</div>
+
+<section id="sheet" class="hide" aria-live="polite">
+  <div id="grab" role="button" aria-label="Resize panel"><i></i></div>
+  <div id="sheet-body"></div>
+</section>
+
+<nav id="nav">
+  <button data-tab="map" class="on"><svg viewBox="0 0 24 24" class="ico"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
+  <button data-tab="leads"><svg viewBox="0 0 24 24" class="ico"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>Targets</button>
+  <button data-tab="layers"><svg viewBox="0 0 24 24" class="ico"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5"/></svg>Layers</button>
+  <button data-tab="history"><svg viewBox="0 0 24 24" class="ico"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6V5Z"/></svg>History</button>
+  <button data-tab="rules"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Rules</button>
+</nav>
+
+<div id="lb" hidden><img alt="Lidar chip enlarged"></div>
+<div id="intro" hidden>
+  <div class="card">
+    <h2>🪙 Elk City Gold Leads</h2>
+    <p>A field map of <b>desk research</b> on gold around Elk City, Idaho County, Idaho: ranked placer (alluvial) target reaches with 1 m lidar chips, terrace/bench patches, USGS MRDS gold sites, South Fork Clearwater dredging rules, claims, land status and district history.</p>
+    <p class="warn"><b>Screening only, not legal advice.</b> A marker is not evidence that gold is present, recoverable or legally available. Most high scores sit on ground that was already mined (historic workings); the realistic play is brownfield benches and paleochannels. Many sites are private land or under mining claims, and Idaho salmon-stream / suction-dredge rules apply. Land status here is generalized BLM SMA data: verify before you go.</p>
+    <p><button class="btn pri" id="intro-ok">I understand — explore the map</button></p>
+  </div>
+</div>
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/marked.min.js"></script>
+<script src="data/core.js"></script>
+<script src="data/docs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

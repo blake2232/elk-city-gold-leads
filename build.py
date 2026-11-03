@@ -1,0 +1,455 @@
+#!/usr/bin/env python3
+"""Rebuild every bundled data file of Elk City Gold Leads from the real research folders on disk.
+
+Run with a Python that has shapely, rasterio, pyproj, numpy, Pillow, e.g.
+    /workspace/elk_city_app_build_venv/bin/python build.py
+Inputs (read only):
+    /workspace/elk-city-prospect   placer prospectivity study (report.md, targets.csv, layers/, maps/, raw/)
+    /workspace/elk_city_gold       MRDS gold CSV, history texts, south_fork.md, summary.md, south_fork_src/
+    /workspace/elk-city-geology    gold_occurrences.csv, mineral_deposits.csv, report.md
+Nothing is invented: every number below is copied or computed from those files.
+"""
+import csv, json, os, re, math, html
+import numpy as np
+from PIL import Image
+from shapely.geometry import shape, mapping, Point, box, LineString, MultiLineString
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+import rasterio
+from rasterio.warp import reproject, Resampling, calculate_default_transform
+from pyproj import Transformer
+
+P = '/workspace/elk-city-prospect'
+G = '/workspace/elk_city_gold'
+GEO = '/workspace/elk-city-geology'
+A = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(A + '/data', exist_ok=True); os.makedirs(A + '/img', exist_ok=True)
+
+# map extent kept in the bundle (AOI + South Fork corridor + Buffalo Hump/Dixie/Tenmile/Newsome)
+EXT = box(-116.12, 45.45, -115.10, 46.10)
+AOI = box(-115.575, 45.680, -115.233, 45.919)   # study area stated in report.md section 1
+
+def rnd(o, n=5):
+    if isinstance(o, float): return round(o, n)
+    if isinstance(o, (list, tuple)): return [rnd(x, n) for x in o]
+    if isinstance(o, dict): return {k: rnd(v, n) for k, v in o.items()}
+    return o
+
+def write_js(name, var, obj):
+    s = 'window.ELK=window.ELK||{};ELK.%s=%s;' % (var, json.dumps(obj, separators=(',', ':'), ensure_ascii=False))
+    open(f'{A}/data/{name}.js', 'w').write(s)
+    print(f'{name}.js {len(s)/1024:.0f} KB')
+
+def geom_out(g, tol=0, nd=5):
+    if tol: g = g.simplify(tol, preserve_topology=True)
+    m = mapping(g)
+    m['coordinates'] = rnd(json.loads(json.dumps(m['coordinates'])), nd)
+    return m
+
+def fc(feats): return {'type': 'FeatureCollection', 'features': feats}
+def feat(g, **p): return {'type': 'Feature', 'geometry': g, 'properties': p}
+
+# ------------------------------------------------------------------ land status helpers (real data on disk)
+print('loading SMA / wilderness / NF / claims ...')
+sma = json.load(open(P + '/raw/sma.geojson'))
+SMA_LABEL = {'BLM': 'BLM', 'USFS': 'USFS', 'ST': 'State (Idaho)', 'PVT': 'Private / unknown'}
+sma_geoms, sma_codes = [], []
+for f in sma['features']:
+    g = shape(f['geometry']).intersection(EXT)
+    if g.is_empty: continue
+    sma_geoms.append(g); sma_codes.append(f['properties']['ADMIN_AGENCY_CODE'])
+sma_tree = STRtree(sma_geoms)
+def sma_at(lon, lat):
+    p = Point(lon, lat)
+    for i in sma_tree.query(p, predicate='intersects'):
+        return sma_codes[int(i)]
+    return None
+wild = json.load(open(P + '/raw/usfs_wilderness.geojson'))
+wild_g = [(f['properties']['wildernessname'], shape(f['geometry'])) for f in wild['features']]
+def wilderness_at(lon, lat):
+    p = Point(lon, lat)
+    for n, g in wild_g:
+        if g.contains(p): return n
+    return None
+claims = json.load(open(P + '/raw/mlrs_active_claims.geojson'))
+claim_geoms = [shape(f['geometry']) for f in claims['features']]
+claim_tree = STRtree(claim_geoms)
+to_utm = Transformer.from_crs(4326, 26911, always_xy=True)
+def claims_near(lon, lat, r=250):
+    x, y = to_utm.transform(lon, lat)
+    # claims are lon/lat polygons; approximate radius in degrees
+    p = Point(lon, lat).buffer(r / 111320.0 / math.cos(math.radians(lat)) * 1.0)
+    return sum(1 for i in claim_tree.query(p, predicate='intersects'))
+
+# ------------------------------------------------------------------ images
+print('images ...')
+for r in range(1, 16):
+    im = Image.open(f'{P}/maps/target_{r:02d}_lidar_chip.png').convert('RGB')
+    im.save(f'{A}/img/target_{r:02d}_lidar.jpg', quality=82, optimize=True)
+STUDY_MAPS = [('01_prospectivity_overview', 'Prospectivity overview (score heat-map, targets, MRDS sites, faults, streams)'),
+              ('02_elk_city_core_zoom', 'Elk City core zoom'),
+              ('03_orogrande_crooked_river_zoom', 'Orogrande / Crooked River zoom'),
+              ('08_land_status', 'Land status (BLM SMA, wilderness, claims)'),
+              ('07_faults_lineaments', 'Faults and DEM lineaments'),
+              ('11_model_validation_auc', 'Model validation (AUC vs known MRDS sites)')]
+for n, _ in STUDY_MAPS:
+    im = Image.open(f'{P}/maps/{n}.png').convert('RGB'); im.thumbnail((1400, 1400))
+    im.save(f'{A}/img/study_{n}.jpg', quality=80, optimize=True)
+
+# ------------------------------------------------------------------ targets
+print('targets ...')
+rows = list(csv.DictReader(open(P + '/targets.csv')))
+tpoly = {f['properties']['rank']: f for f in json.load(open(P + '/layers/targets_polygons.geojson'))['features']}
+def num(v, f=float):
+    try: return f(v)
+    except Exception: return None
+targets = []
+for r in rows:
+    rk = int(r['rank']); lat, lon = float(r['lat']), float(r['lon'])
+    try: share = json.loads(r['surface_mgmt_share'])
+    except Exception: share = {}
+    try: cp = json.loads(r['claim_products'])
+    except Exception: cp = {}
+    targets.append(dict(
+        rank=rk, sel=r['selection'], gtype=r['ground_type'], lat=lat, lon=lon, elev=num(r['elev_m']), drainage=r['drainage'], landform=r['landform'],
+        ha=num(r['area_ha']), score=num(r['score_full']), frontier=num(r['score_frontier']),
+        F=[num(r[f'F{i}']) for i in range(1, 8)], grad=num(r['gradient_pct']), up=num(r['upstream_km2']), hand=num(r['HAND_m']),
+        placer=r['nearest_known_placer'], placer_m=num(r['dist_known_placer_m']), n_placer1k=num(r['n_placer_sites_within_1km'], int), n_mrds1k=num(r['n_mrds_sites_within_1km'], int),
+        lode=r['nearest_lode'], lode_m=num(r['dist_lode_m']), fault_m=num(r['dist_mapped_fault_m']), faults500=num(r['faults_within_500m'], int),
+        iron_z=num(r['s2_max_iron_z_500m']), clay_z=num(r['s2_max_clay_z_500m']), s2px=num(r['s2_exposed_pixels_500m'], int),
+        sma=r['surface_mgmt_at_point'], sma_share=share, wild=(r['inside_wilderness'] == 'True'), wild_km=num(r['dist_to_wilderness_km']),
+        claims250=num(r['active_mlrs_claims_within_250m'], int), claim_types=cp, claim_names=r['claim_names_sample'],
+        land=r['land_status'], lidar=r['lidar_note'], why=r['why_scores_high'], caveat=r['caveat'], img=f'img/target_{rk:02d}_lidar.jpg'))
+targets.sort(key=lambda t: t['rank'])
+tpolys = fc([feat(geom_out(shape(tpoly[t['rank']]['geometry']), 0.00004, 5), rank=t['rank'], frontier=t['sel'] != 'full-model') for t in targets])
+assert len(targets) == 15
+
+# ------------------------------------------------------------------ MRDS sites (merge geology pull + mrds_gold bbox pull + non-gold)
+print('sites ...')
+occ = list(csv.DictReader(open(GEO + '/gold_occurrences.csv')))
+mg = list(csv.DictReader(open(G + '/mrds_gold.csv')))
+mind = list(csv.DictReader(open(GEO + '/mineral_deposits.csv')))
+sites = {}
+for r in occ:
+    i = str(int(float(r['mrds_dep_id'])))
+    sites[i] = dict(id=i, name=r['name'], lat=float(r['lat']), lon=float(r['lon']), t=r['deposit_type'] or 'Unspecified', mt=r['mrds_dep_tp'], cm=r['commodities'], host=r['host_rock'],
+                    st=r['dev_status'], size=r['deposit_size'], di=r['district'].strip(), rel=r['rel_position'], prod=r['production_recorded'], imp=r['igs_imp_id'], url=r['source_url'], src='geology')
+for r in mg:
+    i = str(int(r['id']))
+    if i in sites:
+        continue
+    sites[i] = dict(id=i, name=html.unescape(r['name']), lat=float(r['lat']), lon=float(r['lon']), t='Not typed', mt='', cm=r['commod'].strip(), host='', st=r['status'], size='', di='', rel='', prod='', imp='', url=r['url'], src='gold_csv')
+goldids = set(sites)
+others = []
+for r in mind:
+    i = str(int(float(r['dep_id'])))
+    if i in goldids: continue
+    others.append(dict(id=i, name=r['name'], lat=float(r['lat']), lon=float(r['lon']), cm=r['commodities'], st=r['dev_stat'], url=r['url']))
+# Sourced notes on key mines (summary.md section 2 / PP610 / C9)
+KEY = {
+ '10071610': ('Gold-quartz veins found at the Buster in 1870. It became the largest lode producer in the Elk City district, about $300,000 from 1907 to 1909.', 'PP610'),
+ '10071631': ('USBM table: 9,931 t ore, 5,223.12 oz Au, 1,830 oz Ag. Total reported production about $110,000, "most of which came from one ore shoot." Shut down in 1923. On Seigal Creek in the Red River district.', 'C9,IC7023'),
+ '10071635': ('Glory hole 250 ft across and 100 ft deep. 20-stamp mill built in 1902. 29,847 t yielded 2,530.40 oz Au from 1902 to 1909 (roughly 0.085 oz/t computed from those figures).', 'C9'),
+ '10071628': ('The Gnome mine produced 11,582 oz of gold from 1932 to 1937 (Orogrande district).', 'PP610'),
+ '10071649': ('Located in 1898. Four stamps yielded over $40,000 in about a year; a 24-stamp mill was installed in 1902. USBM shows 18,179.43 oz Au for 1903-15 (Buffalo Hump area).', 'C9'),
+ '10071602': ('About $60,000 before 1902. 2,476.89 oz Au and 1,075 oz Ag from 2,584 t (1916-19 and 1928-31). The small vein on level 3 ran "$20 and $30 to the ton" (Tenmile district).', 'C9'),
+ '10071598': ('Worked 1902-03 for 380.27 oz; about 125,000 yd3 of gravel mined (Newsome area).', 'C9'),
+ '10071513': ('MRDS past producer in the Dixie area (Dixie Comstock).', 'summary'),
+ '10071609': ('Historic lode working in the Elk City quadrangle.', 'DWM206'),
+ '10071637': ('Petsite (Knob Hill), 1.5 mi SE of Orogrande: assays ran from $1.34 to $76 per ton in vein quartz and $1.82 to $3 per ton in mineralized dacite. "Very little prospecting has been done... systematic sampling has not been attempted." Silicified dacite with disseminated sulfides at the north end of the stock.', 'C9'),
+ '10071453': ('Fisher placer: old bench channel about 200 ft above the river near Meadow Creek; "a large volume of unworked gravel remains" (IC-7023); the unworked face sampled 18 cents/yard (1930s dollars, operator-reported).', 'IC7023'),
+ '10096357': ('Umatilla property (Orogrande area): a quartz vein with "considerable disseminated pyrite" in the NW end of the crosscut "has not been followed".', 'C9'),
+ '10089255': ('Newsome & Leggett Creek placer: 930.37 oz Au, 1904-12; the pit is about 1,000 ft long and 30-100 ft deep.', 'C9'),
+ '10096352': ('Windmiser placer (near the Crooked River confluence): a small section of old channel yielded about $2.60 per square yard of bedrock; adjacent fine sediments too low-grade for profitable small-scale work.', 'IC7023'),
+}
+site_list = []
+for s in sites.values():
+    p = Point(s['lon'], s['lat'])
+    if not EXT.contains(p): continue
+    code = sma_at(s['lon'], s['lat'])
+    s['land'] = SMA_LABEL.get(code, 'Not covered')
+    s['wild'] = wilderness_at(s['lon'], s['lat']) or ''
+    s['claims250'] = claims_near(s['lon'], s['lat']) if AOI.contains(p) else None
+    s['inaoi'] = AOI.contains(p)
+    if s['id'] in KEY: s['note'], s['nsrc'] = KEY[s['id']]
+    site_list.append(s)
+for o in others:
+    o['land'] = SMA_LABEL.get(sma_at(o['lon'], o['lat']), 'Not covered')
+print('sites', len(site_list), 'others', len(others))
+from collections import Counter
+print(Counter(s['t'] for s in site_list), Counter(s['land'] for s in site_list), sum(1 for s in site_list if s['wild']))
+
+# ------------------------------------------------------------------ leads (build_maps.py + summary.md section 5)
+LEADS = [
+ dict(id='L1', name='Petsite (Knob Hill) untested lode', lat=45.68765, lon=-115.5357, body='MRDS Petsite point. Assays ran from $1.34 to $76 per ton in vein quartz and $1.82 to $3 per ton in mineralized dacite. "Very little prospecting has been done... systematic sampling has not been attempted." The dacite at the north end of the stock is silicified and carries disseminated sulfides.', src='USGS Circular 9 (Shenon & Reed 1934)', cite='C9', approx=False),
+ dict(id='L2', name='Buffalo Gulch disseminated gold', lat=45.83877, lon=-115.48318, body='MRDS "Elk City Mines Buffalo Gulch" point, about 2 mi WNW of Elk City. Low-grade, disseminated gold in arsenic-rich pyrite in the footwall of the north-striking Buffalo Gulch fault; an exception to the district\'s narrow quartz veins.', src='IGS DWM-206 (Elk City quadrangle)', cite='DWM206', approx=True),
+ dict(id='L3', name='Crooked River untested placer reach', lat=45.70767, lon=-115.54188, body='Anchored at the Butte & Orogrande mine. Placer ground runs about 5 mi, from a quarter mile above the Orogrande mine to the canyon head about 2 mi below Relief Creek. "this ground has never been tested systematically throughout." Average width about 300 ft, gradient about 65 ft/mile; many conflicting claims slowed development (1937).', src='USBM IC-7023 (Lorain & Metzger 1938), pp. 41-42', cite='IC7023', approx=True),
+ dict(id='L4', name='Red River tributary near American Eagle', lat=45.79097, lon=-115.36097, body='Anchored at the American Eagle mine; ground about 2 mi above it. Operators failed because black sand blinded the riffles; "60 to 75 percent of the deposits remain unworked."', src='USBM IC-7023, p. 27', cite='IC7023', approx=True),
+ dict(id='L5', name='Upper Newsome Creek gravels reported "virgin"', lat=45.90407, lon=-115.63128, body='Anchored at the Newsome House placer. Newsome gravels were worked imperfectly, often only the top 3-5 ft; the report says the deposits are "virgin" over about 3 mi from Hays Fork to the upper end (the OCR of this passage is garbled, so "Hays Fork" is a reading, not certain). Pilot Creek gravels "have not been tested systematically". Location not georeferenced in the source.', src='USBM IC-7023', cite='IC7023', approx=True),
+ dict(id='L6', name='Umatilla quartz vein, Orogrande area', lat=45.7069, lon=-115.5754, body='A quartz vein with "considerable disseminated pyrite" in the NW end of the crosscut "has not been followed".', src='USGS Circular 9', cite='C9', approx=True),
+ dict(id='L7', name='Fisher placer bench channel', lat=45.84267, lon=-115.92569, body='Old bench channel about 200 ft above the river near Meadow Creek (South Fork Clearwater, far downstream of Elk City). "a large volume of unworked gravel remains"; the unworked face sampled 18 cents/yard (1930s dollars, operator-reported, not assays).', src='USBM IC-7023; south_fork.md', cite='IC7023', approx=False),
+ dict(id='L8', name='Possible dredging ground: Elk Creek / upper American River / Red River', lat=45.8277, lon=-115.4382, body='IC-7023 p. 17: ground suitable for small dredge or dragline remained on Little Elk Creek and possibly upper American River and lower Crooked River (Elk City district), and Red Horse Creek and Seigal Creek (Red River district). "additional large volumes of possible dredging ground remain on Big and Little Elk Creeks and on Red River." Marker at Elk City townsite for reference only.', src='USBM IC-7023, pp. 17-18', cite='IC7023', approx=True),
+]
+for l in LEADS:
+    l['land'] = SMA_LABEL.get(sma_at(l['lon'], l['lat']), 'Not covered')
+    l['wild'] = wilderness_at(l['lon'], l['lat']) or ''
+
+# ------------------------------------------------------------------ districts
+SRC = {
+ 'PP610': ['Koschmann & Bergendahl, USGS Prof. Paper 610 (1968), "Idaho County Idaho Gold Production" (Western Mining History transcription)', 'https://westernmininghistory.com/library/111/page1/'],
+ 'MII9': ['Idaho State Historical Society, "Mining in Idaho 1860-1969", Reference Series No. 9', 'https://history.idaho.gov/wp-content/uploads/2018/08/0009.pdf'],
+ 'NPS': ['"The Nezperce Story", USFS history of the Nezperce National Forest, sec. 1', 'https://npshistory.com/publications/usfs/region/1/nez-perce/history/sec1.htm'],
+ 'C9': ['Shenon & Reed 1934, USGS Circular 9, Elk City, Orogrande, Buffalo Hump and Tenmile districts', 'https://pubs.usgs.gov/circ/0009/report.pdf'],
+ 'IC7023': ['Lorain & Metzger 1938, USBM Information Circular 7023', 'https://www.idahogeology.org/Uploads/Data/USBM-Publications/IC-7023.pdf'],
+ 'B19': ['Idaho Geological Survey Bulletin 19, "Rush to Idaho"', 'https://www.idahogeology.org/pub/Bulletins/B-19.pdf'],
+ 'DWM206': ['IGS Geologic Map of the Elk City Quadrangle (DWM-206)', 'https://www.idahogeology.org/pub/Digital_Data/Digital_Web_Maps/DWM-206.pdf'],
+ 'SUM': ['Project research summary (elk_city_gold/summary.md, compiled 2026-10-17) quoting the sources above', ''],
+ 'SF': ['Project South Fork Clearwater write-up (elk_city_gold/south_fork.md, 2026-11-01)', ''],
+ 'MRDS': ['USGS Mineral Resources Data System', 'https://mrdata.usgs.gov/mrds/'],
+ 'RPT': ['Placer prospectivity study (elk-city-prospect/report.md, 2026-10-28)', ''],
+}
+D = [
+ dict(id='elk-city', name='Elk City', lat=45.8277, lon=-115.4382, anchor='Elk City townsite (point from the project map script; district centre is approximate)',
+  facts=[
+   ('Parts of Tps. 29 and 30 N., R. 8 E.; first gold discovery in Idaho County was at Elk City in 1861.', 'PP610'),
+   ('Gold had been noticed in 1856 by a traveler on the Nez Perce Trail; gold was found before the end of May 1861 and a mining district was organized June 14, 1861.', 'MII9'),
+   ('By August 1861 the diggings were rated as "an ounce a day"; some 800 to 1,000 miners were there by late August, but the rush to Florence swept most away by the end of September.', 'MII9'),
+   ('John Creighton noted two men made $57.00 with a rocker on Aug 1, 1861 and a $13.00 nugget found Aug 2.', 'B19'),
+   ('More than 2,000 people came the first year (PP610); by 1872 the best ground was worked out and Chinese miners took over (after 1872 Chinese placers predominated, MII9).', 'PP610,MII9'),
+   ('Gold-quartz veins were found at the Buster property in 1870; very little was mined until 1902. Buster became the largest lode producer, about $300,000 between 1907 and 1909.', 'PP610'),
+   ('About $725,000 of quartz (lode) production is recorded; with extensive dredging and dragline operations total production "may have reached as high as sixteen million" dollars.', 'MII9'),
+   ('Early placer output estimates range from $5-10 million (Lindgren) to $18.5 million (Thomson & Ballard); PP610 puts the total at about 550,000 to 800,000 oz. USBM figures for 1902-31 credit Elk City with $682,989.', 'PP610,SUM'),
+   ('Veins are quartz lenses up to 20 ft thick and 300 ft long, arranged radially in gneiss near the quartz monzonite contact; placers are in so-called high-level gravels of Tertiary age. Placers were active through 1957; lode mines have been inactive since World War II.', 'PP610'),
+   ('USBM (1937): Elk City basin floor is about 4,000 ft above sea level; reconcentration of gold from high-level gravels enriched the later stream deposits. "Probably the largest gold resources of the district are contained in the immense deposits of high-level gravels" but only a few favored locations had proved workable.', 'IC7023'),
+  ], cites=['PP610', 'MII9', 'B19', 'IC7023', 'SUM']),
+ dict(id='american-river', name='American River', lat=45.8082, lon=-115.4751, anchor='American/Red River confluence (NHD, approx.); American River is a stream area inside the Elk City district, not a separately named district in these sources',
+  facts=[
+   ('The American River joins the Red River about 2 miles southwest of Elk City to form the South Fork of the Clearwater; river bottom there about 3,900 ft above sea level. Gradient between 40 and 60 ft/mile from the confluence to the Greckwell Ranch.', 'IC7023'),
+   ('The lower half mile flows through a narrow canyon with no placers except possibly very small bars; above it about three-fourths mile of open canyon holds placer deposits 50 to 150 ft wide. "Considerable testing" was done there but no accurate data were available; the section is too narrow and bouldery for a bucket-line dredge.', 'IC7023'),
+   ('"A large volume of dredging ground has been proved on lower American River"; ground for small dredge or dragline remained on possibly upper American River (1937).', 'IC7023'),
+   ('Dyer pit face averaged 6 cents/yd with about 35 cents/yd on 6-7 ft of gravel on bedrock; gravel 12-22 ft deep (average about 15 ft) above Elk Creek was tested for dredging (1930s dollars, operator-reported).', 'SF'),
+   ('In the placer prospectivity study, ranked targets 2, 4, 8 and 14 sit on American River / Elk Creek reaches; most of those reaches already show historic working texture on 1 m lidar.', 'RPT'),
+  ], cites=['IC7023', 'SF', 'RPT']),
+ dict(id='red-river', name='Red River', lat=45.7910, lon=-115.3610, anchor='American Eagle mine (MRDS point), on Seigal Creek in the Red River district',
+  facts=[
+   ('IC-7023 treats a Red River district adjoining the Elk City district; the two are separated only by the Red River canyon and the divide between Red Horse Creek and Kirks Fork. Elk City is the supply point for both.', 'IC7023'),
+   ('Red River is about 25 miles long; gradient of the lower 15 miles is 25 to 40 ft/mile. The lower 6 miles is a steep canyon with boulders of 1/2 to 25 tons ("unfavorable for dragline or other mechanical operations"); virtually all of it was worked by hand in the early days.', 'IC7023'),
+   ('Above the canyon a valley with meadows 1,500 to over 2,000 ft wide extends 4 miles. A small dredging operation at French Creek was apparently unsuccessful; test holes there showed values up to 45 cents/yd, averaging 12 to 15 cents/yd at $20.67/oz gold (1930s). The meadows were patented as agricultural land.', 'IC7023'),
+   ('The American Eagle mine (Seigal Creek) is on one of the larger veins: USBM table 9,931 t ore, 5,223.12 oz Au; total reported about $110,000, mostly from one ore shoot; shut down in 1923. Operators on a nearby tributary failed because black sand blinded the riffles; "60 to 75 percent of the deposits remain unworked."', 'SUM,C9,IC7023'),
+   ('Ranked placer target 3 (Red River meadow, 0.33 % gradient, 160 km2 drainage) and target 10 (Red River / Loon Creek, State land) lie on Red River; the study notes very low gradient and large drainage suggest fine gold, possibly deep.', 'RPT'),
+  ], cites=['IC7023', 'SUM', 'RPT']),
+ dict(id='crooked-orogrande', name='Crooked River / Orogrande', lat=45.7154, lon=-115.5390, anchor='Orogrande (point from the project map script; district centre approximate)',
+  facts=[
+   ('The Orogrande district is in T. 27 N., R. 7 E., about 12 miles southwest of Elk City. Lode mines were developed in the late 1890s; the largest, the Orogrande-Frisco and the Gnome, were not productive until 1902 and 1932.', 'PP610'),
+   ('The Gnome produced 11,582 oz of gold from 1932 to 1937 when it closed; the district total through 1959 was about 32,000 oz, almost all from lodes.', 'PP610'),
+   ('Quartz at Orogrande came into prominence in 1896; a mill ran intermittently from 1902 to 1931 for a $70,000 yield and activity resumed in 1932; "Including early placers, the Gnome quartz mine, and recent dredging, Orogrande produced at least $640,000."', 'MII9'),
+   ('Crooked River placers "were known from the time of the south gold rush." Orogrande probably followed Elk City closely (date not found).', 'MII9,NPS'),
+   ('Two ore types: gold-pyrite disseminated through a silicified shear zone in schist, and small quartz-sulfide veins and stringers in granodiorite and dacite, with mineralization related to the dacite.', 'PP610'),
+   ('Butte & Orogrande: glory hole 250 ft across and 100 ft deep, 20-stamp mill built 1902; 29,847 t yielded 2,530.40 oz Au (1902-09).', 'SUM,C9'),
+   ('Crooked River placer ground runs continuously about 5 miles, from a quarter mile above the Orogrande mine to the canyon head about 2 miles below Relief Creek; average width about 300 ft, gradient about 65 ft/mile; "this ground has never been tested systematically throughout." Mill tailings from the Orogrande-Frisco and Gnome mines spread over considerable areas. Development was held back by many conflicting claims.', 'IC7023'),
+   ('Although an important lode centre, the district "has produced comparatively little placer gold" (rich gulch diggings were developed at only a few points, notably Relief Creek), yet IC-7023 saw a "considerable volume of potential dredging ground" on Crooked River.', 'IC7023'),
+   ('In the placer study, Crooked River corridor reaches (targets 1, 6, 7, 11, 12, 15) score high; 1 m lidar shows corrugated/hummocky floors consistent with prior working in much of it. Targets 11, 12 and 15 are "frontier" analogue reaches.', 'RPT'),
+  ], cites=['PP610', 'MII9', 'IC7023', 'NPS', 'RPT']),
+ dict(id='newsome', name='Newsome', lat=45.9041, lon=-115.6313, anchor='Newsome House placer (MRDS point), Newsome basin; PP610 places Newsome basin in the Tenmile district',
+  facts=[
+   ('John Newsome discovered placer ground on Newsome Creek in the early summer of 1861 and three hundred men were at work in July; most early production came from the lower part of the stream.', 'MII9'),
+   ('Clearwater Station (near the Leggett Creek placers, just below the mouth of Newsome) was second only to Elk City among the South Fork camps by 1863.', 'MII9'),
+   ('Leggett, Moose Meadow and Old Golden placers, followed by dragline operations during the depression (suspended July 1940), may have raised the Newsome-Golden placer total to about $1,600,000; a quartz property at Golden added about $600,000 for a total of $2,940,000.', 'MII9'),
+   ('PP610 (Tenmile district): gravels of Newsome Creek yielded approximately $2 million (about 100,000 oz).', 'PP610'),
+   ('USBM (1937): gravel continuous about 8 miles, 250-400 ft wide, 8-12 ft deep; worked imperfectly, often only the top 3-5 ft; "By far the greater part of the stream placer production" in the district came from Newsome Basin. A dragline with floating plant was running in 1937.', 'IC7023,SF'),
+   ('Buckeye placer (1902-03) 380.27 oz from about 125,000 yd3; Newsome & Leggett Creek placer 930.37 oz (1904-12), pit about 1,000 ft long and 30-100 ft deep.', 'SUM,C9'),
+   ('The town was named for John Newsome; a cemetery holds about a half dozen graves.', 'NPS'),
+  ], cites=['MII9', 'PP610', 'IC7023', 'SUM', 'NPS']),
+ dict(id='dixie', name='Dixie', lat=45.51348, lon=-115.45819, anchor='Dixie Comstock (MRDS past producer); district is south of the placer study area',
+  facts=[
+   ('Tps. 25 and 26 N., R. 8 E., about 20 miles south of Elk City. Gold placers were discovered in 1861 and extensively mined in the early years; lode deposits were developed in 1891 but hampered by remoteness.', 'PP610'),
+   ('$270,500 (13,000 oz) of placer gold was shipped from 1861 to 1863; Lorain & Metzger put total placer production at probably less than $1 million, Thomson & Ballard at $1.5 million; lode mines about $50,000; total through 1959 approximately 40,000 to 75,000 oz.', 'PP610'),
+   ('The rush to Dixie came the same week as the rush to Florence in August 1861, but "work for practical purposes apparently did not begin around Dixie for more than twenty years"; claims recorded in 1884 mark the beginning of serious activity. More than $100,000 was recovered in the twentieth century, mostly from a depression-era drag line placer.', 'MII9'),
+   ('Geology resembles Elk City: quartz monzonite or granodiorite of the Idaho batholith with schist, gneiss and quartzite inclusions; pyrite-gold quartz veins.', 'PP610'),
+   ('Dixie was probably founded in 1862 (some say 1864); Midasville on 4th of July Creek near Dixie was established in 1897; the Dixie cemetery holds seven graves.', 'NPS'),
+  ], cites=['PP610', 'MII9', 'NPS']),
+ dict(id='buffalo-hump', name='Buffalo Hump', lat=45.583, lon=-115.667, anchor='Centre of the bounding box given in PP610 (lat 45 30\'-45 40\' N, long 115 35\'-115 45\' W); mostly outside the placer study area. Jumbo mine MRDS point is at 45.559, -115.680',
+  facts=[
+   ('Gold was discovered in 1898 at the Big Buffalo property, its chief producer. "The rush to this new area was more frantic than to most areas" and the lawlessness and excesses it became known for were perhaps intensified by remoteness.', 'PP610'),
+   ('Quartz prospects had been known since 1894; claims were located August 10, 1898 (MII9). The Nezperce history instead says Charles F. Robbins and Bert Rigley Young staked the Big Buffalo and Merrimac claims on August 7, 1898 (NPS). The two sources differ by three days.', 'MII9,NPS'),
+   ('Three towns were recognized: Hump Town, Frog Town and Concord. Mills were introduced and the last shut down in 1915.', 'NPS,MII9'),
+   ('The district produced ore valued at about $700,000 (PP610; about $540,000 per MII9); USBM figures for 1902-31 give $520,452; 2,307 oz of gold from 1939 through 1941; total gold through 1959 about 27,000 oz.', 'PP610,MII9,SUM'),
+   ('About 20 veins occupy an area 5 miles long and 0.5 to 1.75 miles wide in a shear zone along the crest of an overturned anticline of quartzite and schist invaded by quartz monzonite; ore minerals include pyrite, tetrahedrite, sphalerite, chalcopyrite, galena and native gold.', 'PP610'),
+   ('Jumbo mine: located 1898; four stamps yielded over $40,000 in about a year; USBM shows 18,179.43 oz Au for 1903-15.', 'SUM,C9'),
+  ], cites=['PP610', 'MII9', 'NPS', 'SUM']),
+ dict(id='tenmile', name='Tenmile', lat=45.8332, lon=-115.6677, anchor='MRDS "Tenmile District" record (45.8332, -115.6677); only 4 Tenmile-district MRDS sites fall inside the placer study area',
+  facts=[
+   ('The Tenmile district lies between lat 45 33\' and 45 55\' N. and long 115 31\' and 115 44\' W., immediately north of Buffalo Hump and west of Elk City. Both placers and lodes were worked, the placers more productive.', 'PP610'),
+   ('Gold was discovered in 1861 in Newsome basin in the gravels of Newsome Creek, which yielded approximately $2 million (about 100,000 oz).', 'PP610'),
+   ('Lode properties were developed as early as 1888 and emerged as the more important gold sources; lode mines produced an estimated minimum of 18,400 oz to about 1932 and the district 28,671 oz from 1932 through 1959; total estimated production about 147,000 oz.', 'PP610'),
+   ('Ore deposits are quartz veins filling fractures and faults in gneiss, quartz monzonite and quartzite, with pyrite, chalcopyrite, arsenopyrite and other sulfides; gold is associated with the sulfides.', 'PP610'),
+   ('Lone Pine mine (Tenmile): about $60,000 before 1902; 2,476.89 oz Au and 1,075 oz Ag from 2,584 t (1916-19, 1928-31).', 'SUM,C9'),
+   ('The Golden/Tenmile area lies directly south of Newsome and was productive on high gravels, with hydraulic pits (IC-7023, as summarized in south_fork.md).', 'SF'),
+  ], cites=['PP610', 'SUM', 'SF']),
+]
+# Overview facts used in the History panel header
+HIST_NOTE = ('Circular 9 area (Elk City, Orogrande, Buffalo Hump, Tenmile): probably $15 million to $25 million in total, and "most of the production has come from placer mines" (USGS Circular 9, via summary.md). '
+             'By 1872 the richest placers were depleted and Chinese miners took over most workings; after 1900 low-grade placers were worked locally and a real placer revival came only in the 1930s with higher gold prices, new equipment and better transport (PP610, citing Lorain & Metzger 1938).')
+
+# ------------------------------------------------------------------ South Fork layers
+print('South Fork ...')
+sf = json.load(open(G + '/south_fork_src/sf_layers.json'))
+def split_jumps(coords, max_deg=0.006):
+    out, cur = [], [coords[0]]
+    for a, b in zip(coords, coords[1:]):
+        if abs(a[0] - b[0]) > max_deg or abs(a[1] - b[1]) > max_deg:
+            if len(cur) > 1: out.append(cur)
+            cur = [b]
+        else: cur.append(b)
+    if len(cur) > 1: out.append(cur)
+    return out
+def ml(coords, tol=0.00008):
+    return geom_out(MultiLineString([LineString(c) for c in split_jumps(coords)]), tol)
+STRETCH_TEXT = {
+ '1': ('Crooked River mouth to Santiam Creek mouth (T29N R7E secs 20-31; USFS)', 'IC-7023 calls the Santiam-to-Crooked stretch one of the two largest main-stem placer areas; it cites about $1 per yard from recent testing (1937). Most 2024 USFS-approved reaches were here. Downsides: boulders; heavily claimed (9 active placer claim polygons plus many lode ones mapped on the sections), so you would need a claimant\'s permission or a free section.'),
+ '2': ('Cove Creek to Mill Creek / Castle Creek (T29N R4E secs 18-20, 22, 26-28; USFS)', 'IC-7023\'s other large main-stem placer area: bars of 15-50 cents per yard, "suitable for small-scale operations". Fewest claims of the productive stretches (9 of 14 sample points had no mapped claim); CASTLE PLACER (active, sec 28) and several filed placers are mapped. Most accessible, near Castle Creek Campground. Telegram placer ground is patented.'),
+ '3': ('Santiam Creek to below Fall Creek (T29N R6E secs 35, 36, 51-53)', 'Continuation of stretch 1 toward the Newsome/Leggett/Fall Creek inputs. [inference in the write-up] Gold shed from Newsome Creek probably lodges in the first bars below its mouth; IC-7023 does not say this directly. A 2024 reach near the lower end logged the largest dredged volume of the season (1,380 ft3 in 8 days). Sections 35 and 36 are private/unknown; 9 placer claim polygons are mapped.'),
+ '4': ('Red/American confluence to Crooked River (T29N R8E secs 29, 30, 32, 33)', 'Head of the river, fed by the best-known placer basins; IC-7023 describes dredgeable American River gravel 12-22 ft deep (the tributary, not the main stem). Heavily claimed: every sample point had a claim polygon; mostly BLM with some private. Ranked lower because IC-7023 has no main-stem grade for this reach and almost all of it is mapped claim ground.'),
+ '5': ('Mid-canyon between Johns Creek and T29N R5E sections (about lon -115.95 to -115.80)', 'The only long USFS reach with no mapped claims. No source reports main-stem grades there; IC-7023 says Castle Creek district production was "comparatively insignificant". A gamble: IDWR and the biologists choose sites and a delineation might never be approved.'),
+}
+stretches = []
+for s in sf['stretches']:
+    if not s['coords']: continue
+    t, b = STRETCH_TEXT[s['rank']]
+    stretches.append(feat(ml(s['coords']), rank=int(s['rank']), title=t, body=b, label=s['name']))
+sf_open = feat(ml(sf['open']['coordinates'], 0.0001), kind='open', title='South Fork Clearwater: dredge-eligible reach (above Harpster Bridge)', body='Open to permitted small suction dredging July 15 to August 15 only; at most 15 operators a year (IDG370000 / DEQ fact sheet 2024; IDWR 2026 supplement). Needs IPDES approval (DEQ), IDWR small-scale mining approval and a USFS/BLM Plan of Operations before dredging.')
+sf_closed = feat(ml(sf['closed']['coordinates'], 0.0001), kind='closed', title='South Fork Clearwater below Harpster Bridge: no dredge discharge', body='Below Harpster Bridge no discharge is allowed at any time (DEQ fact sheet 2024 / IDG370000). Harpster Bridge position is approximated from the OSM Harpster hamlet point.')
+mouths = [dict(name=k, lat=v[0], lon=v[1]) for k, v in sf['mouths'].items() if k not in ('Red River',)]
+for m in mouths:
+    if m['name'] == 'American River': m['name'] = 'American / Red River confluence (SFCR head)'
+delin = [dict(n=i + 1, lat=a, lon=b) for i, (a, b) in enumerate(sf['deln'])]
+sf_claims = []
+for f in sf['claims']['features']:
+    g = shape(f['geometry']); p = f['properties']
+    sf_claims.append(feat(geom_out(g, 0.00002, 5), name=p['name'], type=p['type'], status=p['status'], cse=p['cse'], trs=p['trs'], acres=p.get('acres')))
+print('SF claims', len(sf_claims))
+
+# ------------------------------------------------------------------ streams coloured by channel gradient
+print('streams ...')
+gr = rasterio.open(P + '/layers/channel_gradient_pct.tif'); gA = gr.read(1, masked=True)
+H, W = gA.shape
+def grad_at(x, y):
+    c, r = ~gr.transform * (x, y); c, r = int(c), int(r)
+    if r < 1 or c < 1 or r >= H - 1 or c >= W - 1: return np.nan
+    w = gA[r - 1:r + 2, c - 1:c + 2].compressed()
+    return float(np.median(w)) if w.size else np.nan
+st = json.load(open(P + '/layers/streams_0p5km2.geojson'))
+cls_lines = {0: [], 1: [], 2: [], 3: []}  # 0 <1%, 1 1-3%, 2 >=3%, 3 unknown
+def cls(v): return 3 if not np.isfinite(v) else 0 if v < 1 else 1 if v < 3 else 2
+for f in st['features']:
+    g = shape(f['geometry'])
+    parts = g.geoms if g.geom_type == 'MultiLineString' else [g]
+    for ln in parts:
+        xy = np.array(ln.coords)
+        if len(xy) < 2: continue
+        ux, uy = to_utm.transform(xy[:, 0], xy[:, 1])
+        vals = np.array([grad_at(x, y) for x, y in zip(ux, uy)])
+        # running median over ~15 vertices to mimic the 300 m window
+        k = 7
+        sm = np.array([np.nanmedian(vals[max(0, i - k):i + k + 1]) if np.isfinite(vals[max(0, i - k):i + k + 1]).any() else np.nan for i in range(len(vals))])
+        cl = [cls(v) for v in sm]
+        s0 = 0
+        for i in range(1, len(cl) + 1):
+            if i == len(cl) or cl[i] != cl[s0]:
+                seg = xy[s0:min(i + 1, len(xy))]
+                if len(seg) >= 2: cls_lines[cl[s0]].append(LineString(seg))
+                s0 = i
+streams_fc = []
+labels = {0: 'channel gradient < 1 %', 1: 'channel gradient 1-3 %', 2: 'channel gradient >= 3 %', 3: 'gradient not computed'}
+for c, ls in cls_lines.items():
+    if not ls: continue
+    mg_ = unary_union(ls)
+    streams_fc.append(feat(geom_out(mg_, 0.00005, 5), c=c, label=labels[c]))
+    print('stream class', c, len(ls), 'lines')
+tot = sum(sum(l.length for l in v) for v in cls_lines.values())
+pct = {c: round(100 * sum(l.length for l in v) / tot, 1) for c, v in cls_lines.items()}
+print('stream length share by class (%)', pct)
+
+# ------------------------------------------------------------------ terrace / bench patches
+print('terraces ...')
+tb = json.load(open(P + '/layers/terrace_bench_patches_ge1ha.geojson'))
+terr = []
+for f in tb['features']:
+    p = f['properties']
+    g = shape(f['geometry']).simplify(0.00005, preserve_topology=True)
+    if g.is_empty: continue
+    terr.append(feat(geom_out(g, 0, 5), id=p['patch_id'], ha=round(p['area_ha'], 2), hand=round(p['hand_median_m'], 1), cl=p['class']))
+print('terrace patches', len(terr), Counter(f['properties']['cl'] for f in terr))
+
+# ------------------------------------------------------------------ faults, lineaments, alteration
+print('faults ...')
+fa = json.load(open(P + '/layers/faults_igs.geojson'))
+faults = [feat(geom_out(shape(f['geometry']), 0.00008, 5), name=f['properties'].get('name'), ft=f['properties'].get('ftype'), conf=f['properties'].get('conf'), src=f['properties'].get('src'), km=round(f['properties'].get('len_km') or 0, 2)) for f in fa['features']]
+li = json.load(open(P + '/layers/dem_lineaments.geojson'))
+lineaments = [feat(geom_out(shape(f['geometry']), 0, 5), km=round(f['properties']['length_m'] / 1000, 2), az=round(f['properties']['azimuth']), kind=f['properties']['kind']) for f in li['features']]
+al = json.load(open(P + '/layers/alteration_anomalies.geojson'))
+alt = [feat(geom_out(shape(f['geometry']).simplify(0.00002), 0, 5), k=f['properties'].get('kind')) for f in al['features']]
+print(len(faults), len(lineaments), len(alt))
+
+# ------------------------------------------------------------------ land status polygons
+print('land ...')
+LAND = []
+for g, code in zip(sma_geoms, sma_codes):
+    gg = g.simplify(0.0006, preserve_topology=True).buffer(0)
+    if gg.is_empty: continue
+    LAND.append(feat(geom_out(gg, 0, 4), code=code, label=SMA_LABEL[code]))
+nf = json.load(open(P + '/raw/usfs_nfboundary.geojson'))
+nfg = shape(nf['features'][0]['geometry']).intersection(EXT).simplify(0.0008)
+wil = [feat(geom_out(g.intersection(EXT).simplify(0.0008), 0, 4), name=n) for n, g in wild_g if not g.intersection(EXT).is_empty]
+nfb = feat(geom_out(nfg, 0, 4), name='Nez Perce-Clearwater National Forest (USFS boundary)')
+mlrs = []
+for f in claims['features']:
+    p = f['properties']
+    mlrs.append(feat(geom_out(shape(f['geometry']), 0.00002, 5), name=p.get('CSE_NAME'), type=p.get('BLM_PROD'), status=p.get('CSE_DISP'), cse=p.get('CSE_NR')))
+print('mlrs', len(mlrs))
+
+# ------------------------------------------------------------------ raster overlays (score + frontier) reprojected to lon/lat
+print('rasters ...')
+def overlay(tif, out, lo=0.35, hi=0.92):
+    with rasterio.open(tif) as src:
+        arr = src.read(1, masked=True).astype('float32')
+        dst_crs = 'EPSG:4326'
+        tr, w, h = calculate_default_transform(src.crs, dst_crs, src.width, src.height, *src.bounds)
+        dst = np.full((h, w), np.nan, dtype='float32')
+        reproject(source=arr.filled(np.nan), destination=dst, src_transform=src.transform, src_crs=src.crs, dst_transform=tr, dst_crs=dst_crs, resampling=Resampling.bilinear, src_nodata=np.nan, dst_nodata=np.nan)
+        west, north = tr * (0, 0); east, south = tr * (w, h)
+    v = np.clip((dst - lo) / (hi - lo), 0, 1)
+    # ramp: dark violet -> red -> orange -> yellow
+    stops = np.array([[0, 60, 20, 110], [0.35, 190, 40, 90], [0.7, 245, 130, 40], [1.0, 255, 235, 90]], float)
+    xs = stops[:, 0]; img = np.zeros((h, w, 4), np.uint8)
+    for ch in range(3): img[..., ch] = np.interp(v, xs, stops[:, ch + 1])
+    a = np.where(np.isfinite(dst) & (dst >= lo), 70 + 150 * v, 0)
+    img[..., 3] = np.nan_to_num(a).astype(np.uint8)
+    Image.fromarray(img, 'RGBA').save(out, optimize=True)
+    return [west, south, east, north]
+b1 = overlay(P + '/layers/placer_prospectivity_score.tif', A + '/img/score_full.png')
+b2 = overlay(P + '/layers/placer_prospectivity_score_frontier_noF5.tif', A + '/img/score_frontier.png')
+print('overlay bounds', b1, b2)
+rasters = dict(full=dict(img='img/score_full.png', bounds=b1), frontier=dict(img='img/score_frontier.png', bounds=b2))
+
+# ------------------------------------------------------------------ docs (markdown)
+docs = []
+for key, title, path in [('study', 'Placer prospectivity study (full report)', P + '/report.md'),
+                         ('southfork', 'South Fork Clearwater: dredging rules, claims, old production', G + '/south_fork.md'),
+                         ('history', 'Historical research summary', G + '/summary.md'),
+                         ('geology', 'Geology of Elk City (MRDS list, rocks, faults)', GEO + '/report.md')]:
+    docs.append(dict(key=key, title=title, md=open(path).read()))
+
+core = dict(targets=targets, sites=site_list, others=others, leads=LEADS, districts=D, src=SRC, hist_note=HIST_NOTE,
+            sf=dict(open=sf_open, closed=sf_closed, stretches=fc(stretches), mouths=mouths, delin=delin, harpster=sf['harpster']),
+            tpolys=tpolys, rasters=rasters, studymaps=[[f'img/study_{n}.jpg', t] for n, t in STUDY_MAPS], stream_share=pct,
+            counts=dict(terraces=len(terr), streams=sum(len(v) for v in cls_lines.values()), faults=len(faults), lineaments=len(lineaments), alteration=len(alt), mlrs=len(mlrs), sf_claims=len(sf_claims)))
+write_js('core', 'core', core)
+write_js('docs', 'docs', docs)
+write_js('terraces', 'terraces', fc(terr))
+write_js('streams', 'streams', fc(streams_fc))
+write_js('structure', 'structure', dict(faults=fc(faults), lineaments=fc(lineaments)))
+write_js('alteration', 'alteration', fc(alt))
+write_js('land', 'land', dict(sma=fc(LAND), forest=feat(nfb['geometry']), wilderness=fc(wil)))
+write_js('claims', 'claims', dict(mlrs=fc(mlrs), sf=fc(sf_claims)))
+print('done')

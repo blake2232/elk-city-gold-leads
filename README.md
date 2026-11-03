@@ -1,0 +1,41 @@
+# Elk City Gold Leads
+
+A static, mobile-friendly map of **desk research** on gold around Elk City, Idaho County, Idaho. It is modeled on the Oregon Gold apps.
+
+**Not published.** Nothing has been pushed. This folder can go straight to GitHub Pages (it is a plain static site).
+
+## What is in it
+- **Ranked placer target reaches** (15): ranks 1–10 from the full model, ranks 11–15 "frontier" analogues. Each popup has the score, the F1–F7 factor bars, the "why it scores high" text, the lidar read, the land and claims context, the caveat and a 1 m lidar chip.
+- Target reach polygons, score and frontier heat-maps, 327 terrace/bench patches (≥ 1 ha, by height above drainage), streams coloured by channel gradient (low-gradient < 1 % highlighted).
+- 278 USGS MRDS gold sites (clustered, with historical notes where the sources give them) and 14 non-gold MRDS records.
+- 8 "overlooked leads" from the old USGS/USBM/IGS reports.
+- 8 districts with cited history: Elk City, American River, Red River, Crooked River/Orogrande, Newsome, Dixie, Buffalo Hump, Tenmile.
+- South Fork Clearwater: open and closed dredge reaches, 5 ranked stretches, 11 tributary mouths, 14 delineated 2024 reaches, 151 corridor claims.
+- Land status: BLM SMA (USFS / BLM / State / Private-or-unknown), Nez Perce–Clearwater NF boundary, wilderness, 1,576 BLM MLRS claim polygons.
+- Geology: 449 faults, 33 DEM lineaments, 4,216 Sentinel-2 iron/clay anomaly polygons.
+- In-app documents: study report, South Fork write-up, history summary, geology report. Six study figures.
+- Rules tab: caveats, Idaho salmon-stream and suction-dredge rules (cited), terms, known gaps. A first-visit disclaimer is shown.
+
+## Run
+```
+python3 -m http.server 8000
+# open http://localhost:8000/
+```
+It needs http (not file://) for fonts and data scripts. Basemaps (Esri) and shaded relief need internet; all project data is bundled.
+
+URL options: `?nointro=1`, `?on=sma,mlrs`, `?off=terr`, `?shot=target&n=1` (also `layers|leads|history|district&id=red-river|rules`).
+
+## Rebuild the data bundle
+`build.py` reads the Elk City folders in `/workspace` (`elk-city-prospect`, `elk_city_gold`, `elk-city-geology`) and the statewide Idaho BLM SMA data, and writes `data/*.js` and `img/`.
+Needs shapely, rasterio, pyproj, Pillow. Then `python3 build.py`.
+
+## Verify
+`tools/verify_layers.mjs` toggles every layer on and reports console errors (Playwright). `tools/take_shots.mjs` regenerates `shots/`.
+
+## Honest caveats
+- Screening only. No grade, tonnage or production data exist for any target.
+- Most high scores are historic workings. The realistic play is brownfield benches and paleochannels.
+- Suction dredging is closed on all South Fork tributaries and below Harpster Bridge. Check the current IDWR/DEQ/USFS rules, and whether anything changed for 2027.
+- Land status is generalized. "Private / unknown" is not confirmed private. MLRS polygons are PLSS-approximate. District markers are approximate.
+
+Basemaps © Esri and contributors. Data sources are listed in the app (Rules and History tabs).
