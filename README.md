@@ -2,7 +2,9 @@
 
 A static, mobile-friendly map of **desk research** on gold around Elk City, Idaho County, Idaho. It is modeled on the Oregon Gold apps.
 
-**Not published.** Nothing has been pushed. This folder can go straight to GitHub Pages (it is a plain static site).
+**Live app:** https://blake2232.github.io/elk-city-gold-leads/
+
+Repo: https://github.com/blake2232/elk-city-gold-leads (served by GitHub Pages from `main`, root). It is a plain static site.
 
 ## What is in it
 - **Ranked placer target reaches** (15): ranks 1–10 from the full model, ranks 11–15 "frontier" analogues. Each popup has the score, the F1–F7 factor bars, the "why it scores high" text, the lidar read, the land and claims context, the caveat and a 1 m lidar chip.
