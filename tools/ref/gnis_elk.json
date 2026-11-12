@@ -1,0 +1,8493 @@
+[
+{
+"id": 376460,
+"name": "Abrams Height",
+"cls": "Summit",
+"lon": -115.479568,
+"lat": 45.426853
+},
+{
+"id": 395038,
+"name": "Ace Butte",
+"cls": "Summit",
+"lon": -115.868337,
+"lat": 45.5339
+},
+{
+"id": 376462,
+"name": "Ace Creek",
+"cls": "Stream",
+"lon": -115.889312,
+"lat": 45.548793
+},
+{
+"id": 376469,
+"name": "Adams Creek",
+"cls": "Stream",
+"lon": -116.032372,
+"lat": 45.660731
+},
+{
+"id": 376508,
+"name": "Alder Creek",
+"cls": "Stream",
+"lon": -115.818208,
+"lat": 45.936291
+},
+{
+"id": 376554,
+"name": "Allison Creek",
+"cls": "Stream",
+"lon": -115.583201,
+"lat": 45.829633
+},
+{
+"id": 376556,
+"name": "Allison Creek",
+"cls": "Stream",
+"lon": -116.163755,
+"lat": 45.418509
+},
+{
+"id": 376591,
+"name": "American Creek",
+"cls": "Stream",
+"lon": -115.894873,
+"lat": 45.776011
+},
+{
+"id": 398994,
+"name": "American Hill Lake",
+"cls": "Lake",
+"lon": -115.433164,
+"lat": 45.813023
+},
+{
+"id": 376596,
+"name": "American River",
+"cls": "Stream",
+"lon": -115.475142,
+"lat": 45.808247
+},
+{
+"id": 376605,
+"name": "Anchor Creek",
+"cls": "Stream",
+"lon": -115.890423,
+"lat": 45.551571
+},
+{
+"id": 376606,
+"name": "Anchor Meadow",
+"cls": "Flat",
+"lon": -115.859313,
+"lat": 45.589626
+},
+{
+"id": 376607,
+"name": "Anderson Butte",
+"cls": "Summit",
+"lon": -115.331171,
+"lat": 45.887479
+},
+{
+"id": 376616,
+"name": "Anderson Creek",
+"cls": "Stream",
+"lon": -115.24569,
+"lat": 45.911863
+},
+{
+"id": 376699,
+"name": "Arctic Creek",
+"cls": "Stream",
+"lon": -114.998176,
+"lat": 45.497698
+},
+{
+"id": 376700,
+"name": "Arctic Point",
+"cls": "Summit",
+"lon": -115.038684,
+"lat": 45.474364
+},
+{
+"id": 400490,
+"name": "Arizona Creek",
+"cls": "Stream",
+"lon": -115.801534,
+"lat": 45.562406
+},
+{
+"id": 376711,
+"name": "Arlington Creek",
+"cls": "Stream",
+"lon": -115.650973,
+"lat": 45.449078
+},
+{
+"id": 376712,
+"name": "Arlington Ridge",
+"cls": "Ridge",
+"lon": -115.673905,
+"lat": 45.510707
+},
+{
+"id": 397391,
+"name": "Arrison Ridge",
+"cls": "Ridge",
+"lon": -116.187251,
+"lat": 45.597769
+},
+{
+"id": 376735,
+"name": "Asbestos Creek",
+"cls": "Stream",
+"lon": -116.015986,
+"lat": 45.744897
+},
+{
+"id": 396054,
+"name": "Asbestos Peak",
+"cls": "Summit",
+"lon": -116.042383,
+"lat": 45.729177
+},
+{
+"id": 376737,
+"name": "Asbestos Point",
+"cls": "Populated Place",
+"lon": -115.940708,
+"lat": 45.817954
+},
+{
+"id": 376770,
+"name": "Aubion Creek",
+"cls": "Stream",
+"lon": -115.845982,
+"lat": 45.68407
+},
+{
+"id": 376793,
+"name": "Baboon Creek",
+"cls": "Stream",
+"lon": -115.409306,
+"lat": 45.835748
+},
+{
+"id": 376794,
+"name": "Baboon Gulch",
+"cls": "Valley",
+"lon": -116.040076,
+"lat": 45.50798
+},
+{
+"id": 376845,
+"name": "Bagely Creek",
+"cls": "Stream",
+"lon": -115.399026,
+"lat": 45.602693
+},
+{
+"id": 376847,
+"name": "Bailey Bar",
+"cls": "Bar",
+"lon": -115.202907,
+"lat": 45.567974
+},
+{
+"id": 376849,
+"name": "Bailey Creek",
+"cls": "Stream",
+"lon": -115.202074,
+"lat": 45.567696
+},
+{
+"id": 376857,
+"name": "Bait Creek",
+"cls": "Stream",
+"lon": -115.202912,
+"lat": 46.058532
+},
+{
+"id": 376866,
+"name": "Baker Gulch",
+"cls": "Valley",
+"lon": -115.522435,
+"lat": 45.739469
+},
+{
+"id": 376872,
+"name": "Baking Powder Mountain",
+"cls": "Summit",
+"lon": -115.764856,
+"lat": 45.691844
+},
+{
+"id": 376902,
+"name": "Baldy Creek",
+"cls": "Stream",
+"lon": -115.631536,
+"lat": 45.908242
+},
+{
+"id": 376910,
+"name": "Baldy Mountain",
+"cls": "Summit",
+"lon": -115.732637,
+"lat": 45.955455
+},
+{
+"id": 399768,
+"name": "Ballinger Creek",
+"cls": "Stream",
+"lon": -115.152077,
+"lat": 46.07881
+},
+{
+"id": 376918,
+"name": "Ballinger Point",
+"cls": "Cliff",
+"lon": -115.148189,
+"lat": 46.107699
+},
+{
+"id": 376925,
+"name": "Baner Creek",
+"cls": "Stream",
+"lon": -115.503476,
+"lat": 45.763524
+},
+{
+"id": 376934,
+"name": "Banner Ridge",
+"cls": "Ridge",
+"lon": -116.184463,
+"lat": 45.744904
+},
+{
+"id": 376940,
+"name": "Bar Creek",
+"cls": "Stream",
+"lon": -115.095686,
+"lat": 46.094366
+},
+{
+"id": 376952,
+"name": "Bargamin Bar",
+"cls": "Bar",
+"lon": -115.191796,
+"lat": 45.567696
+},
+{
+"id": 376955,
+"name": "Bargamin Creek",
+"cls": "Stream",
+"lon": -115.192351,
+"lat": 45.56714
+},
+{
+"id": 394062,
+"name": "Bargamin Rapids",
+"cls": "Rapids",
+"lon": -115.200407,
+"lat": 45.566307
+},
+{
+"id": 376983,
+"name": "Barth Hot Springs",
+"cls": "Spring",
+"lon": -115.043648,
+"lat": 45.512127
+},
+{
+"id": 377001,
+"name": "Basin Creek",
+"cls": "Stream",
+"lon": -115.699307,
+"lat": 45.443799
+},
+{
+"id": 377002,
+"name": "Basin Creek",
+"cls": "Stream",
+"lon": -116.054872,
+"lat": 45.625176
+},
+{
+"id": 377025,
+"name": "Baston Creek",
+"cls": "Stream",
+"lon": -115.235688,
+"lat": 45.75964
+},
+{
+"id": 377026,
+"name": "Bat Creek",
+"cls": "Stream",
+"lon": -115.238469,
+"lat": 46.045475
+},
+{
+"id": 377028,
+"name": "Bat Creek",
+"cls": "Stream",
+"lon": -115.306523,
+"lat": 45.599639
+},
+{
+"id": 377043,
+"name": "Battle Ridge",
+"cls": "Ridge",
+"lon": -115.884281,
+"lat": 46.043463
+},
+{
+"id": 377066,
+"name": "Bear Bar",
+"cls": "Bar",
+"lon": -115.088458,
+"lat": 45.520752
+},
+{
+"id": 377089,
+"name": "Bear Creek",
+"cls": "Stream",
+"lon": -115.461525,
+"lat": 45.416304
+},
+{
+"id": 377090,
+"name": "Bear Creek",
+"cls": "Stream",
+"lon": -115.859309,
+"lat": 45.460461
+},
+{
+"id": 377091,
+"name": "Bear Creek",
+"cls": "Stream",
+"lon": -115.088458,
+"lat": 45.520475
+},
+{
+"id": 377119,
+"name": "Bear Creek",
+"cls": "Stream",
+"lon": -115.61598,
+"lat": 45.863243
+},
+{
+"id": 377134,
+"name": "Bear Grass Ridge",
+"cls": "Ridge",
+"lon": -115.75623,
+"lat": 45.625736
+},
+{
+"id": 377172,
+"name": "Bear Lake",
+"cls": "Lake",
+"lon": -115.844349,
+"lat": 45.435865
+},
+{
+"id": 377173,
+"name": "Bear Lake",
+"cls": "Lake",
+"lon": -115.665938,
+"lat": 45.58309
+},
+{
+"id": 377188,
+"name": "Bear Point",
+"cls": "Cape",
+"lon": -115.046234,
+"lat": 45.551586
+},
+{
+"id": 377195,
+"name": "Bear Springs",
+"cls": "Spring",
+"lon": -115.864317,
+"lat": 45.794068
+},
+{
+"id": 396090,
+"name": "Bear Wallow",
+"cls": "Summit",
+"lon": -115.052058,
+"lat": 46.127069
+},
+{
+"id": 377225,
+"name": "Beartrap Saddle",
+"cls": "Gap",
+"lon": -116.024321,
+"lat": 45.837118
+},
+{
+"id": 377254,
+"name": "Beaver Creek",
+"cls": "Stream",
+"lon": -115.630703,
+"lat": 45.896298
+},
+{
+"id": 400513,
+"name": "Bentz Creek",
+"cls": "Stream",
+"lon": -115.967093,
+"lat": 45.614345
+},
+{
+"id": 377386,
+"name": "Bentz Ridge",
+"cls": "Ridge",
+"lon": -116.14124,
+"lat": 45.790216
+},
+{
+"id": 377408,
+"name": "Berry Creek",
+"cls": "Stream",
+"lon": -115.164022,
+"lat": 46.015476
+},
+{
+"id": 377431,
+"name": "Big Bear Creek",
+"cls": "Stream",
+"lon": -114.963452,
+"lat": 45.47242
+},
+{
+"id": 377436,
+"name": "Big Blowout Creek",
+"cls": "Stream",
+"lon": -115.425969,
+"lat": 45.458804
+},
+{
+"id": 377439,
+"name": "Big Boulder Creek",
+"cls": "Stream",
+"lon": -116.077371,
+"lat": 45.586287
+},
+{
+"id": 377446,
+"name": "Big Burn Point",
+"cls": "Summit",
+"lon": -115.830353,
+"lat": 45.900248
+},
+{
+"id": 371485,
+"name": "Big Butte",
+"cls": "Summit",
+"lon": -116.140143,
+"lat": 46.149334
+},
+{
+"id": 377448,
+"name": "Big Campbell Creek",
+"cls": "Stream",
+"lon": -115.473197,
+"lat": 45.802692
+},
+{
+"id": 397434,
+"name": "Big Canyon Creek",
+"cls": "Stream",
+"lon": -115.940153,
+"lat": 45.819065
+},
+{
+"id": 396112,
+"name": "Big Cedar",
+"cls": "Populated Place",
+"lon": -115.814319,
+"lat": 46.081015
+},
+{
+"id": 397435,
+"name": "Big Cedar Creek",
+"cls": "Stream",
+"lon": -115.878209,
+"lat": 46.05629
+},
+{
+"id": 377476,
+"name": "Big Creek",
+"cls": "Stream",
+"lon": -115.547084,
+"lat": 45.513802
+},
+{
+"id": 377492,
+"name": "Big Creek Meadows",
+"cls": "Flat",
+"lon": -115.511252,
+"lat": 45.603802
+},
+{
+"id": 397437,
+"name": "Big Creek Point",
+"cls": "Summit",
+"lon": -115.511238,
+"lat": 45.576018
+},
+{
+"id": 377510,
+"name": "Big Eddy",
+"cls": "Bend",
+"lon": -115.23402,
+"lat": 45.558251
+},
+{
+"id": 399785,
+"name": "Big Elk Creek",
+"cls": "Stream",
+"lon": -115.434585,
+"lat": 45.84047
+},
+{
+"id": 377516,
+"name": "Big Elkhorn Creek",
+"cls": "Stream",
+"lon": -115.322911,
+"lat": 45.514916
+},
+{
+"id": 377530,
+"name": "Big Fog Lake",
+"cls": "Lake",
+"lon": -115.183335,
+"lat": 46.147476
+},
+{
+"id": 377531,
+"name": "Big Fog Mountain",
+"cls": "Summit",
+"lon": -115.180485,
+"lat": 46.128804
+},
+{
+"id": 377532,
+"name": "Big Fog Saddle",
+"cls": "Gap",
+"lon": -115.204024,
+"lat": 46.11381
+},
+{
+"id": 377550,
+"name": "Big Hill Rapids",
+"cls": "Rapids",
+"lon": -115.687533,
+"lat": 46.138612
+},
+{
+"id": 377555,
+"name": "Big Horse Canyon Creek",
+"cls": "Stream",
+"lon": -115.870987,
+"lat": 46.138793
+},
+{
+"id": 377564,
+"name": "Big Mallard Creek",
+"cls": "Stream",
+"lon": -115.272077,
+"lat": 45.536861
+},
+{
+"id": 377565,
+"name": "Big Mallard Creek Bar",
+"cls": "Bar",
+"lon": -115.27291,
+"lat": 45.536028
+},
+{
+"id": 371514,
+"name": "Big Mallard Rapids",
+"cls": "Rapids",
+"lon": -115.269854,
+"lat": 45.53825
+},
+{
+"id": 377611,
+"name": "Big Tinker Creek",
+"cls": "Stream",
+"lon": -115.777097,
+"lat": 46.119073
+},
+{
+"id": 377625,
+"name": "Bilk Lake",
+"cls": "Lake",
+"lon": -115.050617,
+"lat": 45.936967
+},
+{
+"id": 377626,
+"name": "Bilk Mountain",
+"cls": "Summit",
+"lon": -115.045344,
+"lat": 45.941367
+},
+{
+"id": 377654,
+"name": "Birch Creek",
+"cls": "Stream",
+"lon": -115.165133,
+"lat": 46.014643
+},
+{
+"id": 377689,
+"name": "Biscuit Creek",
+"cls": "Stream",
+"lon": -115.219856,
+"lat": 45.863252
+},
+{
+"id": 377716,
+"name": "Bivouac Creek",
+"cls": "Stream",
+"lon": -115.983487,
+"lat": 45.834063
+},
+{
+"id": 393839,
+"name": "Black Butte",
+"cls": "Summit",
+"lon": -115.875002,
+"lat": 45.489531
+},
+{
+"id": 377727,
+"name": "Black Canyon",
+"cls": "Valley",
+"lon": -115.041576,
+"lat": 45.510666
+},
+{
+"id": 377742,
+"name": "Black Creek",
+"cls": "Stream",
+"lon": -115.007343,
+"lat": 45.502698
+},
+{
+"id": 377746,
+"name": "Black George Creek",
+"cls": "Stream",
+"lon": -116.000707,
+"lat": 45.716565
+},
+{
+"id": 377748,
+"name": "Black Hawk Mountain",
+"cls": "Summit",
+"lon": -115.275037,
+"lat": 45.813546
+},
+{
+"id": 377780,
+"name": "Black Ridge",
+"cls": "Ridge",
+"lon": -114.978504,
+"lat": 45.531827
+},
+{
+"id": 396146,
+"name": "Blacktail Butte",
+"cls": "Summit",
+"lon": -115.996893,
+"lat": 45.890337
+},
+{
+"id": 377827,
+"name": "Blacktail Creek",
+"cls": "Stream",
+"lon": -116.218211,
+"lat": 45.795169
+},
+{
+"id": 377832,
+"name": "Blacktail Ridge",
+"cls": "Ridge",
+"lon": -115.957296,
+"lat": 45.897613
+},
+{
+"id": 377846,
+"name": "Blanco Creek",
+"cls": "Stream",
+"lon": -115.356526,
+"lat": 45.712138
+},
+{
+"id": 377847,
+"name": "Blane Creek",
+"cls": "Stream",
+"lon": -115.461527,
+"lat": 45.550748
+},
+{
+"id": 377849,
+"name": "Bleak Creek",
+"cls": "Stream",
+"lon": -115.075126,
+"lat": 45.675475
+},
+{
+"id": 377850,
+"name": "Bleak Creek Lake",
+"cls": "Lake",
+"lon": -115.023895,
+"lat": 45.651196
+},
+{
+"id": 377884,
+"name": "Blowout Mountain",
+"cls": "Summit",
+"lon": -115.473158,
+"lat": 45.505382
+},
+{
+"id": 377886,
+"name": "Blue Bird Bar",
+"cls": "Bar",
+"lon": -115.477914,
+"lat": 45.400748
+},
+{
+"id": 377942,
+"name": "Blue Ribbon Mountain",
+"cls": "Summit",
+"lon": -115.372754,
+"lat": 45.807628
+},
+{
+"id": 2813793,
+"name": "Blue Ridge",
+"cls": "Ridge",
+"lon": -115.40143,
+"lat": 45.54671
+},
+{
+"id": 2813795,
+"name": "Blue Ridge",
+"cls": "Ridge",
+"lon": -115.82465,
+"lat": 45.731196
+},
+{
+"id": 377966,
+"name": "Bluff Creek",
+"cls": "Stream",
+"lon": -115.211801,
+"lat": 46.025753
+},
+{
+"id": 378000,
+"name": "Boise Bar",
+"cls": "Bar",
+"lon": -115.443747,
+"lat": 45.441026
+},
+{
+"id": 378004,
+"name": "Boise Creek",
+"cls": "Stream",
+"lon": -115.443192,
+"lat": 45.441582
+},
+{
+"id": 378049,
+"name": "Boston Mountain",
+"cls": "Summit",
+"lon": -115.18894,
+"lat": 45.645318
+},
+{
+"id": 378050,
+"name": "Boston Mountain Lake",
+"cls": "Lake",
+"lon": -115.182321,
+"lat": 45.641627
+},
+{
+"id": 378063,
+"name": "Bouffard Ridge",
+"cls": "Ridge",
+"lon": -116.165922,
+"lat": 45.68567
+},
+{
+"id": 378077,
+"name": "Boulder Creek",
+"cls": "Stream",
+"lon": -115.457083,
+"lat": 45.561581
+},
+{
+"id": 378122,
+"name": "Boundary Creek",
+"cls": "Stream",
+"lon": -115.770424,
+"lat": 45.66685
+},
+{
+"id": 378155,
+"name": "Box Sing Creek",
+"cls": "Stream",
+"lon": -115.414029,
+"lat": 45.839637
+},
+{
+"id": 378160,
+"name": "Boyd Creek",
+"cls": "Stream",
+"lon": -115.443199,
+"lat": 46.081027
+},
+{
+"id": 378162,
+"name": "Boyer Creek",
+"cls": "Stream",
+"lon": -115.367638,
+"lat": 45.787971
+},
+{
+"id": 378190,
+"name": "Brandon Creek",
+"cls": "Stream",
+"lon": -115.699309,
+"lat": 45.517409
+},
+{
+"id": 378191,
+"name": "Brandon Lakes",
+"cls": "Lake",
+"lon": -115.718977,
+"lat": 45.525273
+},
+{
+"id": 378219,
+"name": "Bridge Creek",
+"cls": "Stream",
+"lon": -115.207076,
+"lat": 45.782141
+},
+{
+"id": 378220,
+"name": "Bridge Creek",
+"cls": "Stream",
+"lon": -115.657094,
+"lat": 46.137133
+},
+{
+"id": 378267,
+"name": "Brown Creek",
+"cls": "Stream",
+"lon": -114.965676,
+"lat": 45.582698
+},
+{
+"id": 378272,
+"name": "Brown Lake",
+"cls": "Lake",
+"lon": -115.030774,
+"lat": 45.584929
+},
+{
+"id": 378287,
+"name": "Browns Creek",
+"cls": "Stream",
+"lon": -115.67987,
+"lat": 45.811574
+},
+{
+"id": 397484,
+"name": "Browns Creek",
+"cls": "Stream",
+"lon": -115.937375,
+"lat": 45.834343
+},
+{
+"id": 378300,
+"name": "Browns Spring",
+"cls": "Spring",
+"lon": -115.645427,
+"lat": 46.066299
+},
+{
+"id": 378301,
+"name": "Browns Spring Creek",
+"cls": "Stream",
+"lon": -115.729595,
+"lat": 46.064351
+},
+{
+"id": 378309,
+"name": "Bruin Creek",
+"cls": "Stream",
+"lon": -115.075679,
+"lat": 45.516864
+},
+{
+"id": 393838,
+"name": "Brush Creek",
+"cls": "Stream",
+"lon": -115.813198,
+"lat": 45.467129
+},
+{
+"id": 378377,
+"name": "Buck Lake",
+"cls": "Lake",
+"lon": -115.116879,
+"lat": 45.985593
+},
+{
+"id": 378378,
+"name": "Buck Lake Creek",
+"cls": "Stream",
+"lon": -115.252635,
+"lat": 45.920197
+},
+{
+"id": 378380,
+"name": "Buck Meadows",
+"cls": "Flat",
+"lon": -115.947652,
+"lat": 45.75601
+},
+{
+"id": 378381,
+"name": "Buck Meadows",
+"cls": "Flat",
+"lon": -115.432365,
+"lat": 45.991026
+},
+{
+"id": 378405,
+"name": "Buckhorn Creek",
+"cls": "Stream",
+"lon": -115.65598,
+"lat": 45.810186
+},
+{
+"id": 378428,
+"name": "Buckshot Point",
+"cls": "Cliff",
+"lon": -116.050983,
+"lat": 45.626843
+},
+{
+"id": 378442,
+"name": "Buffalo Gulch",
+"cls": "Valley",
+"lon": -115.463135,
+"lat": 45.818408
+},
+{
+"id": 378443,
+"name": "Buffalo Hump",
+"cls": "Summit",
+"lon": -115.699141,
+"lat": 45.620533
+},
+{
+"id": 378461,
+"name": "Bull Creek",
+"cls": "Stream",
+"lon": -115.727363,
+"lat": 45.44352
+},
+{
+"id": 400431,
+"name": "Bull Creek Bar",
+"cls": "Bar",
+"lon": -115.726252,
+"lat": 45.44352
+},
+{
+"id": 378463,
+"name": "Bull Creek Ridge",
+"cls": "Ridge",
+"lon": -115.743032,
+"lat": 45.51069
+},
+{
+"id": 378466,
+"name": "Bull Elk Ridge",
+"cls": "Ridge",
+"lon": -115.777958,
+"lat": 45.678495
+},
+{
+"id": 378474,
+"name": "Bull Run Cove",
+"cls": "Basin",
+"lon": -116.190154,
+"lat": 45.764337
+},
+{
+"id": 378475,
+"name": "Bull Run Creek",
+"cls": "Stream",
+"lon": -116.194599,
+"lat": 45.772114
+},
+{
+"id": 378488,
+"name": "Bullion Creek",
+"cls": "Stream",
+"lon": -115.960977,
+"lat": 45.447681
+},
+{
+"id": 378494,
+"name": "Bully Creek",
+"cls": "Stream",
+"lon": -115.999598,
+"lat": 45.841285
+},
+{
+"id": 378521,
+"name": "Burn Creek",
+"cls": "Stream",
+"lon": -115.119573,
+"lat": 45.765753
+},
+{
+"id": 378524,
+"name": "Burn Creek",
+"cls": "Stream",
+"lon": -116.104591,
+"lat": 45.499899
+},
+{
+"id": 378527,
+"name": "Burned Creek",
+"cls": "Stream",
+"lon": -115.572925,
+"lat": 46.113246
+},
+{
+"id": 378559,
+"name": "Burnt Knob",
+"cls": "Summit",
+"lon": -115.282896,
+"lat": 45.468244
+},
+{
+"id": 378570,
+"name": "Burpee Mountain",
+"cls": "Summit",
+"lon": -115.485211,
+"lat": 45.598008
+},
+{
+"id": 378593,
+"name": "Butcher Creek",
+"cls": "Stream",
+"lon": -115.714311,
+"lat": 45.59213
+},
+{
+"id": 378594,
+"name": "Butcher Creek",
+"cls": "Stream",
+"lon": -115.961822,
+"lat": 46.005451
+},
+{
+"id": 378603,
+"name": "Butte Creek",
+"cls": "Stream",
+"lon": -115.233467,
+"lat": 45.882975
+},
+{
+"id": 371823,
+"name": "Butter Creek",
+"cls": "Stream",
+"lon": -115.128462,
+"lat": 45.776586
+},
+{
+"id": 400436,
+"name": "Butzien Butte",
+"cls": "Summit",
+"lon": -115.903849,
+"lat": 45.48101
+},
+{
+"id": 378634,
+"name": "Cabin Creek",
+"cls": "Stream",
+"lon": -115.120684,
+"lat": 45.755475
+},
+{
+"id": 378635,
+"name": "Cabin Creek",
+"cls": "Stream",
+"lon": -116.08321,
+"lat": 45.841838
+},
+{
+"id": 396208,
+"name": "Cable Car Crossing",
+"cls": "Populated Place",
+"lon": -115.942921,
+"lat": 45.453793
+},
+{
+"id": 378677,
+"name": "Cache Creek",
+"cls": "Stream",
+"lon": -115.392364,
+"lat": 46.077695
+},
+{
+"id": 378679,
+"name": "Cache Creek",
+"cls": "Stream",
+"lon": -115.118182,
+"lat": 45.636586
+},
+{
+"id": 396210,
+"name": "Calendar",
+"cls": "Populated Place",
+"lon": -115.669866,
+"lat": 45.624076
+},
+{
+"id": 378709,
+"name": "Calendar Canyon",
+"cls": "Valley",
+"lon": -115.621641,
+"lat": 45.613851
+},
+{
+"id": 378720,
+"name": "California Creek",
+"cls": "Stream",
+"lon": -115.760419,
+"lat": 45.447964
+},
+{
+"id": 378769,
+"name": "Camp Creek",
+"cls": "Stream",
+"lon": -115.27041,
+"lat": 45.539084
+},
+{
+"id": 378771,
+"name": "Camp Creek",
+"cls": "Stream",
+"lon": -116.030432,
+"lat": 45.852395
+},
+{
+"id": 378791,
+"name": "Camp Creek",
+"cls": "Stream",
+"lon": -114.96151,
+"lat": 45.643532
+},
+{
+"id": 378792,
+"name": "Camp Creek",
+"cls": "Stream",
+"lon": -116.028206,
+"lat": 45.67462
+},
+{
+"id": 378832,
+"name": "Campbells Ferry",
+"cls": "Crossing",
+"lon": -115.332356,
+"lat": 45.489083
+},
+{
+"id": 393841,
+"name": "Canapener Rapids",
+"cls": "Rapids",
+"lon": -115.760697,
+"lat": 45.450464
+},
+{
+"id": 378854,
+"name": "Canteen Creek",
+"cls": "Stream",
+"lon": -115.271804,
+"lat": 46.105475
+},
+{
+"id": 378855,
+"name": "Canteen Meadows",
+"cls": "Flat",
+"lon": -115.200135,
+"lat": 46.146866
+},
+{
+"id": 378860,
+"name": "Canyon Creek",
+"cls": "Stream",
+"lon": -115.014288,
+"lat": 45.527142
+},
+{
+"id": 378893,
+"name": "Cape Horn",
+"cls": "Cape",
+"lon": -115.576807,
+"lat": 45.508801
+},
+{
+"id": 378910,
+"name": "Carey Creek",
+"cls": "Stream",
+"lon": -115.949588,
+"lat": 45.452126
+},
+{
+"id": 378911,
+"name": "Carey Dome",
+"cls": "Summit",
+"lon": -115.904335,
+"lat": 45.401738
+},
+{
+"id": 393842,
+"name": "Carey Falls",
+"cls": "Rapids",
+"lon": -115.938477,
+"lat": 45.456848
+},
+{
+"id": 378964,
+"name": "Cartwright Creek",
+"cls": "Stream",
+"lon": -115.393749,
+"lat": 45.742415
+},
+{
+"id": 378967,
+"name": "Cascade Creek",
+"cls": "Stream",
+"lon": -115.135688,
+"lat": 46.083533
+},
+{
+"id": 378973,
+"name": "Cascade Creek",
+"cls": "Stream",
+"lon": -116.141544,
+"lat": 45.80656
+},
+{
+"id": 378999,
+"name": "Castle Creek",
+"cls": "Stream",
+"lon": -115.967931,
+"lat": 45.828231
+},
+{
+"id": 379074,
+"name": "Cayuse Meadows",
+"cls": "Flat",
+"lon": -116.069321,
+"lat": 45.803228
+},
+{
+"id": 379129,
+"name": "Center Creek",
+"cls": "Stream",
+"lon": -114.97262,
+"lat": 45.559365
+},
+{
+"id": 379131,
+"name": "Center Creek Lakes",
+"cls": "Lake",
+"lon": -115.041862,
+"lat": 45.572598
+},
+{
+"id": 379135,
+"name": "Center Mountain",
+"cls": "Summit",
+"lon": -115.044424,
+"lat": 45.584358
+},
+{
+"id": 379140,
+"name": "Center Star Creek",
+"cls": "Stream",
+"lon": -115.564589,
+"lat": 45.823244
+},
+{
+"id": 396263,
+"name": "Center Star Mountain",
+"cls": "Summit",
+"lon": -115.559429,
+"lat": 45.804845
+},
+{
+"id": 379158,
+"name": "Chamberlain Basin",
+"cls": "Basin",
+"lon": -115.183737,
+"lat": 45.362418
+},
+{
+"id": 379162,
+"name": "Chamberlain Creek",
+"cls": "Stream",
+"lon": -114.93234,
+"lat": 45.454365
+},
+{
+"id": 379163,
+"name": "Chamberlain Gulch",
+"cls": "Valley",
+"lon": -116.100485,
+"lat": 45.403792
+},
+{
+"id": 379182,
+"name": "Channel Creek",
+"cls": "Stream",
+"lon": -115.240968,
+"lat": 45.90353
+},
+{
+"id": 379190,
+"name": "Chapman Creek",
+"cls": "Stream",
+"lon": -116.250989,
+"lat": 45.794057
+},
+{
+"id": 379206,
+"name": "Chase Meadow",
+"cls": "Flat",
+"lon": -116.155155,
+"lat": 45.833503
+},
+{
+"id": 379230,
+"name": "Cherry Creek",
+"cls": "Stream",
+"lon": -115.880976,
+"lat": 45.460739
+},
+{
+"id": 379244,
+"name": "Chessler Creek",
+"cls": "Stream",
+"lon": -116.034866,
+"lat": 45.454624
+},
+{
+"id": 379290,
+"name": "China Creek",
+"cls": "Stream",
+"lon": -115.652371,
+"lat": 45.962686
+},
+{
+"id": 379291,
+"name": "China Creek",
+"cls": "Stream",
+"lon": -115.966545,
+"lat": 45.991006
+},
+{
+"id": 396281,
+"name": "China Point",
+"cls": "Summit",
+"lon": -115.778712,
+"lat": 45.934718
+},
+{
+"id": 379303,
+"name": "China Point Ridge",
+"cls": "Ridge",
+"lon": -115.777138,
+"lat": 45.947962
+},
+{
+"id": 379319,
+"name": "Chittam Creek",
+"cls": "Stream",
+"lon": -115.889309,
+"lat": 45.459627
+},
+{
+"id": 376051,
+"name": "Chittam Rapids",
+"cls": "Rapids",
+"lon": -115.887087,
+"lat": 45.458239
+},
+{
+"id": 379338,
+"name": "Churchill Creek",
+"cls": "Stream",
+"lon": -115.310689,
+"lat": 45.527972
+},
+{
+"id": 396286,
+"name": "Churchill Mountain",
+"cls": "Summit",
+"lon": -115.388257,
+"lat": 45.548052
+},
+{
+"id": 395215,
+"name": "Circle Creek",
+"cls": "Stream",
+"lon": -115.881255,
+"lat": 45.503794
+},
+{
+"id": 2410641,
+"name": "City of Grangeville",
+"cls": "Civil",
+"lon": -116.122371,
+"lat": 45.925952
+},
+{
+"id": 2411556,
+"name": "City of Kooskia",
+"cls": "Civil",
+"lon": -115.976462,
+"lat": 46.141575
+},
+{
+"id": 2411985,
+"name": "City of Stites",
+"cls": "Civil",
+"lon": -115.9762,
+"lat": 46.092138
+},
+{
+"id": 372047,
+"name": "Clear Creek",
+"cls": "Stream",
+"lon": -115.946543,
+"lat": 46.124901
+},
+{
+"id": 379389,
+"name": "Clear Creek",
+"cls": "Stream",
+"lon": -115.875709,
+"lat": 46.054068
+},
+{
+"id": 379399,
+"name": "Clear Creek",
+"cls": "Stream",
+"lon": -115.952099,
+"lat": 46.134068
+},
+{
+"id": 372052,
+"name": "Clearwater",
+"cls": "Populated Place",
+"lon": -115.890988,
+"lat": 46.022399
+},
+{
+"id": 394061,
+"name": "Clearwater Mountains",
+"cls": "Range",
+"lon": -115.184296,
+"lat": 45.600474
+},
+{
+"id": 379406,
+"name": "Clearwater River",
+"cls": "Stream",
+"lon": -117.037116,
+"lat": 46.42489
+},
+{
+"id": 379406,
+"name": "Clearwater River",
+"cls": "Stream",
+"lon": -117.037116,
+"lat": 46.42489
+},
+{
+"id": 379406,
+"name": "Clearwater River",
+"cls": "Stream",
+"lon": -117.037116,
+"lat": 46.42489
+},
+{
+"id": 379406,
+"name": "Clearwater River",
+"cls": "Stream",
+"lon": -117.037116,
+"lat": 46.42489
+},
+{
+"id": 379427,
+"name": "Cliff Creek",
+"cls": "Stream",
+"lon": -115.131794,
+"lat": 45.607974
+},
+{
+"id": 379490,
+"name": "Coffee Can Saddle",
+"cls": "Gap",
+"lon": -116.077366,
+"lat": 45.447401
+},
+{
+"id": 379509,
+"name": "Cold Creek",
+"cls": "Stream",
+"lon": -115.072901,
+"lat": 45.488252
+},
+{
+"id": 379558,
+"name": "Cold Springs Creek",
+"cls": "Stream",
+"lon": -116.033764,
+"lat": 45.766841
+},
+{
+"id": 393963,
+"name": "Cold Springs Saddle",
+"cls": "Gap",
+"lon": -116.042652,
+"lat": 45.711008
+},
+{
+"id": 379567,
+"name": "Cole Creek",
+"cls": "Stream",
+"lon": -115.395139,
+"lat": 45.759637
+},
+{
+"id": 379592,
+"name": "Columbia Ridge",
+"cls": "Ridge",
+"lon": -115.605301,
+"lat": 45.631141
+},
+{
+"id": 379605,
+"name": "Comstock Creek",
+"cls": "Stream",
+"lon": -115.432637,
+"lat": 45.506304
+},
+{
+"id": 396321,
+"name": "Concord",
+"cls": "Populated Place",
+"lon": -115.683755,
+"lat": 45.584631
+},
+{
+"id": 379611,
+"name": "Concord Hill",
+"cls": "Summit",
+"lon": -115.698886,
+"lat": 45.578161
+},
+{
+"id": 379660,
+"name": "Coolwater Ridge",
+"cls": "Ridge",
+"lon": -115.456871,
+"lat": 46.154346
+},
+{
+"id": 379663,
+"name": "Coon Creek",
+"cls": "Stream",
+"lon": -115.197357,
+"lat": 46.064643
+},
+{
+"id": 379694,
+"name": "Copper Butte",
+"cls": "Summit",
+"lon": -115.193856,
+"lat": 45.98661
+},
+{
+"id": 379700,
+"name": "Copper Creek",
+"cls": "Stream",
+"lon": -115.214578,
+"lat": 45.927419
+},
+{
+"id": 379727,
+"name": "Copper Ridge",
+"cls": "Ridge",
+"lon": -115.199268,
+"lat": 45.982553
+},
+{
+"id": 379739,
+"name": "Corduroy Creek",
+"cls": "Stream",
+"lon": -116.028764,
+"lat": 45.771841
+},
+{
+"id": 379743,
+"name": "Corduroy Meadows",
+"cls": "Flat",
+"lon": -116.033209,
+"lat": 45.789063
+},
+{
+"id": 379799,
+"name": "Corral Creek",
+"cls": "Stream",
+"lon": -116.025984,
+"lat": 45.681842
+},
+{
+"id": 379805,
+"name": "Corral Hill",
+"cls": "Summit",
+"lon": -115.822854,
+"lat": 45.964236
+},
+{
+"id": 379818,
+"name": "Cottontail Creek",
+"cls": "Stream",
+"lon": -115.739586,
+"lat": 45.444076
+},
+{
+"id": 372169,
+"name": "Cottonwood Creek",
+"cls": "Stream",
+"lon": -115.977655,
+"lat": 46.081009
+},
+{
+"id": 379888,
+"name": "Cougar Creek",
+"cls": "Stream",
+"lon": -115.860985,
+"lat": 45.822957
+},
+{
+"id": 379894,
+"name": "Cougar Creek",
+"cls": "Stream",
+"lon": -115.632083,
+"lat": 45.409356
+},
+{
+"id": 379908,
+"name": "Cougar Mountain",
+"cls": "Summit",
+"lon": -115.823258,
+"lat": 45.863919
+},
+{
+"id": 379921,
+"name": "Cove Creek",
+"cls": "Stream",
+"lon": -115.534304,
+"lat": 45.385747
+},
+{
+"id": 379924,
+"name": "Cove Creek",
+"cls": "Stream",
+"lon": -116.02071,
+"lat": 45.85934
+},
+{
+"id": 379930,
+"name": "Cove Mountain",
+"cls": "Summit",
+"lon": -115.518736,
+"lat": 45.422408
+},
+{
+"id": 379932,
+"name": "Covert Creek",
+"cls": "Stream",
+"lon": -115.922098,
+"lat": 45.891009
+},
+{
+"id": 379943,
+"name": "Cow Creek",
+"cls": "Stream",
+"lon": -115.3193,
+"lat": 45.536028
+},
+{
+"id": 379967,
+"name": "Cow Flats",
+"cls": "Flat",
+"lon": -116.022921,
+"lat": 45.435458
+},
+{
+"id": 379992,
+"name": "Coyote Creek",
+"cls": "Stream",
+"lon": -115.119021,
+"lat": 46.088811
+},
+{
+"id": 380032,
+"name": "Crane Hill",
+"cls": "Summit",
+"lon": -115.802789,
+"lat": 46.057542
+},
+{
+"id": 380059,
+"name": "Crescent Lake",
+"cls": "Lake",
+"lon": -115.657811,
+"lat": 45.591357
+},
+{
+"id": 397594,
+"name": "Cro Creek",
+"cls": "Stream",
+"lon": -115.158183,
+"lat": 45.549918
+},
+{
+"id": 396346,
+"name": "Crofoot Point",
+"cls": "Summit",
+"lon": -115.143253,
+"lat": 45.577442
+},
+{
+"id": 380080,
+"name": "Crooked Creek",
+"cls": "Stream",
+"lon": -115.461527,
+"lat": 45.55047
+},
+{
+"id": 380083,
+"name": "Crooked Creek",
+"cls": "Stream",
+"lon": -115.668195,
+"lat": 45.434355
+},
+{
+"id": 380092,
+"name": "Crooked River",
+"cls": "Stream",
+"lon": -115.530144,
+"lat": 45.823801
+},
+{
+"id": 380097,
+"name": "Cross Trails",
+"cls": "Populated Place",
+"lon": -115.691808,
+"lat": 45.476299
+},
+{
+"id": 380100,
+"name": "Crow Creek",
+"cls": "Stream",
+"lon": -115.139293,
+"lat": 45.54103
+},
+{
+"id": 380105,
+"name": "Crown Point",
+"cls": "Cape",
+"lon": -115.180963,
+"lat": 45.621307
+},
+{
+"id": 380125,
+"name": "Crystal Lake",
+"cls": "Lake",
+"lon": -115.682919,
+"lat": 45.628146
+},
+{
+"id": 380139,
+"name": "Cub Creek",
+"cls": "Stream",
+"lon": -114.982342,
+"lat": 45.49242
+},
+{
+"id": 380165,
+"name": "Cup Creek",
+"cls": "Stream",
+"lon": -115.312634,
+"lat": 45.591306
+},
+{
+"id": 399843,
+"name": "Cupboard Creek",
+"cls": "Stream",
+"lon": -115.179856,
+"lat": 46.072976
+},
+{
+"id": 380215,
+"name": "Dairy Mountain",
+"cls": "Summit",
+"lon": -116.121122,
+"lat": 45.681661
+},
+{
+"id": 380257,
+"name": "Dave Creek",
+"cls": "Stream",
+"lon": -115.461533,
+"lat": 46.086027
+},
+{
+"id": 380286,
+"name": "Dawson Creek",
+"cls": "Stream",
+"lon": -115.391249,
+"lat": 45.729915
+},
+{
+"id": 380305,
+"name": "Dead Man Saddle",
+"cls": "Gap",
+"lon": -115.077347,
+"lat": 45.595197
+},
+{
+"id": 380309,
+"name": "Dead Point",
+"cls": "Summit",
+"lon": -116.146951,
+"lat": 45.578599
+},
+{
+"id": 380316,
+"name": "Deadhorse Creek",
+"cls": "Stream",
+"lon": -116.068482,
+"lat": 45.612676
+},
+{
+"id": 380347,
+"name": "Deadwood Creek",
+"cls": "Stream",
+"lon": -115.466808,
+"lat": 45.796025
+},
+{
+"id": 380353,
+"name": "Deadwood Mountain",
+"cls": "Summit",
+"lon": -115.523144,
+"lat": 45.780049
+},
+{
+"id": 380367,
+"name": "Decker Creek",
+"cls": "Stream",
+"lon": -115.630149,
+"lat": 46.136301
+},
+{
+"id": 380444,
+"name": "Deer Creek",
+"cls": "Stream",
+"lon": -115.093456,
+"lat": 45.381863
+},
+{
+"id": 380445,
+"name": "Deer Creek",
+"cls": "Stream",
+"lon": -115.362637,
+"lat": 45.671305
+},
+{
+"id": 397618,
+"name": "Deer Creek",
+"cls": "Stream",
+"lon": -115.89904,
+"lat": 45.787122
+},
+{
+"id": 380466,
+"name": "Deer Lake",
+"cls": "Lake",
+"lon": -115.687303,
+"lat": 45.548206
+},
+{
+"id": 380471,
+"name": "Deer Park Bar",
+"cls": "Bar",
+"lon": -115.112348,
+"lat": 45.530752
+},
+{
+"id": 380473,
+"name": "Deer Park Creek",
+"cls": "Stream",
+"lon": -115.11207,
+"lat": 45.53103
+},
+{
+"id": 380492,
+"name": "Delmage Ridge",
+"cls": "Ridge",
+"lon": -116.134153,
+"lat": 45.70997
+},
+{
+"id": 380511,
+"name": "Dent Creek",
+"cls": "Stream",
+"lon": -115.262636,
+"lat": 45.938808
+},
+{
+"id": 2830019,
+"name": "Dent Point",
+"cls": "Summit",
+"lon": -115.305937,
+"lat": 45.915963
+},
+{
+"id": 380513,
+"name": "Dent Ridge",
+"cls": "Ridge",
+"lon": -115.319133,
+"lat": 45.906438
+},
+{
+"id": 380515,
+"name": "Dentist Parlor Ridge",
+"cls": "Ridge",
+"lon": -116.110897,
+"lat": 45.757283
+},
+{
+"id": 380594,
+"name": "Dillinger Creek",
+"cls": "Stream",
+"lon": -115.109014,
+"lat": 45.529641
+},
+{
+"id": 380595,
+"name": "Dillinger Meadows",
+"cls": "Flat",
+"lon": -115.194851,
+"lat": 45.492418
+},
+{
+"id": 380609,
+"name": "Disgrace Butte",
+"cls": "Summit",
+"lon": -115.183175,
+"lat": 45.908525
+},
+{
+"id": 380610,
+"name": "Disgrace Creek",
+"cls": "Stream",
+"lon": -115.185132,
+"lat": 45.878531
+},
+{
+"id": 380628,
+"name": "Ditch Creek",
+"cls": "Stream",
+"lon": -115.299024,
+"lat": 45.746862
+},
+{
+"id": 1802953,
+"name": "Dixie",
+"cls": "Populated Place",
+"lon": -115.46125,
+"lat": 45.554081
+},
+{
+"id": 380646,
+"name": "Dixie Gulch",
+"cls": "Valley",
+"lon": -115.454909,
+"lat": 45.573881
+},
+{
+"id": 380651,
+"name": "Dixie Summit",
+"cls": "Gap",
+"lon": -115.447639,
+"lat": 45.614359
+},
+{
+"id": 372429,
+"name": "Dizzy Head",
+"cls": "Cliff",
+"lon": -115.974877,
+"lat": 46.077398
+},
+{
+"id": 380673,
+"name": "Doe Creek",
+"cls": "Stream",
+"lon": -115.31236,
+"lat": 45.952696
+},
+{
+"id": 380677,
+"name": "Doe Creek",
+"cls": "Stream",
+"lon": -115.875986,
+"lat": 45.914067
+},
+{
+"id": 380681,
+"name": "Doe Lake",
+"cls": "Lake",
+"lon": -115.088513,
+"lat": 46.002337
+},
+{
+"id": 372433,
+"name": "Doe Lake Creek",
+"cls": "Stream",
+"lon": -115.08513,
+"lat": 46.042422
+},
+{
+"id": 380687,
+"name": "Dog Creek",
+"cls": "Stream",
+"lon": -115.151514,
+"lat": 45.380196
+},
+{
+"id": 380707,
+"name": "Dome Hill",
+"cls": "Summit",
+"lon": -115.866846,
+"lat": 45.682952
+},
+{
+"id": 394510,
+"name": "Donkey Creek",
+"cls": "Stream",
+"lon": -115.619869,
+"lat": 45.929632
+},
+{
+"id": 380741,
+"name": "Downey Creek",
+"cls": "Stream",
+"lon": -115.997378,
+"lat": 45.924062
+},
+{
+"id": 380747,
+"name": "Drake Creek",
+"cls": "Stream",
+"lon": -115.139854,
+"lat": 45.972143
+},
+{
+"id": 380748,
+"name": "Drake Saddle",
+"cls": "Gap",
+"lon": -115.128464,
+"lat": 45.992421
+},
+{
+"id": 400439,
+"name": "Dried Meat Rapids",
+"cls": "Rapids",
+"lon": -115.832869,
+"lat": 45.466617
+},
+{
+"id": 380762,
+"name": "Droogs Creek",
+"cls": "Stream",
+"lon": -115.737093,
+"lat": 45.797406
+},
+{
+"id": 380766,
+"name": "Drumlummen Point",
+"cls": "Cliff",
+"lon": -115.648753,
+"lat": 45.533244
+},
+{
+"id": 380767,
+"name": "Drumlummen Ridge",
+"cls": "Ridge",
+"lon": -115.648516,
+"lat": 45.533215
+},
+{
+"id": 380770,
+"name": "Dry Bar",
+"cls": "Bar",
+"lon": -115.103187,
+"lat": 46.095478
+},
+{
+"id": 380781,
+"name": "Dry Can Creek",
+"cls": "Stream",
+"lon": -115.328189,
+"lat": 45.517138
+},
+{
+"id": 397658,
+"name": "Dry Gulch",
+"cls": "Valley",
+"lon": -115.943872,
+"lat": 45.83111
+},
+{
+"id": 393843,
+"name": "Dry Lake",
+"cls": "Lake",
+"lon": -115.912086,
+"lat": 45.424905
+},
+{
+"id": 380888,
+"name": "Dry Lake Creek",
+"cls": "Stream",
+"lon": -116.037371,
+"lat": 45.627121
+},
+{
+"id": 380889,
+"name": "Dry Meadow",
+"cls": "Flat",
+"lon": -115.243741,
+"lat": 45.465473
+},
+{
+"id": 380932,
+"name": "Dump Creek",
+"cls": "Stream",
+"lon": -116.01321,
+"lat": 45.85184
+},
+{
+"id": 380961,
+"name": "Dutch Oven Creek",
+"cls": "Stream",
+"lon": -115.557089,
+"lat": 45.829911
+},
+{
+"id": 381011,
+"name": "Earthquake Creek",
+"cls": "Stream",
+"lon": -116.007099,
+"lat": 45.850729
+},
+{
+"id": 381012,
+"name": "Earthquake Meadows",
+"cls": "Flat",
+"lon": -115.960154,
+"lat": 45.862675
+},
+{
+"id": 381043,
+"name": "East Fork American River",
+"cls": "Stream",
+"lon": -115.423752,
+"lat": 45.864082
+},
+{
+"id": 381055,
+"name": "East Fork Big Mallard Creek",
+"cls": "Stream",
+"lon": -115.281521,
+"lat": 45.542417
+},
+{
+"id": 381063,
+"name": "East Fork Bully Creek",
+"cls": "Stream",
+"lon": -116.000709,
+"lat": 45.838785
+},
+{
+"id": 381074,
+"name": "East Fork Cougar Creek",
+"cls": "Stream",
+"lon": -115.855707,
+"lat": 45.860179
+},
+{
+"id": 381078,
+"name": "East Fork Crooked River",
+"cls": "Stream",
+"lon": -115.549309,
+"lat": 45.69519
+},
+{
+"id": 381097,
+"name": "East Fork Fall Creek",
+"cls": "Stream",
+"lon": -115.975698,
+"lat": 45.415182
+},
+{
+"id": 381101,
+"name": "East Fork Fivemile Creek",
+"cls": "Stream",
+"lon": -115.360139,
+"lat": 45.951306
+},
+{
+"id": 381106,
+"name": "East Fork Goose Creek",
+"cls": "Stream",
+"lon": -116.130711,
+"lat": 45.844893
+},
+{
+"id": 381114,
+"name": "East Fork Horse Creek",
+"cls": "Stream",
+"lon": -115.332361,
+"lat": 45.989917
+},
+{
+"id": 381121,
+"name": "East Fork John Day Creek",
+"cls": "Stream",
+"lon": -116.229872,
+"lat": 45.572951
+},
+{
+"id": 381132,
+"name": "East Fork Meadow Creek",
+"cls": "Stream",
+"lon": -115.104018,
+"lat": 45.880198
+},
+{
+"id": 381135,
+"name": "East Fork Meadow Creek",
+"cls": "Stream",
+"lon": -116.005423,
+"lat": 45.518235
+},
+{
+"id": 381146,
+"name": "East Fork O'Hara Creek",
+"cls": "Stream",
+"lon": -115.523757,
+"lat": 45.998802
+},
+{
+"id": 381160,
+"name": "East Fork Relief Creek",
+"cls": "Stream",
+"lon": -115.497364,
+"lat": 45.753524
+},
+{
+"id": 381162,
+"name": "East Fork Rhett Creek",
+"cls": "Stream",
+"lon": -115.425693,
+"lat": 45.530193
+},
+{
+"id": 381167,
+"name": "East Fork Sable Creek",
+"cls": "Stream",
+"lon": -115.20291,
+"lat": 45.839919
+},
+{
+"id": 381171,
+"name": "East Fork Sheep Creek",
+"cls": "Stream",
+"lon": -115.775977,
+"lat": 45.547963
+},
+{
+"id": 381190,
+"name": "East Fork Trail Creek",
+"cls": "Stream",
+"lon": -115.2443,
+"lat": 45.777418
+},
+{
+"id": 381199,
+"name": "East Fork Wickiup Creek",
+"cls": "Stream",
+"lon": -115.882374,
+"lat": 45.833511
+},
+{
+"id": 399864,
+"name": "East Gospel Lake",
+"cls": "Lake",
+"lon": -115.939818,
+"lat": 45.634796
+},
+{
+"id": 381252,
+"name": "Edgeworth Creek",
+"cls": "Stream",
+"lon": -116.001543,
+"lat": 45.859618
+},
+{
+"id": 381332,
+"name": "Elk Butte",
+"cls": "Summit",
+"lon": -115.786625,
+"lat": 45.514676
+},
+{
+"id": 396453,
+"name": "Elk City",
+"cls": "Populated Place",
+"lon": -115.436807,
+"lat": 45.826859
+},
+{
+"id": 2585570,
+"name": "Elk City Census Designated Place",
+"cls": "Census",
+"lon": -115.437786,
+"lat": 45.82666
+},
+{
+"id": 381335,
+"name": "Elk City Creek",
+"cls": "Stream",
+"lon": -115.561814,
+"lat": 46.106858
+},
+{
+"id": 381339,
+"name": "Elk Creek",
+"cls": "Stream",
+"lon": -115.458753,
+"lat": 45.818247
+},
+{
+"id": 381346,
+"name": "Elk Creek",
+"cls": "Stream",
+"lon": -115.783475,
+"lat": 45.463241
+},
+{
+"id": 381373,
+"name": "Elk Flat",
+"cls": "Flat",
+"lon": -116.194321,
+"lat": 45.781003
+},
+{
+"id": 381379,
+"name": "Elk Lake",
+"cls": "Lake",
+"lon": -115.079228,
+"lat": 45.842939
+},
+{
+"id": 400482,
+"name": "Elk Meadows",
+"cls": "Flat",
+"lon": -116.090432,
+"lat": 45.804616
+},
+{
+"id": 381388,
+"name": "Elk Mountain",
+"cls": "Summit",
+"lon": -115.061587,
+"lat": 45.912588
+},
+{
+"id": 381399,
+"name": "Elk Summit",
+"cls": "Summit",
+"lon": -115.539937,
+"lat": 45.879508
+},
+{
+"id": 381405,
+"name": "Elkhorn Bar",
+"cls": "Bar",
+"lon": -115.327634,
+"lat": 45.51575
+},
+{
+"id": 381413,
+"name": "Elkhorn Creek",
+"cls": "Stream",
+"lon": -116.095143,
+"lat": 45.403789
+},
+{
+"id": 381421,
+"name": "Elkhorn Rapids",
+"cls": "Rapids",
+"lon": -115.326523,
+"lat": 45.516305
+},
+{
+"id": 381449,
+"name": "Emerald Lake",
+"cls": "Lake",
+"lon": -115.919082,
+"lat": 45.541935
+},
+{
+"id": 381490,
+"name": "Ericson Creek",
+"cls": "Stream",
+"lon": -115.476532,
+"lat": 45.894636
+},
+{
+"id": 396469,
+"name": "Ericson Ridge",
+"cls": "Ridge",
+"lon": -115.541872,
+"lat": 45.932235
+},
+{
+"id": 381502,
+"name": "Eutopia Creek",
+"cls": "Stream",
+"lon": -115.512085,
+"lat": 45.609635
+},
+{
+"id": 381542,
+"name": "Fall Creek",
+"cls": "Stream",
+"lon": -115.352634,
+"lat": 45.477138
+},
+{
+"id": 381543,
+"name": "Fall Creek",
+"cls": "Stream",
+"lon": -115.649313,
+"lat": 45.811297
+},
+{
+"id": 381556,
+"name": "Fall Creek",
+"cls": "Stream",
+"lon": -115.983754,
+"lat": 45.432125
+},
+{
+"id": 396475,
+"name": "Fall Creek",
+"cls": "Populated Place",
+"lon": -115.652647,
+"lat": 45.81213
+},
+{
+"id": 381559,
+"name": "Fall Creek Bar",
+"cls": "Bar",
+"lon": -115.353467,
+"lat": 45.475472
+},
+{
+"id": 381562,
+"name": "Fall Creek Point",
+"cls": "Summit",
+"lon": -115.667742,
+"lat": 45.817688
+},
+{
+"id": 381577,
+"name": "Falls Creek",
+"cls": "Stream",
+"lon": -115.340695,
+"lat": 46.060196
+},
+{
+"id": 381582,
+"name": "Falls Point",
+"cls": "Cliff",
+"lon": -115.334306,
+"lat": 46.035196
+},
+{
+"id": 381585,
+"name": "False Creek",
+"cls": "Stream",
+"lon": -115.890153,
+"lat": 45.922955
+},
+{
+"id": 381607,
+"name": "Farrens Creek",
+"cls": "Stream",
+"lon": -116.035711,
+"lat": 45.888783
+},
+{
+"id": 381608,
+"name": "Farris Creek",
+"cls": "Stream",
+"lon": -115.922653,
+"lat": 45.897676
+},
+{
+"id": 381622,
+"name": "Fawn Creek",
+"cls": "Stream",
+"lon": -115.599308,
+"lat": 45.547134
+},
+{
+"id": 381626,
+"name": "Fawn Lake",
+"cls": "Lake",
+"lon": -115.635635,
+"lat": 45.535568
+},
+{
+"id": 381627,
+"name": "Fawn Lake",
+"cls": "Lake",
+"lon": -115.109511,
+"lat": 45.994844
+},
+{
+"id": 381629,
+"name": "Fawn Lake Creek",
+"cls": "Stream",
+"lon": -115.58653,
+"lat": 45.536578
+},
+{
+"id": 381649,
+"name": "Fenn Cabin Spring",
+"cls": "Spring",
+"lon": -116.104046,
+"lat": 45.744015
+},
+{
+"id": 381660,
+"name": "Fern Creek",
+"cls": "Stream",
+"lon": -115.499312,
+"lat": 46.084637
+},
+{
+"id": 381741,
+"name": "Fish Creek",
+"cls": "Stream",
+"lon": -116.115432,
+"lat": 45.80406
+},
+{
+"id": 381754,
+"name": "Fish Creek Point",
+"cls": "Summit",
+"lon": -116.100992,
+"lat": 45.804452
+},
+{
+"id": 381763,
+"name": "Fish Lake",
+"cls": "Lake",
+"lon": -115.621294,
+"lat": 45.611202
+},
+{
+"id": 381793,
+"name": "Fitz Creek",
+"cls": "Stream",
+"lon": -115.609307,
+"lat": 45.479634
+},
+{
+"id": 381800,
+"name": "Fivemile Bar",
+"cls": "Bar",
+"lon": -115.468747,
+"lat": 45.412137
+},
+{
+"id": 381802,
+"name": "Fivemile Creek",
+"cls": "Stream",
+"lon": -115.226797,
+"lat": 45.55964
+},
+{
+"id": 381803,
+"name": "Fivemile Creek",
+"cls": "Stream",
+"lon": -115.539587,
+"lat": 45.716579
+},
+{
+"id": 381808,
+"name": "Fivemile Creek",
+"cls": "Stream",
+"lon": -115.469303,
+"lat": 45.412137
+},
+{
+"id": 381809,
+"name": "Fivemile Creek",
+"cls": "Stream",
+"lon": -115.292081,
+"lat": 45.956307
+},
+{
+"id": 381810,
+"name": "Fivemile Rapids",
+"cls": "Rapids",
+"lon": -115.228186,
+"lat": 45.557418
+},
+{
+"id": 381849,
+"name": "Flatiron Ridge",
+"cls": "Ridge",
+"lon": -115.382197,
+"lat": 45.882628
+},
+{
+"id": 381865,
+"name": "Flint Creek",
+"cls": "Stream",
+"lon": -115.427641,
+"lat": 45.891582
+},
+{
+"id": 381868,
+"name": "Flock Canyon",
+"cls": "Valley",
+"lon": -116.080263,
+"lat": 45.410727
+},
+{
+"id": 399874,
+"name": "Florence",
+"cls": "Populated Place",
+"lon": -116.028479,
+"lat": 45.501012
+},
+{
+"id": 381872,
+"name": "Florence Basin",
+"cls": "Basin",
+"lon": -116.00459,
+"lat": 45.528235
+},
+{
+"id": 381897,
+"name": "Fog Mountain",
+"cls": "Summit",
+"lon": -115.236512,
+"lat": 46.093247
+},
+{
+"id": 381898,
+"name": "Fog Mountain Saddle",
+"cls": "Gap",
+"lon": -115.262359,
+"lat": 46.078253
+},
+{
+"id": 400442,
+"name": "Forest Gulch",
+"cls": "Valley",
+"lon": -115.948613,
+"lat": 45.461648
+},
+{
+"id": 381962,
+"name": "Fourmile Creek",
+"cls": "Stream",
+"lon": -115.166796,
+"lat": 45.72603
+},
+{
+"id": 381966,
+"name": "Fourmile Creek",
+"cls": "Stream",
+"lon": -115.64209,
+"lat": 45.764075
+},
+{
+"id": 381980,
+"name": "Fourth of July Creek",
+"cls": "Stream",
+"lon": -115.46125,
+"lat": 45.551859
+},
+{
+"id": 381990,
+"name": "Fox Creek",
+"cls": "Stream",
+"lon": -115.886815,
+"lat": 45.673235
+},
+{
+"id": 382011,
+"name": "Frank Brown Creek",
+"cls": "Stream",
+"lon": -115.854315,
+"lat": 45.697125
+},
+{
+"id": 382028,
+"name": "Freds Spring",
+"cls": "Spring",
+"lon": -115.884838,
+"lat": 45.805585
+},
+{
+"id": 395688,
+"name": "Free Use Point",
+"cls": "Summit",
+"lon": -116.144195,
+"lat": 45.747185
+},
+{
+"id": 382032,
+"name": "Free Use Ridge",
+"cls": "Ridge",
+"lon": -116.151795,
+"lat": 45.745121
+},
+{
+"id": 382063,
+"name": "French Creek",
+"cls": "Stream",
+"lon": -116.030699,
+"lat": 45.424902
+},
+{
+"id": 396516,
+"name": "French Creek",
+"cls": "Populated Place",
+"lon": -116.027365,
+"lat": 45.423236
+},
+{
+"id": 382070,
+"name": "French Gulch",
+"cls": "Valley",
+"lon": -115.385141,
+"lat": 45.779597
+},
+{
+"id": 382102,
+"name": "Frog Lake",
+"cls": "Lake",
+"lon": -115.284554,
+"lat": 45.412909
+},
+{
+"id": 382108,
+"name": "Frog Pond",
+"cls": "Lake",
+"lon": -115.279991,
+"lat": 45.401555
+},
+{
+"id": 382139,
+"name": "Gabe Ridge",
+"cls": "Ridge",
+"lon": -116.16219,
+"lat": 45.681458
+},
+{
+"id": 382144,
+"name": "Gaines Bar",
+"cls": "Bar",
+"lon": -115.391802,
+"lat": 45.474916
+},
+{
+"id": 382146,
+"name": "Galena Creek",
+"cls": "Stream",
+"lon": -115.39125,
+"lat": 45.766304
+},
+{
+"id": 382162,
+"name": "Game Creek",
+"cls": "Stream",
+"lon": -115.19346,
+"lat": 45.398251
+},
+{
+"id": 382213,
+"name": "Gasper Creek",
+"cls": "Stream",
+"lon": -116.062088,
+"lat": 45.420457
+},
+{
+"id": 382216,
+"name": "Gate Creek",
+"cls": "Stream",
+"lon": -115.243468,
+"lat": 45.895752
+},
+{
+"id": 382222,
+"name": "Gedney Creek",
+"cls": "Stream",
+"lon": -115.314028,
+"lat": 46.056863
+},
+{
+"id": 394325,
+"name": "Gibler",
+"cls": "Populated Place",
+"lon": -115.389583,
+"lat": 45.737971
+},
+{
+"id": 382275,
+"name": "Gilmore Creek",
+"cls": "Stream",
+"lon": -115.892929,
+"lat": 45.774345
+},
+{
+"id": 382290,
+"name": "Glass Creek",
+"cls": "Stream",
+"lon": -115.414862,
+"lat": 45.813804
+},
+{
+"id": 382300,
+"name": "Glover Creek",
+"cls": "Stream",
+"lon": -115.362641,
+"lat": 46.068529
+},
+{
+"id": 382301,
+"name": "Glover Ridge",
+"cls": "Ridge",
+"lon": -115.381938,
+"lat": 46.128787
+},
+{
+"id": 382302,
+"name": "Glover Saddle",
+"cls": "Gap",
+"lon": -115.375975,
+"lat": 46.147696
+},
+{
+"id": 382320,
+"name": "Goat Creek",
+"cls": "Stream",
+"lon": -114.829841,
+"lat": 45.961868
+},
+{
+"id": 382333,
+"name": "Goat Lake",
+"cls": "Lake",
+"lon": -115.093967,
+"lat": 45.595361
+},
+{
+"id": 382334,
+"name": "Goat Lake",
+"cls": "Lake",
+"lon": -115.004848,
+"lat": 45.964922
+},
+{
+"id": 382345,
+"name": "Goddard Bar",
+"cls": "Bar",
+"lon": -115.548202,
+"lat": 46.100469
+},
+{
+"id": 382348,
+"name": "Goddard Creek",
+"cls": "Stream",
+"lon": -115.558203,
+"lat": 46.100747
+},
+{
+"id": 399889,
+"name": "Goddard Point",
+"cls": "Summit",
+"lon": -115.585349,
+"lat": 46.045996
+},
+{
+"id": 382358,
+"name": "Gold Creek",
+"cls": "Stream",
+"lon": -116.104313,
+"lat": 45.493788
+},
+{
+"id": 382386,
+"name": "Gold Lake Creek",
+"cls": "Stream",
+"lon": -116.054035,
+"lat": 45.530178
+},
+{
+"id": 396568,
+"name": "Gold Point",
+"cls": "Populated Place",
+"lon": -115.39375,
+"lat": 45.782971
+},
+{
+"id": 396570,
+"name": "Golden",
+"cls": "Populated Place",
+"lon": -115.67987,
+"lat": 45.81213
+},
+{
+"id": 382434,
+"name": "Goodman Creek",
+"cls": "Stream",
+"lon": -114.965676,
+"lat": 45.636309
+},
+{
+"id": 382437,
+"name": "Goodwin Creek",
+"cls": "Stream",
+"lon": -116.09071,
+"lat": 45.797116
+},
+{
+"id": 382438,
+"name": "Goodwin Meadows",
+"cls": "Flat",
+"lon": -116.062654,
+"lat": 45.784617
+},
+{
+"id": 382439,
+"name": "Goose Creek",
+"cls": "Stream",
+"lon": -116.134877,
+"lat": 45.808504
+},
+{
+"id": 382446,
+"name": "Goose Creek Point",
+"cls": "Summit",
+"lon": -116.120139,
+"lat": 45.820592
+},
+{
+"id": 382464,
+"name": "Gospel Creek",
+"cls": "Stream",
+"lon": -115.890983,
+"lat": 45.703235
+},
+{
+"id": 382465,
+"name": "Gospel Hill",
+"cls": "Summit",
+"lon": -115.956545,
+"lat": 45.63006
+},
+{
+"id": 399053,
+"name": "Gospel Lakes",
+"cls": "Lake",
+"lon": -115.951686,
+"lat": 45.630535
+},
+{
+"id": 382467,
+"name": "Gospel Peak",
+"cls": "Summit",
+"lon": -115.940255,
+"lat": 45.620376
+},
+{
+"id": 396579,
+"name": "Grangeville",
+"cls": "Populated Place",
+"lon": -116.122379,
+"lat": 45.926558
+},
+{
+"id": 382520,
+"name": "Granite Creek",
+"cls": "Stream",
+"lon": -115.827373,
+"lat": 45.819902
+},
+{
+"id": 382548,
+"name": "Granite Peak",
+"cls": "Summit",
+"lon": -115.090581,
+"lat": 45.859126
+},
+{
+"id": 382556,
+"name": "Granite Spring",
+"cls": "Spring",
+"lon": -115.12883,
+"lat": 45.724708
+},
+{
+"id": 382585,
+"name": "Grave Creek",
+"cls": "Stream",
+"lon": -115.039016,
+"lat": 45.977422
+},
+{
+"id": 382587,
+"name": "Grave Meadow",
+"cls": "Flat",
+"lon": -115.084851,
+"lat": 45.959088
+},
+{
+"id": 382588,
+"name": "Grave Meadow Peak",
+"cls": "Summit",
+"lon": -115.073872,
+"lat": 45.962812
+},
+{
+"id": 382618,
+"name": "Greek Creek",
+"cls": "Stream",
+"lon": -116.098479,
+"lat": 45.493233
+},
+{
+"id": 400558,
+"name": "Green",
+"cls": "Populated Place",
+"lon": -115.94681,
+"lat": 45.452126
+},
+{
+"id": 382631,
+"name": "Green Creek",
+"cls": "Stream",
+"lon": -115.960155,
+"lat": 45.959618
+},
+{
+"id": 382634,
+"name": "Green Creek",
+"cls": "Stream",
+"lon": -115.023458,
+"lat": 45.741587
+},
+{
+"id": 396587,
+"name": "Green Creek Point",
+"cls": "Cliff",
+"lon": -115.881265,
+"lat": 45.961566
+},
+{
+"id": 382643,
+"name": "Green Mountain",
+"cls": "Summit",
+"lon": -115.076351,
+"lat": 45.770935
+},
+{
+"id": 382652,
+"name": "Green Ridge",
+"cls": "Ridge",
+"lon": -115.346464,
+"lat": 45.92773
+},
+{
+"id": 382654,
+"name": "Green Saddle",
+"cls": "Gap",
+"lon": -115.770421,
+"lat": 45.51463
+},
+{
+"id": 382698,
+"name": "Grizzly Gulch",
+"cls": "Valley",
+"lon": -115.462781,
+"lat": 45.400783
+},
+{
+"id": 382706,
+"name": "Groundhog Bar",
+"cls": "Bar",
+"lon": -115.350412,
+"lat": 45.479638
+},
+{
+"id": 382719,
+"name": "Grouse Creek",
+"cls": "Stream",
+"lon": -115.340689,
+"lat": 45.484916
+},
+{
+"id": 382720,
+"name": "Grouse Creek",
+"cls": "Stream",
+"lon": -115.329857,
+"lat": 45.610194
+},
+{
+"id": 382721,
+"name": "Grouse Creek",
+"cls": "Stream",
+"lon": -115.072903,
+"lat": 45.681031
+},
+{
+"id": 382737,
+"name": "Grouse Creek",
+"cls": "Stream",
+"lon": -115.987645,
+"lat": 45.505735
+},
+{
+"id": 382738,
+"name": "Grouse Creek",
+"cls": "Stream",
+"lon": -115.972931,
+"lat": 45.829619
+},
+{
+"id": 397765,
+"name": "Grouse Creek Point",
+"cls": "Summit",
+"lon": -115.10238,
+"lat": 45.682526
+},
+{
+"id": 382780,
+"name": "Gus Creek",
+"cls": "Stream",
+"lon": -116.181255,
+"lat": 45.414064
+},
+{
+"id": 382794,
+"name": "Hagen Creek",
+"cls": "Stream",
+"lon": -115.817925,
+"lat": 45.649627
+},
+{
+"id": 400515,
+"name": "Hagen Ridge",
+"cls": "Ridge",
+"lon": -115.884615,
+"lat": 45.578845
+},
+{
+"id": 382809,
+"name": "Half Acre Lake",
+"cls": "Lake",
+"lon": -115.716592,
+"lat": 45.567729
+},
+{
+"id": 382833,
+"name": "Halls Gulch",
+"cls": "Valley",
+"lon": -115.948474,
+"lat": 45.460911
+},
+{
+"id": 382842,
+"name": "Hamby Fork",
+"cls": "Stream",
+"lon": -115.514312,
+"lat": 46.036025
+},
+{
+"id": 397772,
+"name": "Hamby Saddle",
+"cls": "Gap",
+"lon": -115.652649,
+"lat": 45.997964
+},
+{
+"id": 382857,
+"name": "Hancock Rapids",
+"cls": "Rapids",
+"lon": -115.091965,
+"lat": 45.521091
+},
+{
+"id": 382864,
+"name": "Haney Bar",
+"cls": "Bar",
+"lon": -115.477914,
+"lat": 45.408526
+},
+{
+"id": 382872,
+"name": "Hanover Creek",
+"cls": "Stream",
+"lon": -115.979034,
+"lat": 45.507958
+},
+{
+"id": 382873,
+"name": "Hanover Mountain",
+"cls": "Summit",
+"lon": -115.942201,
+"lat": 45.548109
+},
+{
+"id": 382913,
+"name": "Harlan Creek",
+"cls": "Stream",
+"lon": -115.257909,
+"lat": 45.51825
+},
+{
+"id": 382914,
+"name": "Harlan Meadows",
+"cls": "Flat",
+"lon": -115.23263,
+"lat": 45.484362
+},
+{
+"id": 382916,
+"name": "Harman Creek",
+"cls": "Stream",
+"lon": -115.682092,
+"lat": 45.811296
+},
+{
+"id": 397775,
+"name": "Harpster",
+"cls": "Populated Place",
+"lon": -115.963489,
+"lat": 45.986562
+},
+{
+"id": 394121,
+"name": "Hartman Creek",
+"cls": "Stream",
+"lon": -116.164873,
+"lat": 45.635729
+},
+{
+"id": 399909,
+"name": "Hay Fork",
+"cls": "Stream",
+"lon": -115.515696,
+"lat": 45.62408
+},
+{
+"id": 382992,
+"name": "Hays Creek",
+"cls": "Stream",
+"lon": -115.382082,
+"lat": 45.679915
+},
+{
+"id": 397781,
+"name": "Hays Creek",
+"cls": "Stream",
+"lon": -115.958208,
+"lat": 45.796565
+},
+{
+"id": 382995,
+"name": "Haysfork Creek",
+"cls": "Stream",
+"lon": -115.640703,
+"lat": 45.929909
+},
+{
+"id": 396633,
+"name": "Haystack Mountain",
+"cls": "Summit",
+"lon": -115.599341,
+"lat": 45.77588
+},
+{
+"id": 383023,
+"name": "Healy Creek",
+"cls": "Stream",
+"lon": -116.039868,
+"lat": 45.499068
+},
+{
+"id": 383110,
+"name": "Hepner Creek",
+"cls": "Stream",
+"lon": -116.024317,
+"lat": 45.656009
+},
+{
+"id": 383116,
+"name": "Herman Creek",
+"cls": "Stream",
+"lon": -115.529585,
+"lat": 45.555191
+},
+{
+"id": 383131,
+"name": "Hi Yu Creek",
+"cls": "Stream",
+"lon": -116.038478,
+"lat": 45.486012
+},
+{
+"id": 393933,
+"name": "Hida Creek",
+"cls": "Stream",
+"lon": -115.167073,
+"lat": 45.556307
+},
+{
+"id": 383136,
+"name": "Hida Point",
+"cls": "Summit",
+"lon": -115.218463,
+"lat": 45.522695
+},
+{
+"id": 383137,
+"name": "Hida Ridge",
+"cls": "Ridge",
+"lon": -115.214997,
+"lat": 45.492451
+},
+{
+"id": 383138,
+"name": "Hidden Creek",
+"cls": "Stream",
+"lon": -115.190968,
+"lat": 46.069921
+},
+{
+"id": 383154,
+"name": "Hidden Lake",
+"cls": "Lake",
+"lon": -115.814174,
+"lat": 45.586526
+},
+{
+"id": 383188,
+"name": "Highline Lakes",
+"cls": "Lake",
+"lon": -115.12808,
+"lat": 46.024714
+},
+{
+"id": 382501,
+"name": "Highline Ridge",
+"cls": "Ridge",
+"lon": -115.135417,
+"lat": 45.99655
+},
+{
+"id": 383189,
+"name": "Highline Ridge",
+"cls": "Ridge",
+"lon": -115.280156,
+"lat": 45.416139
+},
+{
+"id": 383274,
+"name": "Homestake Creek",
+"cls": "Stream",
+"lon": -115.542364,
+"lat": 45.667134
+},
+{
+"id": 383298,
+"name": "Hoodoo Creek",
+"cls": "Stream",
+"lon": -115.820986,
+"lat": 46.019624
+},
+{
+"id": 383373,
+"name": "Horse Creek",
+"cls": "Stream",
+"lon": -115.287359,
+"lat": 45.990752
+},
+{
+"id": 383379,
+"name": "Horse Flat",
+"cls": "Flat",
+"lon": -115.45125,
+"lat": 45.595192
+},
+{
+"id": 383380,
+"name": "Horse Flat Creek",
+"cls": "Stream",
+"lon": -115.45125,
+"lat": 45.587692
+},
+{
+"id": 383398,
+"name": "Horse Point",
+"cls": "Summit",
+"lon": -115.32331,
+"lat": 45.978101
+},
+{
+"id": 383400,
+"name": "Horse Ridge",
+"cls": "Ridge",
+"lon": -115.397008,
+"lat": 45.96253
+},
+{
+"id": 383421,
+"name": "Horseshoe Lake",
+"cls": "Lake",
+"lon": -115.718922,
+"lat": 45.532352
+},
+{
+"id": 383441,
+"name": "Hot Point",
+"cls": "Summit",
+"lon": -115.599848,
+"lat": 46.101504
+},
+{
+"id": 383453,
+"name": "Hot Springs Creek",
+"cls": "Stream",
+"lon": -115.041789,
+"lat": 45.510475
+},
+{
+"id": 383454,
+"name": "Hot Springs Creek",
+"cls": "Stream",
+"lon": -115.031513,
+"lat": 45.729087
+},
+{
+"id": 383456,
+"name": "Hot Springs Meadow",
+"cls": "Flat",
+"lon": -115.109569,
+"lat": 45.472974
+},
+{
+"id": 399925,
+"name": "Huddleson Bluff",
+"cls": "Cliff",
+"lon": -115.831262,
+"lat": 45.816291
+},
+{
+"id": 383507,
+"name": "Huddleson Creek",
+"cls": "Stream",
+"lon": -115.81015,
+"lat": 45.811292
+},
+{
+"id": 399058,
+"name": "Humbug Gulch",
+"cls": "Valley",
+"lon": -116.054136,
+"lat": 45.518883
+},
+{
+"id": 383541,
+"name": "Hump Lake",
+"cls": "Lake",
+"lon": -115.686369,
+"lat": 45.615148
+},
+{
+"id": 383545,
+"name": "Hundred Dollar Gulch",
+"cls": "Valley",
+"lon": -115.471894,
+"lat": 45.542027
+},
+{
+"id": 383553,
+"name": "Hungry Ridge",
+"cls": "Ridge",
+"lon": -115.976812,
+"lat": 45.734322
+},
+{
+"id": 383556,
+"name": "Hunt Creek",
+"cls": "Stream",
+"lon": -116.008762,
+"lat": 45.694342
+},
+{
+"id": 399580,
+"name": "Huntz Creek",
+"cls": "Stream",
+"lon": -115.937366,
+"lat": 45.457404
+},
+{
+"id": 383569,
+"name": "Huntz Gulch",
+"cls": "Valley",
+"lon": -115.937336,
+"lat": 45.456327
+},
+{
+"id": 383571,
+"name": "Hurley Creek",
+"cls": "Stream",
+"lon": -116.189595,
+"lat": 45.633506
+},
+{
+"id": 383576,
+"name": "Hurst Creek",
+"cls": "Stream",
+"lon": -115.704864,
+"lat": 45.497409
+},
+{
+"id": 383577,
+"name": "Hurst Lake",
+"cls": "Lake",
+"lon": -115.736804,
+"lat": 45.514555
+},
+{
+"id": 383647,
+"name": "Indian Creek",
+"cls": "Stream",
+"lon": -115.612083,
+"lat": 45.39769
+},
+{
+"id": 383649,
+"name": "Indian Creek",
+"cls": "Stream",
+"lon": -115.873208,
+"lat": 45.9174
+},
+{
+"id": 393844,
+"name": "Indian Crossing",
+"cls": "Crossing",
+"lon": -115.851254,
+"lat": 45.461573
+},
+{
+"id": 383685,
+"name": "Indian Hill",
+"cls": "Summit",
+"lon": -115.23888,
+"lat": 45.993534
+},
+{
+"id": 383686,
+"name": "Indian Hill Creek",
+"cls": "Stream",
+"lon": -115.26458,
+"lat": 45.939641
+},
+{
+"id": 383697,
+"name": "Indian Park",
+"cls": "Flat",
+"lon": -115.07374,
+"lat": 45.996588
+},
+{
+"id": 373239,
+"name": "Indian Peak",
+"cls": "Summit",
+"lon": -115.100755,
+"lat": 45.950222
+},
+{
+"id": 383701,
+"name": "Indian Peak Creek",
+"cls": "Stream",
+"lon": -115.11513,
+"lat": 45.971588
+},
+{
+"id": 383707,
+"name": "Indian Rapids",
+"cls": "Rapids",
+"lon": -115.70067,
+"lat": 46.141046
+},
+{
+"id": 400511,
+"name": "Indigo Creek",
+"cls": "Stream",
+"lon": -115.89209,
+"lat": 45.536571
+},
+{
+"id": 383724,
+"name": "Indigo Lake",
+"cls": "Lake",
+"lon": -115.932439,
+"lat": 45.552441
+},
+{
+"id": 383745,
+"name": "Irish Creek",
+"cls": "Stream",
+"lon": -115.416251,
+"lat": 45.814082
+},
+{
+"id": 383762,
+"name": "Iron Mountain",
+"cls": "Summit",
+"lon": -115.541799,
+"lat": 45.968239
+},
+{
+"id": 399933,
+"name": "Island Creek",
+"cls": "Stream",
+"lon": -115.424032,
+"lat": 46.08075
+},
+{
+"id": 383803,
+"name": "Jack Creek",
+"cls": "Stream",
+"lon": -115.322635,
+"lat": 45.613805
+},
+{
+"id": 383808,
+"name": "Jack Creek Summit",
+"cls": "Gap",
+"lon": -115.345413,
+"lat": 45.653527
+},
+{
+"id": 383810,
+"name": "Jack Mountain",
+"cls": "Summit",
+"lon": -115.381704,
+"lat": 45.627169
+},
+{
+"id": 383822,
+"name": "Jackass Gulch",
+"cls": "Valley",
+"lon": -115.961427,
+"lat": 45.791333
+},
+{
+"id": 400510,
+"name": "Jackson Ridge",
+"cls": "Ridge",
+"lon": -115.909988,
+"lat": 45.557718
+},
+{
+"id": 383854,
+"name": "James Creek",
+"cls": "Stream",
+"lon": -115.621805,
+"lat": 45.403245
+},
+{
+"id": 383899,
+"name": "Jersey Creek",
+"cls": "Stream",
+"lon": -115.464303,
+"lat": 45.417971
+},
+{
+"id": 383900,
+"name": "Jersey Mountain",
+"cls": "Summit",
+"lon": -115.57068,
+"lat": 45.48649
+},
+{
+"id": 397821,
+"name": "Jim Moore Place",
+"cls": "Populated Place",
+"lon": -115.3393,
+"lat": 45.486305
+},
+{
+"id": 383917,
+"name": "Jim Sandy Creek",
+"cls": "Stream",
+"lon": -115.585419,
+"lat": 45.536579
+},
+{
+"id": 383918,
+"name": "Jimmie Creek",
+"cls": "Stream",
+"lon": -116.177099,
+"lat": 45.799059
+},
+{
+"id": 383922,
+"name": "Jims Creek",
+"cls": "Stream",
+"lon": -115.1718,
+"lat": 46.076865
+},
+{
+"id": 383948,
+"name": "John Day Creek",
+"cls": "Stream",
+"lon": -116.296262,
+"lat": 45.585171
+},
+{
+"id": 383966,
+"name": "Johns Creek",
+"cls": "Stream",
+"lon": -115.889874,
+"lat": 45.823789
+},
+{
+"id": 397824,
+"name": "Johns Creek",
+"cls": "Stream",
+"lon": -116.259325,
+"lat": 45.928221
+},
+{
+"id": 400549,
+"name": "Johnson Bar",
+"cls": "Bar",
+"lon": -115.559869,
+"lat": 46.107969
+},
+{
+"id": 383970,
+"name": "Johnson Butte",
+"cls": "Summit",
+"lon": -115.832974,
+"lat": 45.482805
+},
+{
+"id": 383975,
+"name": "Johnson Creek",
+"cls": "Stream",
+"lon": -115.845143,
+"lat": 45.463795
+},
+{
+"id": 383988,
+"name": "Johnson Creek",
+"cls": "Stream",
+"lon": -115.555147,
+"lat": 46.102136
+},
+{
+"id": 400445,
+"name": "Johnson Saddle",
+"cls": "Gap",
+"lon": -115.835699,
+"lat": 45.486573
+},
+{
+"id": 384045,
+"name": "Jumbo Canyon",
+"cls": "Valley",
+"lon": -115.617356,
+"lat": 45.584859
+},
+{
+"id": 384066,
+"name": "Jungle Creek",
+"cls": "Stream",
+"lon": -115.306802,
+"lat": 45.738528
+},
+{
+"id": 384067,
+"name": "Jungle Creek",
+"cls": "Stream",
+"lon": -115.988765,
+"lat": 45.83573
+},
+{
+"id": 384071,
+"name": "Jungle Creek",
+"cls": "Stream",
+"lon": -116.046542,
+"lat": 45.763229
+},
+{
+"id": 384075,
+"name": "Jungle Point",
+"cls": "Summit",
+"lon": -116.060543,
+"lat": 45.737322
+},
+{
+"id": 384112,
+"name": "Kay Creek",
+"cls": "Stream",
+"lon": -115.753485,
+"lat": 46.016294
+},
+{
+"id": 384114,
+"name": "Keating Ridge",
+"cls": "Ridge",
+"lon": -116.145424,
+"lat": 45.49209
+},
+{
+"id": 384134,
+"name": "Kelly Creek",
+"cls": "Stream",
+"lon": -115.648199,
+"lat": 45.637409
+},
+{
+"id": 384137,
+"name": "Kelly Creek",
+"cls": "Stream",
+"lon": -116.13431,
+"lat": 45.425455
+},
+{
+"id": 384145,
+"name": "Kelly Lakes",
+"cls": "Lake",
+"lon": -115.67336,
+"lat": 45.64249
+},
+{
+"id": 396734,
+"name": "Kelly Mountain",
+"cls": "Summit",
+"lon": -116.112911,
+"lat": 45.422743
+},
+{
+"id": 384162,
+"name": "Kenmitzer Bar",
+"cls": "Bar",
+"lon": -115.2968,
+"lat": 45.534917
+},
+{
+"id": 384178,
+"name": "Kentucky Creek",
+"cls": "Stream",
+"lon": -115.789869,
+"lat": 45.661294
+},
+{
+"id": 384259,
+"name": "Kirks Fork",
+"cls": "Stream",
+"lon": -115.41014,
+"lat": 45.822415
+},
+{
+"id": 399093,
+"name": "Knob Lakes",
+"cls": "Lake",
+"lon": -115.914657,
+"lat": 45.626234
+},
+{
+"id": 399948,
+"name": "Kooskia",
+"cls": "Populated Place",
+"lon": -115.977932,
+"lat": 46.1449
+},
+{
+"id": 384332,
+"name": "Ladder Creek",
+"cls": "Stream",
+"lon": -115.133183,
+"lat": 45.600752
+},
+{
+"id": 384368,
+"name": "Lake Creek",
+"cls": "Stream",
+"lon": -115.57514,
+"lat": 45.514634
+},
+{
+"id": 384369,
+"name": "Lake Creek",
+"cls": "Stream",
+"lon": -115.118738,
+"lat": 45.634919
+},
+{
+"id": 384373,
+"name": "Lake Creek Lakes",
+"cls": "Lake",
+"lon": -115.064604,
+"lat": 45.609308
+},
+{
+"id": 384439,
+"name": "Lark Creek",
+"cls": "Stream",
+"lon": -115.252635,
+"lat": 45.939641
+},
+{
+"id": 384456,
+"name": "Last Chance Gulch",
+"cls": "Valley",
+"lon": -115.999799,
+"lat": 45.513623
+},
+{
+"id": 384513,
+"name": "Lee Creek",
+"cls": "Stream",
+"lon": -116.083205,
+"lat": 45.631286
+},
+{
+"id": 384530,
+"name": "Left Fork Fall Creek",
+"cls": "Stream",
+"lon": -115.68987,
+"lat": 45.836018
+},
+{
+"id": 384553,
+"name": "Leggett Creek",
+"cls": "Stream",
+"lon": -115.627091,
+"lat": 45.826853
+},
+{
+"id": 384562,
+"name": "Leitch Creek",
+"cls": "Stream",
+"lon": -115.944599,
+"lat": 46.120456
+},
+{
+"id": 384565,
+"name": "Lemhi Bar",
+"cls": "Bar",
+"lon": -115.385691,
+"lat": 45.475749
+},
+{
+"id": 384566,
+"name": "Lemhi Creek",
+"cls": "Stream",
+"lon": -115.382635,
+"lat": 45.472971
+},
+{
+"id": 399952,
+"name": "Lemhi Point",
+"cls": "Summit",
+"lon": -115.397557,
+"lat": 45.433971
+},
+{
+"id": 384575,
+"name": "Lemon Creek",
+"cls": "Stream",
+"lon": -115.519584,
+"lat": 45.509358
+},
+{
+"id": 393845,
+"name": "Lemon Creek Saddle",
+"cls": "Gap",
+"lon": -115.519861,
+"lat": 45.492691
+},
+{
+"id": 398987,
+"name": "Leprouse",
+"cls": "Populated Place",
+"lon": -115.390416,
+"lat": 45.743526
+},
+{
+"id": 384610,
+"name": "Lick Creek",
+"cls": "Stream",
+"lon": -116.03821,
+"lat": 45.852673
+},
+{
+"id": 384611,
+"name": "Lick Creek",
+"cls": "Stream",
+"lon": -115.469587,
+"lat": 45.92297
+},
+{
+"id": 396793,
+"name": "Lick Point",
+"cls": "Summit",
+"lon": -115.466325,
+"lat": 45.960186
+},
+{
+"id": 400546,
+"name": "Lightfoot",
+"cls": "Populated Place",
+"lon": -115.36097,
+"lat": 45.718527
+},
+{
+"id": 384629,
+"name": "Lightning Creek",
+"cls": "Stream",
+"lon": -115.971544,
+"lat": 45.952396
+},
+{
+"id": 384641,
+"name": "Lightning Fork Little Elk Creek",
+"cls": "Stream",
+"lon": -115.47931,
+"lat": 45.895192
+},
+{
+"id": 384654,
+"name": "Limber Luke Creek",
+"cls": "Stream",
+"lon": -115.449587,
+"lat": 45.946581
+},
+{
+"id": 399953,
+"name": "Little Baldy",
+"cls": "Summit",
+"lon": -115.683512,
+"lat": 45.936627
+},
+{
+"id": 384741,
+"name": "Little Blowout Creek",
+"cls": "Stream",
+"lon": -115.512917,
+"lat": 45.522136
+},
+{
+"id": 384743,
+"name": "Little Boulder Creek",
+"cls": "Stream",
+"lon": -115.281248,
+"lat": 45.947418
+},
+{
+"id": 384746,
+"name": "Little Boulder Creek",
+"cls": "Stream",
+"lon": -116.03737,
+"lat": 45.579899
+},
+{
+"id": 384763,
+"name": "Little Campbell Creek",
+"cls": "Stream",
+"lon": -115.47542,
+"lat": 45.801858
+},
+{
+"id": 384772,
+"name": "Little Cedar Creek",
+"cls": "Stream",
+"lon": -115.879876,
+"lat": 46.061845
+},
+{
+"id": 384777,
+"name": "Little Copper Butte",
+"cls": "Summit",
+"lon": -115.158685,
+"lat": 45.981214
+},
+{
+"id": 384779,
+"name": "Little Copper Creek",
+"cls": "Stream",
+"lon": -115.170966,
+"lat": 45.940476
+},
+{
+"id": 384792,
+"name": "Little Creek",
+"cls": "Stream",
+"lon": -115.286248,
+"lat": 45.990752
+},
+{
+"id": 384821,
+"name": "Little Elk Creek",
+"cls": "Stream",
+"lon": -115.434585,
+"lat": 45.84047
+},
+{
+"id": 384824,
+"name": "Little Elkhorn Bar",
+"cls": "Bar",
+"lon": -115.330134,
+"lat": 45.505472
+},
+{
+"id": 384825,
+"name": "Little Elkhorn Creek",
+"cls": "Stream",
+"lon": -115.330134,
+"lat": 45.505749
+},
+{
+"id": 384832,
+"name": "Little Fish Creek",
+"cls": "Stream",
+"lon": -116.033766,
+"lat": 45.852117
+},
+{
+"id": 384833,
+"name": "Little Fivemile Creek",
+"cls": "Stream",
+"lon": -115.463747,
+"lat": 45.417415
+},
+{
+"id": 384839,
+"name": "Little French Creek",
+"cls": "Stream",
+"lon": -116.059591,
+"lat": 45.524067
+},
+{
+"id": 384849,
+"name": "Little Green Mountain",
+"cls": "Summit",
+"lon": -115.092443,
+"lat": 45.780439
+},
+{
+"id": 393846,
+"name": "Little Growler Rapids",
+"cls": "Rapids",
+"lon": -115.771808,
+"lat": 45.45463
+},
+{
+"id": 384876,
+"name": "Little Leggett Creek",
+"cls": "Stream",
+"lon": -115.642647,
+"lat": 45.838242
+},
+{
+"id": 384878,
+"name": "Little Lightning Creek",
+"cls": "Stream",
+"lon": -115.945988,
+"lat": 45.936008
+},
+{
+"id": 384889,
+"name": "Little Mallard Creek",
+"cls": "Stream",
+"lon": -115.304022,
+"lat": 45.529083
+},
+{
+"id": 384890,
+"name": "Little Mallard Meadows",
+"cls": "Flat",
+"lon": -115.421249,
+"lat": 45.584637
+},
+{
+"id": 384891,
+"name": "Little Mallard Rapids",
+"cls": "Rapids",
+"lon": -115.297569,
+"lat": 45.533422
+},
+{
+"id": 384894,
+"name": "Little Medicine Creek",
+"cls": "Stream",
+"lon": -115.858485,
+"lat": 45.833234
+},
+{
+"id": 384899,
+"name": "Little Moose Creek",
+"cls": "Stream",
+"lon": -115.36847,
+"lat": 45.716027
+},
+{
+"id": 384923,
+"name": "Little Red Horse Creek",
+"cls": "Stream",
+"lon": -115.397361,
+"lat": 45.797693
+},
+{
+"id": 384931,
+"name": "Little Round Top",
+"cls": "Summit",
+"lon": -115.98338,
+"lat": 45.614759
+},
+{
+"id": 384941,
+"name": "Little Schwar Creek",
+"cls": "Stream",
+"lon": -115.137075,
+"lat": 45.874087
+},
+{
+"id": 384948,
+"name": "Little Siegel Creek",
+"cls": "Stream",
+"lon": -115.359026,
+"lat": 45.787694
+},
+{
+"id": 384953,
+"name": "Little Slate Creek",
+"cls": "Stream",
+"lon": -116.069038,
+"lat": 45.61962
+},
+{
+"id": 384954,
+"name": "Little Slate Creek Saddle",
+"cls": "Gap",
+"lon": -116.109589,
+"lat": 45.4649
+},
+{
+"id": 384955,
+"name": "Little Smith Creek",
+"cls": "Stream",
+"lon": -115.73154,
+"lat": 46.149076
+},
+{
+"id": 384978,
+"name": "Little Tinker Creek",
+"cls": "Stream",
+"lon": -115.772652,
+"lat": 46.119907
+},
+{
+"id": 384980,
+"name": "Little Trout Creek",
+"cls": "Stream",
+"lon": -115.330134,
+"lat": 45.501305
+},
+{
+"id": 384983,
+"name": "Little Van Buren Creek",
+"cls": "Stream",
+"lon": -116.197095,
+"lat": 45.634339
+},
+{
+"id": 384991,
+"name": "Little White Bird Creek",
+"cls": "Stream",
+"lon": -116.152654,
+"lat": 45.764338
+},
+{
+"id": 384996,
+"name": "Little Wing Creek",
+"cls": "Stream",
+"lon": -115.789594,
+"lat": 45.777404
+},
+{
+"id": 385022,
+"name": "Lochsa River",
+"cls": "Stream",
+"lon": -115.599593,
+"lat": 46.140191
+},
+{
+"id": 385028,
+"name": "Lodge Creek",
+"cls": "Stream",
+"lon": -115.674872,
+"lat": 46.136855
+},
+{
+"id": 385030,
+"name": "Lodge Point",
+"cls": "Summit",
+"lon": -115.671826,
+"lat": 46.113545
+},
+{
+"id": 385994,
+"name": "Lone Fir Hill",
+"cls": "Summit",
+"lon": -116.052803,
+"lat": 45.798583
+},
+{
+"id": 385997,
+"name": "Lone Park Creek",
+"cls": "Stream",
+"lon": -115.239021,
+"lat": 45.638807
+},
+{
+"id": 386001,
+"name": "Lone Pine Creek",
+"cls": "Stream",
+"lon": -115.009572,
+"lat": 46.109645
+},
+{
+"id": 386009,
+"name": "Lone Pine Point",
+"cls": "Cliff",
+"lon": -115.017905,
+"lat": 46.082423
+},
+{
+"id": 386059,
+"name": "Long Haul Creek",
+"cls": "Stream",
+"lon": -116.146825,
+"lat": 46.00989
+},
+{
+"id": 386069,
+"name": "Long Meadow",
+"cls": "Flat",
+"lon": -115.809312,
+"lat": 45.603239
+},
+{
+"id": 386070,
+"name": "Long Meadow Creek",
+"cls": "Stream",
+"lon": -115.791255,
+"lat": 45.539629
+},
+{
+"id": 400447,
+"name": "Long Tom Bar",
+"cls": "Bar",
+"lon": -115.881532,
+"lat": 45.459628
+},
+{
+"id": 386084,
+"name": "Long Tom Creek",
+"cls": "Stream",
+"lon": -115.880698,
+"lat": 45.45935
+},
+{
+"id": 386085,
+"name": "Long Tom Creek",
+"cls": "Stream",
+"lon": -115.477083,
+"lat": 45.539914
+},
+{
+"id": 386101,
+"name": "Looking Glass Butte",
+"cls": "Summit",
+"lon": -116.060595,
+"lat": 45.467192
+},
+{
+"id": 386102,
+"name": "Looking Glass Creek",
+"cls": "Stream",
+"lon": -116.107922,
+"lat": 45.441289
+},
+{
+"id": 386104,
+"name": "Lookout Butte",
+"cls": "Summit",
+"lon": -115.659262,
+"lat": 46.045805
+},
+{
+"id": 386123,
+"name": "Loon Creek",
+"cls": "Stream",
+"lon": -115.395416,
+"lat": 45.753526
+},
+{
+"id": 386155,
+"name": "Lost Hunter Creek",
+"cls": "Stream",
+"lon": -115.37597,
+"lat": 45.60186
+},
+{
+"id": 386161,
+"name": "Lost Lake",
+"cls": "Lake",
+"lon": -115.741368,
+"lat": 45.715192
+},
+{
+"id": 386170,
+"name": "Lost Meadows",
+"cls": "Flat",
+"lon": -116.062376,
+"lat": 45.799895
+},
+{
+"id": 386173,
+"name": "Lost Mule Creek",
+"cls": "Stream",
+"lon": -115.820431,
+"lat": 46.034347
+},
+{
+"id": 386194,
+"name": "Lottie Creek",
+"cls": "Stream",
+"lon": -115.587926,
+"lat": 46.148802
+},
+{
+"id": 400448,
+"name": "Lovell Gulch",
+"cls": "Valley",
+"lon": -115.935989,
+"lat": 45.474889
+},
+{
+"id": 396823,
+"name": "Lowell",
+"cls": "Populated Place",
+"lon": -115.595704,
+"lat": 46.14408
+},
+{
+"id": 399968,
+"name": "Lower Gospel Lake",
+"cls": "Lake",
+"lon": -115.950272,
+"lat": 45.636998
+},
+{
+"id": 399969,
+"name": "Lower Knob Lake",
+"cls": "Lake",
+"lon": -115.918629,
+"lat": 45.630089
+},
+{
+"id": 386249,
+"name": "Lower Trout Creek Meadows",
+"cls": "Flat",
+"lon": -115.301798,
+"lat": 45.416306
+},
+{
+"id": 386250,
+"name": "Lower Twentymile Meadows",
+"cls": "Flat",
+"lon": -115.749315,
+"lat": 45.760183
+},
+{
+"id": 386339,
+"name": "Mackey Creek",
+"cls": "Stream",
+"lon": -115.657924,
+"lat": 45.754075
+},
+{
+"id": 386354,
+"name": "Maggie Creek",
+"cls": "Stream",
+"lon": -115.94071,
+"lat": 46.141846
+},
+{
+"id": 386360,
+"name": "Magpie Creek",
+"cls": "Stream",
+"lon": -115.153461,
+"lat": 45.547974
+},
+{
+"id": 399979,
+"name": "Maiden Creek",
+"cls": "Stream",
+"lon": -115.195412,
+"lat": 46.067143
+},
+{
+"id": 386408,
+"name": "Mallard Creek Falls",
+"cls": "Falls",
+"lon": -115.297983,
+"lat": 45.565576
+},
+{
+"id": 396846,
+"name": "Mammoth Mountain",
+"cls": "Summit",
+"lon": -115.483599,
+"lat": 45.457038
+},
+{
+"id": 386451,
+"name": "Marble Butte",
+"cls": "Summit",
+"lon": -115.848998,
+"lat": 45.540732
+},
+{
+"id": 386453,
+"name": "Marble Creek",
+"cls": "Stream",
+"lon": -115.91904,
+"lat": 45.741567
+},
+{
+"id": 386458,
+"name": "Marble Point",
+"cls": "Cliff",
+"lon": -115.944873,
+"lat": 45.716566
+},
+{
+"id": 394509,
+"name": "Mare Creek",
+"cls": "Stream",
+"lon": -115.621258,
+"lat": 45.930187
+},
+{
+"id": 386470,
+"name": "Markham Creek",
+"cls": "Stream",
+"lon": -115.960153,
+"lat": 45.794898
+},
+{
+"id": 386498,
+"name": "Marten Creek",
+"cls": "Stream",
+"lon": -115.052907,
+"lat": 46.098256
+},
+{
+"id": 386500,
+"name": "Marten Hill",
+"cls": "Summit",
+"lon": -115.973338,
+"lat": 45.554437
+},
+{
+"id": 386502,
+"name": "Marten Hot Springs",
+"cls": "Spring",
+"lon": -115.021794,
+"lat": 46.005478
+},
+{
+"id": 386504,
+"name": "Marten Meadows",
+"cls": "Flat",
+"lon": -115.38264,
+"lat": 45.948249
+},
+{
+"id": 386538,
+"name": "Matteson Creek",
+"cls": "Stream",
+"lon": -115.137908,
+"lat": 45.873809
+},
+{
+"id": 386539,
+"name": "Matteson Ridge",
+"cls": "Ridge",
+"lon": -115.151871,
+"lat": 45.836626
+},
+{
+"id": 386545,
+"name": "Maurice Creek",
+"cls": "Stream",
+"lon": -115.500976,
+"lat": 45.839635
+},
+{
+"id": 386548,
+"name": "Maxwell Creek",
+"cls": "Stream",
+"lon": -115.784308,
+"lat": 45.430464
+},
+{
+"id": 386550,
+"name": "Maxwell Point",
+"cls": "Summit",
+"lon": -115.811895,
+"lat": 45.443864
+},
+{
+"id": 386579,
+"name": "McComas Meadows",
+"cls": "Flat",
+"lon": -115.91682,
+"lat": 45.903232
+},
+{
+"id": 386624,
+"name": "McGuire Creek",
+"cls": "Stream",
+"lon": -115.528474,
+"lat": 45.578802
+},
+{
+"id": 386646,
+"name": "McKinzie Creek",
+"cls": "Stream",
+"lon": -116.280153,
+"lat": 45.666559
+},
+{
+"id": 386690,
+"name": "Meadow Creek",
+"cls": "Stream",
+"lon": -115.105685,
+"lat": 45.874643
+},
+{
+"id": 386696,
+"name": "Meadow Creek",
+"cls": "Stream",
+"lon": -115.296805,
+"lat": 46.045197
+},
+{
+"id": 386704,
+"name": "Meadow Creek",
+"cls": "Stream",
+"lon": -115.932088,
+"lat": 45.482126
+},
+{
+"id": 399989,
+"name": "Meadow Creek",
+"cls": "Stream",
+"lon": -115.929319,
+"lat": 45.828788
+},
+{
+"id": 386672,
+"name": "Meadow of Doubt",
+"cls": "Flat",
+"lon": -115.173738,
+"lat": 45.460751
+},
+{
+"id": 386733,
+"name": "Meeker Creek",
+"cls": "Stream",
+"lon": -115.021517,
+"lat": 46.100201
+},
+{
+"id": 386734,
+"name": "Meeker Point",
+"cls": "Summit",
+"lon": -115.013448,
+"lat": 46.128558
+},
+{
+"id": 393804,
+"name": "Meeker Ridge",
+"cls": "Ridge",
+"lon": -115.005126,
+"lat": 46.160292
+},
+{
+"id": 386752,
+"name": "Merron Creek",
+"cls": "Stream",
+"lon": -115.978762,
+"lat": 45.723509
+},
+{
+"id": 386738,
+"name": "Merton Creek",
+"cls": "Stream",
+"lon": -115.995429,
+"lat": 45.725176
+},
+{
+"id": 1777318,
+"name": "Merton Creek Saddle",
+"cls": "Gap",
+"lon": -115.973207,
+"lat": 45.73101
+},
+{
+"id": 386767,
+"name": "Mica Creek",
+"cls": "Stream",
+"lon": -115.196245,
+"lat": 46.021587
+},
+{
+"id": 396887,
+"name": "Midasville",
+"cls": "Populated Place",
+"lon": -115.470139,
+"lat": 45.560192
+},
+{
+"id": 386805,
+"name": "Middle Fork Clear Creek",
+"cls": "Stream",
+"lon": -115.782374,
+"lat": 46.05046
+},
+{
+"id": 386806,
+"name": "Middle Fork Clearwater River",
+"cls": "Stream",
+"lon": -115.982377,
+"lat": 46.145456
+},
+{
+"id": 386836,
+"name": "Middle Fork Red River",
+"cls": "Stream",
+"lon": -115.413194,
+"lat": 45.657971
+},
+{
+"id": 399993,
+"name": "Middle Knob Lake",
+"cls": "Lake",
+"lon": -115.914657,
+"lat": 45.626234
+},
+{
+"id": 386862,
+"name": "Middle Meadow",
+"cls": "Flat",
+"lon": -115.179294,
+"lat": 45.471307
+},
+{
+"id": 386933,
+"name": "Mill Creek",
+"cls": "Stream",
+"lon": -116.008767,
+"lat": 45.934061
+},
+{
+"id": 386948,
+"name": "Mill Creek",
+"cls": "Stream",
+"lon": -115.93293,
+"lat": 45.829899
+},
+{
+"id": 386967,
+"name": "Miller Creek",
+"cls": "Stream",
+"lon": -116.065981,
+"lat": 45.549622
+},
+{
+"id": 386996,
+"name": "Mineral Hill",
+"cls": "Summit",
+"lon": -115.665212,
+"lat": 45.589798
+},
+{
+"id": 399998,
+"name": "Mink Creek",
+"cls": "Stream",
+"lon": -115.072352,
+"lat": 46.097145
+},
+{
+"id": 387025,
+"name": "Mink Peak",
+"cls": "Summit",
+"lon": -115.051504,
+"lat": 46.039083
+},
+{
+"id": 387035,
+"name": "Mirror Lake",
+"cls": "Lake",
+"lon": -115.703955,
+"lat": 45.620019
+},
+{
+"id": 387060,
+"name": "Moccasin Creek",
+"cls": "Stream",
+"lon": -115.592361,
+"lat": 45.424357
+},
+{
+"id": 387062,
+"name": "Moccasin Mountain",
+"cls": "Summit",
+"lon": -115.551556,
+"lat": 45.424921
+},
+{
+"id": 387090,
+"name": "Monroe Creek",
+"cls": "Stream",
+"lon": -115.485698,
+"lat": 45.870469
+},
+{
+"id": 396917,
+"name": "Monument Hill",
+"cls": "Summit",
+"lon": -115.892639,
+"lat": 45.886838
+},
+{
+"id": 387130,
+"name": "Moon Creek",
+"cls": "Stream",
+"lon": -116.080981,
+"lat": 45.570454
+},
+{
+"id": 387149,
+"name": "Moore Creek",
+"cls": "Stream",
+"lon": -115.338189,
+"lat": 45.484916
+},
+{
+"id": 387157,
+"name": "Moores Creek",
+"cls": "Stream",
+"lon": -115.838481,
+"lat": 45.676292
+},
+{
+"id": 387161,
+"name": "Moores Lake Creek",
+"cls": "Stream",
+"lon": -115.89126,
+"lat": 45.677402
+},
+{
+"id": 387164,
+"name": "Moose Butte",
+"cls": "Summit",
+"lon": -115.485275,
+"lat": 45.6827
+},
+{
+"id": 387165,
+"name": "Moose Butte Creek",
+"cls": "Stream",
+"lon": -115.354025,
+"lat": 45.709638
+},
+{
+"id": 387168,
+"name": "Moose Creek",
+"cls": "Stream",
+"lon": -115.57959,
+"lat": 45.829911
+},
+{
+"id": 387193,
+"name": "Moose Meadow Creek",
+"cls": "Stream",
+"lon": -115.513752,
+"lat": 45.62158
+},
+{
+"id": 387195,
+"name": "Moose Meadows",
+"cls": "Flat",
+"lon": -115.148744,
+"lat": 46.118811
+},
+{
+"id": 387209,
+"name": "Morgan Creek",
+"cls": "Stream",
+"lon": -115.658479,
+"lat": 45.735742
+},
+{
+"id": 387271,
+"name": "Moss Creek",
+"cls": "Stream",
+"lon": -115.2168,
+"lat": 45.881586
+},
+{
+"id": 396930,
+"name": "Mother Lode Hill",
+"cls": "Summit",
+"lon": -115.420084,
+"lat": 45.804669
+},
+{
+"id": 396932,
+"name": "Mount Idaho",
+"cls": "Populated Place",
+"lon": -116.0821,
+"lat": 45.903782
+},
+{
+"id": 397213,
+"name": "Mount Stewart",
+"cls": "Summit",
+"lon": -115.970589,
+"lat": 46.139661
+},
+{
+"id": 387296,
+"name": "Mountain Meadows",
+"cls": "Flat",
+"lon": -115.228743,
+"lat": 45.699085
+},
+{
+"id": 396935,
+"name": "Mud Springs",
+"cls": "Populated Place",
+"lon": -115.586257,
+"lat": 45.863522
+},
+{
+"id": 374073,
+"name": "Mulcahy Creek",
+"cls": "Stream",
+"lon": -115.562643,
+"lat": 45.690189
+},
+{
+"id": 387378,
+"name": "Mule Creek",
+"cls": "Stream",
+"lon": -115.032343,
+"lat": 45.411031
+},
+{
+"id": 387380,
+"name": "Mule Creek",
+"cls": "Stream",
+"lon": -115.63487,
+"lat": 45.925465
+},
+{
+"id": 387381,
+"name": "Mule Creek Point",
+"cls": "Summit",
+"lon": -115.014357,
+"lat": 45.437999
+},
+{
+"id": 387423,
+"name": "Music Bar",
+"cls": "Bar",
+"lon": -116.183477,
+"lat": 45.413231
+},
+{
+"id": 387438,
+"name": "Myers Creek",
+"cls": "Stream",
+"lon": -115.220686,
+"lat": 45.567418
+},
+{
+"id": 396949,
+"name": "Nellie Mountain",
+"cls": "Summit",
+"lon": -115.726418,
+"lat": 45.835366
+},
+{
+"id": 387509,
+"name": "Nelson Creek",
+"cls": "Stream",
+"lon": -115.979042,
+"lat": 45.832675
+},
+{
+"id": 396956,
+"name": "Newsome",
+"cls": "Populated Place",
+"lon": -115.630147,
+"lat": 45.907409
+},
+{
+"id": 387544,
+"name": "Newsome Creek",
+"cls": "Stream",
+"lon": -115.614868,
+"lat": 45.829076
+},
+{
+"id": 387576,
+"name": "Nineteenmile Creek",
+"cls": "Stream",
+"lon": -115.484034,
+"lat": 46.087138
+},
+{
+"id": 374155,
+"name": "Nipple Mountain",
+"cls": "Summit",
+"lon": -115.607886,
+"lat": 45.715182
+},
+{
+"id": 387582,
+"name": "Nixon Bar",
+"cls": "Bar",
+"lon": -115.062901,
+"lat": 45.510197
+},
+{
+"id": 387583,
+"name": "Nixon Creek",
+"cls": "Stream",
+"lon": -115.064012,
+"lat": 45.510753
+},
+{
+"id": 387587,
+"name": "No Business Creek",
+"cls": "Stream",
+"lon": -115.164299,
+"lat": 45.949642
+},
+{
+"id": 387588,
+"name": "No Business Creek",
+"cls": "Stream",
+"lon": -116.144873,
+"lat": 45.634618
+},
+{
+"id": 387591,
+"name": "No Man Creek",
+"cls": "Stream",
+"lon": -115.457914,
+"lat": 45.433526
+},
+{
+"id": 387600,
+"name": "Noble Creek",
+"cls": "Stream",
+"lon": -115.302078,
+"lat": 45.562417
+},
+{
+"id": 396964,
+"name": "North Blacktail Butte",
+"cls": "Summit",
+"lon": -115.963391,
+"lat": 45.914732
+},
+{
+"id": 387619,
+"name": "North Butte",
+"cls": "Summit",
+"lon": -115.856694,
+"lat": 45.518938
+},
+{
+"id": 387702,
+"name": "North Fork Goat Creek",
+"cls": "Stream",
+"lon": -114.963735,
+"lat": 45.9552
+},
+{
+"id": 387755,
+"name": "North Fork Queen Creek",
+"cls": "Stream",
+"lon": -115.404306,
+"lat": 45.851026
+},
+{
+"id": 387783,
+"name": "North Fork Skookumchuck Creek",
+"cls": "Stream",
+"lon": -116.250987,
+"lat": 45.70517
+},
+{
+"id": 387784,
+"name": "North Fork Slate Creek",
+"cls": "Stream",
+"lon": -116.119317,
+"lat": 45.639896
+},
+{
+"id": 387809,
+"name": "North Fork White Bird Creek",
+"cls": "Stream",
+"lon": -116.2321,
+"lat": 45.79128
+},
+{
+"id": 387830,
+"name": "North Meadow Creek",
+"cls": "Stream",
+"lon": -115.902375,
+"lat": 45.908232
+},
+{
+"id": 387834,
+"name": "North Pole",
+"cls": "Summit",
+"lon": -115.684213,
+"lat": 45.647102
+},
+{
+"id": 387847,
+"name": "North Star Meadows",
+"cls": "Flat",
+"lon": -115.440971,
+"lat": 45.533248
+},
+{
+"id": 387881,
+"name": "Nugget Creek",
+"cls": "Stream",
+"lon": -115.617091,
+"lat": 45.87991
+},
+{
+"id": 387883,
+"name": "Nugget Gulch",
+"cls": "Valley",
+"lon": -115.454815,
+"lat": 45.580924
+},
+{
+"id": 387885,
+"name": "Nugget Point",
+"cls": "Summit",
+"lon": -115.573763,
+"lat": 45.907524
+},
+{
+"id": 387889,
+"name": "Number One Creek",
+"cls": "Stream",
+"lon": -115.746263,
+"lat": 46.135742
+},
+{
+"id": 387890,
+"name": "Nut Basin",
+"cls": "Basin",
+"lon": -116.174592,
+"lat": 45.532675
+},
+{
+"id": 387891,
+"name": "Nut Basin Lake",
+"cls": "Lake",
+"lon": -116.16639,
+"lat": 45.530942
+},
+{
+"id": 387893,
+"name": "Nut Hill",
+"cls": "Summit",
+"lon": -115.519975,
+"lat": 45.554589
+},
+{
+"id": 387900,
+"name": "O'Hara Creek",
+"cls": "Stream",
+"lon": -115.518202,
+"lat": 46.085748
+},
+{
+"id": 387901,
+"name": "O'Hara Point",
+"cls": "Summit",
+"lon": -115.481498,
+"lat": 46.003325
+},
+{
+"id": 387902,
+"name": "O'Hara Saddle",
+"cls": "Gap",
+"lon": -115.517089,
+"lat": 45.952135
+},
+{
+"id": 396980,
+"name": "Old Golden",
+"cls": "Populated Place",
+"lon": -115.653758,
+"lat": 45.789075
+},
+{
+"id": 387949,
+"name": "Olive Creek",
+"cls": "Stream",
+"lon": -115.484584,
+"lat": 45.538803
+},
+{
+"id": 387977,
+"name": "Open Creek",
+"cls": "Stream",
+"lon": -115.838203,
+"lat": 45.67657
+},
+{
+"id": 387982,
+"name": "Orchard Creek",
+"cls": "Stream",
+"lon": -115.910709,
+"lat": 45.907676
+},
+{
+"id": 387989,
+"name": "Oregon Butte",
+"cls": "Summit",
+"lon": -115.668802,
+"lat": 45.521525
+},
+{
+"id": 387990,
+"name": "Oregon Butte Lake",
+"cls": "Lake",
+"lon": -115.667917,
+"lat": 45.526941
+},
+{
+"id": 396987,
+"name": "Orogrande",
+"cls": "Populated Place",
+"lon": -115.543476,
+"lat": 45.705467
+},
+{
+"id": 396988,
+"name": "Orogrande Summit",
+"cls": "Gap",
+"lon": -115.61431,
+"lat": 45.639633
+},
+{
+"id": 388013,
+"name": "Otter Butte",
+"cls": "Summit",
+"lon": -115.181637,
+"lat": 46.033059
+},
+{
+"id": 388014,
+"name": "Otter Creek",
+"cls": "Stream",
+"lon": -115.837095,
+"lat": 45.817124
+},
+{
+"id": 388018,
+"name": "Otter Creek",
+"cls": "Stream",
+"lon": -115.220691,
+"lat": 46.051031
+},
+{
+"id": 388023,
+"name": "Otterson Creek",
+"cls": "Stream",
+"lon": -115.220132,
+"lat": 45.776307
+},
+{
+"id": 388076,
+"name": "Ozark Creek",
+"cls": "Stream",
+"lon": -116.028202,
+"lat": 45.524623
+},
+{
+"id": 388082,
+"name": "Pack Creek",
+"cls": "Stream",
+"lon": -115.01596,
+"lat": 46.0277
+},
+{
+"id": 388094,
+"name": "Packer Creek",
+"cls": "Stream",
+"lon": -115.251525,
+"lat": 46.043809
+},
+{
+"id": 400577,
+"name": "Padrick Ridge",
+"cls": "Summit",
+"lon": -116.187951,
+"lat": 45.496227
+},
+{
+"id": 388125,
+"name": "Paine Creek",
+"cls": "Stream",
+"lon": -115.432636,
+"lat": 45.45436
+},
+{
+"id": 388128,
+"name": "Painter Bar",
+"cls": "Bar",
+"lon": -115.465414,
+"lat": 45.417415
+},
+{
+"id": 388131,
+"name": "Painter Point",
+"cls": "Cliff",
+"lon": -115.453192,
+"lat": 45.425471
+},
+{
+"id": 388237,
+"name": "Parsons Lake",
+"cls": "Lake",
+"lon": -115.152358,
+"lat": 46.143197
+},
+{
+"id": 388240,
+"name": "Partridge Creek",
+"cls": "Stream",
+"lon": -116.127643,
+"lat": 45.407955
+},
+{
+"id": 388257,
+"name": "Pat Brennan Creek",
+"cls": "Stream",
+"lon": -115.343191,
+"lat": 45.672138
+},
+{
+"id": 388267,
+"name": "Patrol Point",
+"cls": "Summit",
+"lon": -116.134027,
+"lat": 45.670723
+},
+{
+"id": 388291,
+"name": "Pea Creek",
+"cls": "Stream",
+"lon": -115.287915,
+"lat": 45.976029
+},
+{
+"id": 388312,
+"name": "Peasley Creek",
+"cls": "Stream",
+"lon": -115.819595,
+"lat": 45.816292
+},
+{
+"id": 388326,
+"name": "Pell Creek",
+"cls": "Stream",
+"lon": -115.284303,
+"lat": 45.950196
+},
+{
+"id": 388357,
+"name": "Pete Creek",
+"cls": "Stream",
+"lon": -115.62042,
+"lat": 45.60991
+},
+{
+"id": 388364,
+"name": "Peter Ready Creek",
+"cls": "Stream",
+"lon": -116.07654,
+"lat": 45.676286
+},
+{
+"id": 388365,
+"name": "Peter Ready Spring",
+"cls": "Spring",
+"lon": -116.054228,
+"lat": 45.679772
+},
+{
+"id": 388370,
+"name": "Peterson Creek",
+"cls": "Stream",
+"lon": -115.772645,
+"lat": 45.584629
+},
+{
+"id": 400453,
+"name": "Peterson Flat",
+"cls": "Flat",
+"lon": -115.925976,
+"lat": 45.441571
+},
+{
+"id": 388377,
+"name": "Peterson Point",
+"cls": "Cliff",
+"lon": -115.546536,
+"lat": 46.066024
+},
+{
+"id": 388446,
+"name": "Pig Foot Spring",
+"cls": "Spring",
+"lon": -116.060466,
+"lat": 45.724184
+},
+{
+"id": 388453,
+"name": "Pillar Creek",
+"cls": "Stream",
+"lon": -115.024294,
+"lat": 46.001867
+},
+{
+"id": 388455,
+"name": "Pilot Creek",
+"cls": "Stream",
+"lon": -115.630981,
+"lat": 45.907409
+},
+{
+"id": 388456,
+"name": "Pilot Knob",
+"cls": "Summit",
+"lon": -115.708427,
+"lat": 45.905605
+},
+{
+"id": 388461,
+"name": "Pilot Rock",
+"cls": "Summit",
+"lon": -115.716632,
+"lat": 45.918505
+},
+{
+"id": 388466,
+"name": "Pinchot Creek",
+"cls": "Stream",
+"lon": -115.120687,
+"lat": 46.088811
+},
+{
+"id": 388523,
+"name": "Pine Knob",
+"cls": "Summit",
+"lon": -115.681803,
+"lat": 46.088603
+},
+{
+"id": 388524,
+"name": "Pine Knob Creek",
+"cls": "Stream",
+"lon": -115.741262,
+"lat": 46.062129
+},
+{
+"id": 388536,
+"name": "Pinnacle Creek",
+"cls": "Stream",
+"lon": -116.193488,
+"lat": 45.772114
+},
+{
+"id": 388538,
+"name": "Pinnacle Ridge",
+"cls": "Ridge",
+"lon": -116.099544,
+"lat": 45.781488
+},
+{
+"id": 388554,
+"name": "Pioneer Gulch",
+"cls": "Valley",
+"lon": -116.030718,
+"lat": 45.52687
+},
+{
+"id": 374436,
+"name": "Plant Creek",
+"cls": "Stream",
+"lon": -116.169589,
+"lat": 45.434898
+},
+{
+"id": 374459,
+"name": "Plummer Creek",
+"cls": "Stream",
+"lon": -115.802088,
+"lat": 45.530462
+},
+{
+"id": 374462,
+"name": "Plummer Point",
+"cls": "Cliff",
+"lon": -115.835701,
+"lat": 45.566849
+},
+{
+"id": 388623,
+"name": "Poet Creek",
+"cls": "Stream",
+"lon": -115.034013,
+"lat": 45.722142
+},
+{
+"id": 388711,
+"name": "Polly Creek",
+"cls": "Stream",
+"lon": -115.667362,
+"lat": 45.432411
+},
+{
+"id": 388752,
+"name": "Porcupine Creek",
+"cls": "Stream",
+"lon": -115.811532,
+"lat": 45.502962
+},
+{
+"id": 388758,
+"name": "Porcupine Creek",
+"cls": "Stream",
+"lon": -115.06707,
+"lat": 45.689086
+},
+{
+"id": 388764,
+"name": "Porcupine Meadow",
+"cls": "Flat",
+"lon": -115.854311,
+"lat": 45.533516
+},
+{
+"id": 388787,
+"name": "Porters Mountain",
+"cls": "Summit",
+"lon": -115.457729,
+"lat": 45.728587
+},
+{
+"id": 397062,
+"name": "Potato Hill",
+"cls": "Summit",
+"lon": -115.774861,
+"lat": 46.068232
+},
+{
+"id": 388842,
+"name": "Power Creek",
+"cls": "Stream",
+"lon": -115.575696,
+"lat": 45.513523
+},
+{
+"id": 388843,
+"name": "Power Creek",
+"cls": "Stream",
+"lon": -115.170689,
+"lat": 46.077699
+},
+{
+"id": 398014,
+"name": "Prospect Point",
+"cls": "Summit",
+"lon": -115.188235,
+"lat": 45.944988
+},
+{
+"id": 388912,
+"name": "Prospector Creek",
+"cls": "Stream",
+"lon": -115.09207,
+"lat": 45.658253
+},
+{
+"id": 397072,
+"name": "Proux Mountain",
+"cls": "Summit",
+"lon": -115.624577,
+"lat": 45.781014
+},
+{
+"id": 388926,
+"name": "Pup Creek",
+"cls": "Stream",
+"lon": -115.147625,
+"lat": 45.37853
+},
+{
+"id": 388947,
+"name": "Pyramid Point",
+"cls": "Summit",
+"lon": -115.932913,
+"lat": 45.633229
+},
+{
+"id": 388959,
+"name": "Quaking Aspen Springs",
+"cls": "Spring",
+"lon": -115.048455,
+"lat": 45.434642
+},
+{
+"id": 388962,
+"name": "Quartz Creek",
+"cls": "Stream",
+"lon": -115.543754,
+"lat": 45.702967
+},
+{
+"id": 388975,
+"name": "Quartz Ridge",
+"cls": "Ridge",
+"lon": -115.896538,
+"lat": 45.858539
+},
+{
+"id": 388978,
+"name": "Quartzite Butte",
+"cls": "Summit",
+"lon": -115.743699,
+"lat": 45.516406
+},
+{
+"id": 388980,
+"name": "Quartzite Lake",
+"cls": "Lake",
+"lon": -115.746183,
+"lat": 45.524692
+},
+{
+"id": 388982,
+"name": "Quartzite Ridge",
+"cls": "Ridge",
+"lon": -115.722305,
+"lat": 45.530083
+},
+{
+"id": 388984,
+"name": "Queen Creek",
+"cls": "Stream",
+"lon": -115.050677,
+"lat": 45.399642
+},
+{
+"id": 388985,
+"name": "Queen Creek",
+"cls": "Stream",
+"lon": -115.415696,
+"lat": 45.849915
+},
+{
+"id": 388987,
+"name": "Queen Creek Meadow",
+"cls": "Flat",
+"lon": -115.098457,
+"lat": 45.428808
+},
+{
+"id": 388998,
+"name": "Rabbit Creek",
+"cls": "Stream",
+"lon": -115.60459,
+"lat": 45.828243
+},
+{
+"id": 388999,
+"name": "Rabbit Creek",
+"cls": "Stream",
+"lon": -115.281804,
+"lat": 46.00853
+},
+{
+"id": 389000,
+"name": "Rabbit Creek",
+"cls": "Stream",
+"lon": -115.875432,
+"lat": 46.026289
+},
+{
+"id": 389001,
+"name": "Rabbit Creek",
+"cls": "Stream",
+"lon": -115.408469,
+"lat": 45.49186
+},
+{
+"id": 389004,
+"name": "Rabbit Creek",
+"cls": "Stream",
+"lon": -115.652917,
+"lat": 45.424355
+},
+{
+"id": 389005,
+"name": "Rabbit Creek",
+"cls": "Stream",
+"lon": -115.977933,
+"lat": 46.067675
+},
+{
+"id": 389009,
+"name": "Rabbit Point",
+"cls": "Summit",
+"lon": -115.384567,
+"lat": 45.500465
+},
+{
+"id": 389012,
+"name": "Race Creek",
+"cls": "Stream",
+"lon": -115.283193,
+"lat": 46.043808
+},
+{
+"id": 389017,
+"name": "Rackliff Creek",
+"cls": "Stream",
+"lon": -115.494868,
+"lat": 46.084359
+},
+{
+"id": 389018,
+"name": "Radcliff Creek",
+"cls": "Stream",
+"lon": -115.645704,
+"lat": 45.954075
+},
+{
+"id": 389019,
+"name": "Radcliff Ridge",
+"cls": "Ridge",
+"lon": -115.6156,
+"lat": 46.006356
+},
+{
+"id": 389035,
+"name": "Rainbold Ridge",
+"cls": "Ridge",
+"lon": -115.812224,
+"lat": 45.776998
+},
+{
+"id": 389041,
+"name": "Rainbow Gulch",
+"cls": "Valley",
+"lon": -115.525329,
+"lat": 45.733026
+},
+{
+"id": 389045,
+"name": "Rainbow Lake",
+"cls": "Lake",
+"lon": -115.629498,
+"lat": 45.665182
+},
+{
+"id": 389055,
+"name": "Rainey Creek",
+"cls": "Stream",
+"lon": -115.166795,
+"lat": 45.585474
+},
+{
+"id": 389058,
+"name": "Rainey Point",
+"cls": "Summit",
+"lon": -115.14712,
+"lat": 45.60269
+},
+{
+"id": 389062,
+"name": "Rainy Day Creek",
+"cls": "Stream",
+"lon": -115.693759,
+"lat": 45.803518
+},
+{
+"id": 389063,
+"name": "Rainy Day Point",
+"cls": "Summit",
+"lon": -115.701588,
+"lat": 45.763054
+},
+{
+"id": 389065,
+"name": "Ralph Smith Creek",
+"cls": "Stream",
+"lon": -115.875985,
+"lat": 45.826845
+},
+{
+"id": 389085,
+"name": "Ranch Creek",
+"cls": "Stream",
+"lon": -116.174033,
+"lat": 45.425731
+},
+{
+"id": 389086,
+"name": "Ranch Creek",
+"cls": "Stream",
+"lon": -115.186793,
+"lat": 45.374085
+},
+{
+"id": 374578,
+"name": "Rattlesnake Bar",
+"cls": "Bar",
+"lon": -115.152072,
+"lat": 45.548252
+},
+{
+"id": 389150,
+"name": "Rattlesnake Creek",
+"cls": "Stream",
+"lon": -115.152905,
+"lat": 45.54853
+},
+{
+"id": 389154,
+"name": "Rattlesnake Lake",
+"cls": "Lake",
+"lon": -115.075106,
+"lat": 45.582387
+},
+{
+"id": 389161,
+"name": "Rattlesnake Point",
+"cls": "Summit",
+"lon": -115.108738,
+"lat": 45.555575
+},
+{
+"id": 389165,
+"name": "Rattlesnake Spring",
+"cls": "Spring",
+"lon": -116.020232,
+"lat": 45.407544
+},
+{
+"id": 389166,
+"name": "Rattlesnake Spring",
+"cls": "Spring",
+"lon": -115.099218,
+"lat": 45.553889
+},
+{
+"id": 389169,
+"name": "Raven Creek",
+"cls": "Stream",
+"lon": -115.161239,
+"lat": 45.549918
+},
+{
+"id": 389196,
+"name": "Red Horse Creek",
+"cls": "Stream",
+"lon": -115.400972,
+"lat": 45.794082
+},
+{
+"id": 389198,
+"name": "Red Horse Ridge",
+"cls": "Ridge",
+"lon": -115.3872,
+"lat": 45.821313
+},
+{
+"id": 389206,
+"name": "Red Lake",
+"cls": "Lake",
+"lon": -115.084624,
+"lat": 45.968687
+},
+{
+"id": 389207,
+"name": "Red Lake Creek",
+"cls": "Stream",
+"lon": -115.103741,
+"lat": 45.980754
+},
+{
+"id": 389220,
+"name": "Red Pine Creek",
+"cls": "Stream",
+"lon": -115.884042,
+"lat": 46.142126
+},
+{
+"id": 389229,
+"name": "Red Ridge",
+"cls": "Ridge",
+"lon": -116.13939,
+"lat": 45.79419
+},
+{
+"id": 389231,
+"name": "Red River",
+"cls": "Stream",
+"lon": -115.475142,
+"lat": 45.808525
+},
+{
+"id": 398037,
+"name": "Red River Hot Springs",
+"cls": "Populated Place",
+"lon": -115.200132,
+"lat": 45.787697
+},
+{
+"id": 397092,
+"name": "Red Rock Butte",
+"cls": "Cliff",
+"lon": -116.163768,
+"lat": 46.098782
+},
+{
+"id": 374622,
+"name": "Red Rock Creek",
+"cls": "Stream",
+"lon": -116.099323,
+"lat": 46.067394
+},
+{
+"id": 389257,
+"name": "Reed Bar",
+"cls": "Bar",
+"lon": -115.699314,
+"lat": 45.803796
+},
+{
+"id": 389261,
+"name": "Reed Creek",
+"cls": "Stream",
+"lon": -115.697925,
+"lat": 45.804351
+},
+{
+"id": 389262,
+"name": "Reed Creek",
+"cls": "Stream",
+"lon": -115.374301,
+"lat": 45.47186
+},
+{
+"id": 397094,
+"name": "Reed Mountain",
+"cls": "Summit",
+"lon": -115.715393,
+"lat": 45.836627
+},
+{
+"id": 389289,
+"name": "Relief Creek",
+"cls": "Stream",
+"lon": -115.519865,
+"lat": 45.749635
+},
+{
+"id": 389293,
+"name": "Remount",
+"cls": "Gap",
+"lon": -115.413754,
+"lat": 46.139362
+},
+{
+"id": 400059,
+"name": "Renshaw Creek",
+"cls": "Stream",
+"lon": -115.209302,
+"lat": 46.053531
+},
+{
+"id": 389318,
+"name": "Reverse Creek",
+"cls": "Stream",
+"lon": -115.29097,
+"lat": 45.970474
+},
+{
+"id": 389327,
+"name": "Rhett Creek",
+"cls": "Stream",
+"lon": -115.39458,
+"lat": 45.47186
+},
+{
+"id": 394119,
+"name": "Rhett Meadows",
+"cls": "Flat",
+"lon": -115.991257,
+"lat": 45.528513
+},
+{
+"id": 389345,
+"name": "Richardson Bar",
+"cls": "Bar",
+"lon": -115.257076,
+"lat": 45.538251
+},
+{
+"id": 389349,
+"name": "Richardson Creek",
+"cls": "Stream",
+"lon": -115.261243,
+"lat": 45.537973
+},
+{
+"id": 398046,
+"name": "Riggins Hot Springs",
+"cls": "Populated Place",
+"lon": -116.17181,
+"lat": 45.416842
+},
+{
+"id": 389370,
+"name": "Right Fork Fall Creek",
+"cls": "Stream",
+"lon": -115.68987,
+"lat": 45.836018
+},
+{
+"id": 389391,
+"name": "Ring Creek",
+"cls": "Stream",
+"lon": -114.968454,
+"lat": 45.598532
+},
+{
+"id": 389392,
+"name": "Ring Creek Point",
+"cls": "Cliff",
+"lon": -115.0129,
+"lat": 45.620476
+},
+{
+"id": 389422,
+"name": "Roar Creek",
+"cls": "Stream",
+"lon": -115.573481,
+"lat": 46.12158
+},
+{
+"id": 389434,
+"name": "Robbins Creek",
+"cls": "Stream",
+"lon": -116.026532,
+"lat": 45.426569
+},
+{
+"id": 389441,
+"name": "Robertson Creek",
+"cls": "Stream",
+"lon": -115.3043,
+"lat": 45.531861
+},
+{
+"id": 389447,
+"name": "Robin Creek",
+"cls": "Stream",
+"lon": -115.175132,
+"lat": 45.934364
+},
+{
+"id": 389475,
+"name": "Rock Creek",
+"cls": "Stream",
+"lon": -115.943756,
+"lat": 45.500459
+},
+{
+"id": 389476,
+"name": "Rock Creek",
+"cls": "Stream",
+"lon": -115.920709,
+"lat": 45.881843
+},
+{
+"id": 389477,
+"name": "Rock Creek",
+"cls": "Stream",
+"lon": -115.527091,
+"lat": 46.092414
+},
+{
+"id": 389506,
+"name": "Rock Creek Point",
+"cls": "Cliff",
+"lon": -115.919312,
+"lat": 45.521292
+},
+{
+"id": 400061,
+"name": "Rock Island",
+"cls": "Island",
+"lon": -115.423476,
+"lat": 46.081305
+},
+{
+"id": 398059,
+"name": "Rock Pillar",
+"cls": "Pillar",
+"lon": -115.065636,
+"lat": 45.995988
+},
+{
+"id": 398066,
+"name": "Rocky Peak",
+"cls": "Summit",
+"lon": -115.105243,
+"lat": 45.937415
+},
+{
+"id": 389562,
+"name": "Rocky Point",
+"cls": "Cape",
+"lon": -115.130404,
+"lat": 45.499085
+},
+{
+"id": 389593,
+"name": "Rooney Basin",
+"cls": "Basin",
+"lon": -116.191256,
+"lat": 45.436842
+},
+{
+"id": 389597,
+"name": "Root Creek",
+"cls": "Stream",
+"lon": -115.041791,
+"lat": 45.717698
+},
+{
+"id": 389644,
+"name": "Round Bottom Meadows",
+"cls": "Flat",
+"lon": -116.000149,
+"lat": 45.615178
+},
+{
+"id": 389646,
+"name": "Round Lake",
+"cls": "Lake",
+"lon": -115.673944,
+"lat": 45.54252
+},
+{
+"id": 389666,
+"name": "Round Top",
+"cls": "Summit",
+"lon": -115.983935,
+"lat": 45.605097
+},
+{
+"id": 397118,
+"name": "Round Top Mountain",
+"cls": "Summit",
+"lon": -115.381818,
+"lat": 46.128815
+},
+{
+"id": 389687,
+"name": "Royal Creek",
+"cls": "Stream",
+"lon": -116.098202,
+"lat": 45.524899
+},
+{
+"id": 389691,
+"name": "Rubie Creek",
+"cls": "Stream",
+"lon": -116.078758,
+"lat": 45.545455
+},
+{
+"id": 389707,
+"name": "Ruby Lake",
+"cls": "Lake",
+"lon": -115.663564,
+"lat": 45.570948
+},
+{
+"id": 389711,
+"name": "Ruby Rapids",
+"cls": "Rapids",
+"lon": -116.194576,
+"lat": 45.404042
+},
+{
+"id": 389717,
+"name": "Ruff Creek",
+"cls": "Stream",
+"lon": -115.345134,
+"lat": 45.483805
+},
+{
+"id": 389720,
+"name": "Rugged Creek",
+"cls": "Stream",
+"lon": -115.629861,
+"lat": 45.407412
+},
+{
+"id": 389722,
+"name": "Rumpus Creek",
+"cls": "Stream",
+"lon": -115.479032,
+"lat": 45.921858
+},
+{
+"id": 389725,
+"name": "Running Creek",
+"cls": "Stream",
+"lon": -114.833174,
+"lat": 45.918812
+},
+{
+"id": 389727,
+"name": "Running Lake",
+"cls": "Lake",
+"lon": -115.047904,
+"lat": 45.914778
+},
+{
+"id": 389752,
+"name": "Ryan Creek",
+"cls": "Stream",
+"lon": -115.365692,
+"lat": 45.695471
+},
+{
+"id": 389763,
+"name": "Sabe Creek",
+"cls": "Stream",
+"lon": -115.024566,
+"lat": 45.507697
+},
+{
+"id": 389766,
+"name": "Sable Creek",
+"cls": "Stream",
+"lon": -115.218467,
+"lat": 45.881308
+},
+{
+"id": 389767,
+"name": "Sable Hill",
+"cls": "Summit",
+"lon": -115.191844,
+"lat": 45.858058
+},
+{
+"id": 389778,
+"name": "Saddle Creek",
+"cls": "Stream",
+"lon": -114.968454,
+"lat": 45.603809
+},
+{
+"id": 389779,
+"name": "Saddle Creek",
+"cls": "Stream",
+"lon": -115.507923,
+"lat": 46.019358
+},
+{
+"id": 389781,
+"name": "Saddle Fork",
+"cls": "Stream",
+"lon": -115.091242,
+"lat": 46.142145
+},
+{
+"id": 389788,
+"name": "Saddle Ridge",
+"cls": "Ridge",
+"lon": -115.46318,
+"lat": 46.046615
+},
+{
+"id": 389847,
+"name": "Sally Ann Creek",
+"cls": "Stream",
+"lon": -115.963211,
+"lat": 46.00934
+},
+{
+"id": 400069,
+"name": "Salmon River",
+"cls": "Stream",
+"lon": -116.793493,
+"lat": 45.856273
+},
+{
+"id": 400069,
+"name": "Salmon River",
+"cls": "Stream",
+"lon": -116.793493,
+"lat": 45.856273
+},
+{
+"id": 400069,
+"name": "Salmon River",
+"cls": "Stream",
+"lon": -116.793493,
+"lat": 45.856273
+},
+{
+"id": 400069,
+"name": "Salmon River",
+"cls": "Stream",
+"lon": -116.793493,
+"lat": 45.856273
+},
+{
+"id": 400069,
+"name": "Salmon River",
+"cls": "Stream",
+"lon": -116.793493,
+"lat": 45.856273
+},
+{
+"id": 389849,
+"name": "Salmon River Breaks",
+"cls": "Cliff",
+"lon": -115.190685,
+"lat": 45.568807
+},
+{
+"id": 389859,
+"name": "Salmon River Mountains",
+"cls": "Range",
+"lon": -114.202857,
+"lat": 44.655763
+},
+{
+"id": 389859,
+"name": "Salmon River Mountains",
+"cls": "Range",
+"lon": -114.202857,
+"lat": 44.655763
+},
+{
+"id": 389868,
+"name": "Salt Creek",
+"cls": "Stream",
+"lon": -115.126238,
+"lat": 45.615752
+},
+{
+"id": 400479,
+"name": "Sampson",
+"cls": "Populated Place",
+"lon": -116.008479,
+"lat": 45.517679
+},
+{
+"id": 389881,
+"name": "Sams Creek",
+"cls": "Stream",
+"lon": -115.496806,
+"lat": 45.536025
+},
+{
+"id": 389888,
+"name": "Sand Creek",
+"cls": "Stream",
+"lon": -115.084019,
+"lat": 46.051311
+},
+{
+"id": 389891,
+"name": "Sand Creek",
+"cls": "Stream",
+"lon": -116.005146,
+"lat": 45.509624
+},
+{
+"id": 389918,
+"name": "Santiam Creek",
+"cls": "Stream",
+"lon": -115.632368,
+"lat": 45.814353
+},
+{
+"id": 389920,
+"name": "Sapp Creek",
+"cls": "Stream",
+"lon": -115.224853,
+"lat": 45.560196
+},
+{
+"id": 389958,
+"name": "Sawmill Creek",
+"cls": "Stream",
+"lon": -115.635147,
+"lat": 45.907965
+},
+{
+"id": 389971,
+"name": "Sawmill Creek",
+"cls": "Stream",
+"lon": -115.530976,
+"lat": 45.720468
+},
+{
+"id": 389999,
+"name": "Sawyer Ridge",
+"cls": "Ridge",
+"lon": -115.954988,
+"lat": 45.684317
+},
+{
+"id": 390030,
+"name": "Schooner Creek",
+"cls": "Stream",
+"lon": -115.340969,
+"lat": 45.697416
+},
+{
+"id": 390033,
+"name": "Schwar Creek",
+"cls": "Stream",
+"lon": -115.117074,
+"lat": 45.881309
+},
+{
+"id": 390034,
+"name": "Schwartz Creek",
+"cls": "Stream",
+"lon": -116.005433,
+"lat": 45.913506
+},
+{
+"id": 400458,
+"name": "Scott Saddle",
+"cls": "Gap",
+"lon": -115.992088,
+"lat": 45.451847
+},
+{
+"id": 393858,
+"name": "Scotts Bluff",
+"cls": "Cliff",
+"lon": -115.691255,
+"lat": 45.599075
+},
+{
+"id": 390064,
+"name": "Seaburg",
+"cls": "Populated Place",
+"lon": -116.030978,
+"lat": 45.476013
+},
+{
+"id": 390071,
+"name": "Sears Creek",
+"cls": "Stream",
+"lon": -115.964045,
+"lat": 45.978229
+},
+{
+"id": 390099,
+"name": "Selway Falls",
+"cls": "Falls",
+"lon": -115.307252,
+"lat": 46.0519
+},
+{
+"id": 390102,
+"name": "Selway River",
+"cls": "Stream",
+"lon": -115.599593,
+"lat": 46.140191
+},
+{
+"id": 390112,
+"name": "Service Flats",
+"cls": "Flat",
+"lon": -116.1671,
+"lat": 45.818503
+},
+{
+"id": 390121,
+"name": "Sevenmile Creek",
+"cls": "Stream",
+"lon": -116.072654,
+"lat": 46.209067
+},
+{
+"id": 390134,
+"name": "Shake Creek",
+"cls": "Stream",
+"lon": -115.242635,
+"lat": 45.892419
+},
+{
+"id": 390156,
+"name": "Sharman Creek",
+"cls": "Stream",
+"lon": -115.394583,
+"lat": 45.727415
+},
+{
+"id": 390192,
+"name": "Sheep Creek",
+"cls": "Stream",
+"lon": -115.992932,
+"lat": 45.837952
+},
+{
+"id": 390215,
+"name": "Sheep Creek",
+"cls": "Stream",
+"lon": -115.810976,
+"lat": 45.46824
+},
+{
+"id": 400460,
+"name": "Sheep Creek Bar",
+"cls": "Bar",
+"lon": -115.803754,
+"lat": 45.469352
+},
+{
+"id": 400461,
+"name": "Sheep Creek Rapids",
+"cls": "Rapids",
+"lon": -115.809309,
+"lat": 45.469351
+},
+{
+"id": 390226,
+"name": "Sheep Drive Ridge",
+"cls": "Ridge",
+"lon": -115.306956,
+"lat": 45.887367
+},
+{
+"id": 390232,
+"name": "Sheep Hill",
+"cls": "Summit",
+"lon": -115.088208,
+"lat": 45.588329
+},
+{
+"id": 397200,
+"name": "Sheep Meadow",
+"cls": "Flat",
+"lon": -115.735145,
+"lat": 45.604907
+},
+{
+"id": 390243,
+"name": "Sheep Mountain",
+"cls": "Summit",
+"lon": -115.855045,
+"lat": 45.578044
+},
+{
+"id": 390252,
+"name": "Sheep Ridge",
+"cls": "Ridge",
+"lon": -115.979484,
+"lat": 45.856862
+},
+{
+"id": 390257,
+"name": "Sheep Spring",
+"cls": "Spring",
+"lon": -115.094495,
+"lat": 45.587999
+},
+{
+"id": 390260,
+"name": "Sheep Spring Lake",
+"cls": "Lake",
+"lon": -115.092648,
+"lat": 45.584277
+},
+{
+"id": 397155,
+"name": "Shells Lick",
+"cls": "Populated Place",
+"lon": -116.12793,
+"lat": 45.706562
+},
+{
+"id": 390327,
+"name": "Shining Butte",
+"cls": "Summit",
+"lon": -115.730831,
+"lat": 45.555615
+},
+{
+"id": 390328,
+"name": "Shining Lake",
+"cls": "Lake",
+"lon": -115.71787,
+"lat": 45.557615
+},
+{
+"id": 390338,
+"name": "Shissler Creek",
+"cls": "Stream",
+"lon": -115.210688,
+"lat": 45.779085
+},
+{
+"id": 390407,
+"name": "Siegel Creek",
+"cls": "Stream",
+"lon": -115.387361,
+"lat": 45.773527
+},
+{
+"id": 390410,
+"name": "Silge Creek",
+"cls": "Stream",
+"lon": -115.247909,
+"lat": 45.54464
+},
+{
+"id": 390411,
+"name": "Sill Creek",
+"cls": "Stream",
+"lon": -115.912099,
+"lat": 46.018232
+},
+{
+"id": 390427,
+"name": "Silver Creek",
+"cls": "Stream",
+"lon": -115.791539,
+"lat": 45.805459
+},
+{
+"id": 390432,
+"name": "Silver Creek",
+"cls": "Stream",
+"lon": -115.539865,
+"lat": 45.715468
+},
+{
+"id": 390439,
+"name": "Silver Dome",
+"cls": "Summit",
+"lon": -115.767915,
+"lat": 45.889898
+},
+{
+"id": 390453,
+"name": "Silver Ridge",
+"cls": "Ridge",
+"lon": -115.768387,
+"lat": 45.881601
+},
+{
+"id": 390457,
+"name": "Silver Spur Creek",
+"cls": "Stream",
+"lon": -115.603475,
+"lat": 45.556856
+},
+{
+"id": 390458,
+"name": "Silver Spur Ridge",
+"cls": "Ridge",
+"lon": -115.570986,
+"lat": 45.579805
+},
+{
+"id": 390466,
+"name": "Simmons Creek",
+"cls": "Stream",
+"lon": -115.219856,
+"lat": 45.866863
+},
+{
+"id": 390469,
+"name": "Simmons Ridge",
+"cls": "Ridge",
+"lon": -115.281469,
+"lat": 45.859664
+},
+{
+"id": 390474,
+"name": "Sing Lee Creek",
+"cls": "Stream",
+"lon": -115.625702,
+"lat": 45.88352
+},
+{
+"id": 397167,
+"name": "Sinker Mountain",
+"cls": "Summit",
+"lon": -115.399545,
+"lat": 45.588685
+},
+{
+"id": 390499,
+"name": "Sixmile Creek",
+"cls": "Stream",
+"lon": -115.659035,
+"lat": 45.764353
+},
+{
+"id": 390506,
+"name": "Sixtysix Creek",
+"cls": "Stream",
+"lon": -115.397083,
+"lat": 45.746582
+},
+{
+"id": 390508,
+"name": "Sixtytwo Ridge",
+"cls": "Ridge",
+"lon": -115.04014,
+"lat": 46.206683
+},
+{
+"id": 390536,
+"name": "Skull Creek",
+"cls": "Stream",
+"lon": -115.108734,
+"lat": 45.376863
+},
+{
+"id": 390560,
+"name": "Slate Creek",
+"cls": "Stream",
+"lon": -116.283763,
+"lat": 45.639893
+},
+{
+"id": 400092,
+"name": "Slate Lake",
+"cls": "Lake",
+"lon": -115.941089,
+"lat": 45.597551
+},
+{
+"id": 399232,
+"name": "Slate Lakes",
+"cls": "Lake",
+"lon": -115.941089,
+"lat": 45.597551
+},
+{
+"id": 390568,
+"name": "Slate Point",
+"cls": "Summit",
+"lon": -116.133768,
+"lat": 45.598652
+},
+{
+"id": 390575,
+"name": "Slaughter Creek",
+"cls": "Stream",
+"lon": -115.774033,
+"lat": 45.568796
+},
+{
+"id": 390602,
+"name": "Slide Creek",
+"cls": "Stream",
+"lon": -116.145706,
+"lat": 45.636562
+},
+{
+"id": 390610,
+"name": "Slide Creek",
+"cls": "Stream",
+"lon": -115.334578,
+"lat": 45.487416
+},
+{
+"id": 390611,
+"name": "Slide Creek",
+"cls": "Stream",
+"lon": -115.450144,
+"lat": 46.083805
+},
+{
+"id": 390615,
+"name": "Slide Creek",
+"cls": "Stream",
+"lon": -115.251799,
+"lat": 45.671862
+},
+{
+"id": 400094,
+"name": "Slippy Creek",
+"cls": "Stream",
+"lon": -116.28293,
+"lat": 45.662948
+},
+{
+"id": 390643,
+"name": "Sly Ridge",
+"cls": "Ridge",
+"lon": -116.179815,
+"lat": 45.697047
+},
+{
+"id": 390657,
+"name": "Smith Canyon",
+"cls": "Valley",
+"lon": -116.045799,
+"lat": 45.423501
+},
+{
+"id": 390738,
+"name": "Snoose Creek",
+"cls": "Stream",
+"lon": -115.894873,
+"lat": 45.745456
+},
+{
+"id": 390779,
+"name": "Snowslide Creek",
+"cls": "Stream",
+"lon": -115.152076,
+"lat": 45.961587
+},
+{
+"id": 390802,
+"name": "Sob Creek",
+"cls": "Stream",
+"lon": -115.348196,
+"lat": 46.062973
+},
+{
+"id": 390803,
+"name": "Sob Point",
+"cls": "Summit",
+"lon": -115.420129,
+"lat": 46.030421
+},
+{
+"id": 390806,
+"name": "Soda Creek",
+"cls": "Stream",
+"lon": -115.257078,
+"lat": 45.756307
+},
+{
+"id": 390807,
+"name": "Soda Creek Point",
+"cls": "Cliff",
+"lon": -115.225688,
+"lat": 45.728529
+},
+{
+"id": 390829,
+"name": "Solo Creek",
+"cls": "Stream",
+"lon": -115.752929,
+"lat": 46.039072
+},
+{
+"id": 390841,
+"name": "Sourdough Creek",
+"cls": "Stream",
+"lon": -115.890428,
+"lat": 45.725734
+},
+{
+"id": 390845,
+"name": "Sourdough Peak",
+"cls": "Summit",
+"lon": -115.815841,
+"lat": 45.72706
+},
+{
+"id": 390883,
+"name": "South Fork Big Mallard Creek",
+"cls": "Stream",
+"lon": -115.253744,
+"lat": 45.662973
+},
+{
+"id": 390907,
+"name": "South Fork Clear Creek",
+"cls": "Stream",
+"lon": -115.815153,
+"lat": 46.043236
+},
+{
+"id": 390908,
+"name": "South Fork Clearwater River",
+"cls": "Stream",
+"lon": -115.982377,
+"lat": 46.145733
+},
+{
+"id": 390914,
+"name": "South Fork Cottonwood Creek",
+"cls": "Stream",
+"lon": -116.141824,
+"lat": 46.022669
+},
+{
+"id": 390924,
+"name": "South Fork Dillinger Creek",
+"cls": "Stream",
+"lon": -115.15596,
+"lat": 45.49464
+},
+{
+"id": 390928,
+"name": "South Fork Dump Creek",
+"cls": "Stream",
+"lon": -116.02321,
+"lat": 45.846562
+},
+{
+"id": 390936,
+"name": "South Fork Fivemile Creek",
+"cls": "Stream",
+"lon": -115.335139,
+"lat": 45.952695
+},
+{
+"id": 390939,
+"name": "South Fork Gilmore Creek",
+"cls": "Stream",
+"lon": -115.884873,
+"lat": 45.775734
+},
+{
+"id": 391002,
+"name": "South Fork Red River",
+"cls": "Stream",
+"lon": -115.345692,
+"lat": 45.710749
+},
+{
+"id": 391012,
+"name": "South Fork Running Creek",
+"cls": "Stream",
+"lon": -114.9454,
+"lat": 45.844644
+},
+{
+"id": 391027,
+"name": "South Fork Skookumchuck Creek",
+"cls": "Stream",
+"lon": -116.250987,
+"lat": 45.70517
+},
+{
+"id": 391057,
+"name": "South Fork White Bird Creek",
+"cls": "Stream",
+"lon": -116.2321,
+"lat": 45.791558
+},
+{
+"id": 391088,
+"name": "Space Creek",
+"cls": "Stream",
+"lon": -115.89182,
+"lat": 45.90351
+},
+{
+"id": 391098,
+"name": "Sparrow Creek",
+"cls": "Stream",
+"lon": -115.192633,
+"lat": 45.930197
+},
+{
+"id": 391099,
+"name": "Sparrow Point",
+"cls": "Summit",
+"lon": -115.203731,
+"lat": 45.911024
+},
+{
+"id": 391128,
+"name": "Split Rock Rapids",
+"cls": "Rapids",
+"lon": -115.239172,
+"lat": 45.555478
+},
+{
+"id": 391136,
+"name": "Spook Creek",
+"cls": "Stream",
+"lon": -115.08485,
+"lat": 45.87631
+},
+{
+"id": 375200,
+"name": "Spread Creek",
+"cls": "Stream",
+"lon": -115.095682,
+"lat": 45.654086
+},
+{
+"id": 391146,
+"name": "Spread Creek Point",
+"cls": "Summit",
+"lon": -115.024277,
+"lat": 45.642969
+},
+{
+"id": 391147,
+"name": "Spread Point Lake",
+"cls": "Lake",
+"lon": -115.00982,
+"lat": 45.644034
+},
+{
+"id": 391148,
+"name": "Spring Bar",
+"cls": "Bar",
+"lon": -116.152366,
+"lat": 45.425732
+},
+{
+"id": 391163,
+"name": "Spring Creek",
+"cls": "Stream",
+"lon": -115.098737,
+"lat": 45.646864
+},
+{
+"id": 391178,
+"name": "Spring Creek",
+"cls": "Stream",
+"lon": -116.151533,
+"lat": 45.426288
+},
+{
+"id": 391179,
+"name": "Spring Creek",
+"cls": "Stream",
+"lon": -115.46931,
+"lat": 45.921859
+},
+{
+"id": 391180,
+"name": "Spring Creek",
+"cls": "Stream",
+"lon": -115.349028,
+"lat": 45.952417
+},
+{
+"id": 391186,
+"name": "Spring Creek",
+"cls": "Stream",
+"lon": -115.350412,
+"lat": 45.481305
+},
+{
+"id": 391263,
+"name": "Spur Creek",
+"cls": "Stream",
+"lon": -115.258468,
+"lat": 45.877974
+},
+{
+"id": 391268,
+"name": "Square Lake",
+"cls": "Lake",
+"lon": -115.636662,
+"lat": 45.598711
+},
+{
+"id": 397199,
+"name": "Square Mountain",
+"cls": "Summit",
+"lon": -115.863059,
+"lat": 45.598479
+},
+{
+"id": 391270,
+"name": "Square Mountain Creek",
+"cls": "Stream",
+"lon": -115.853481,
+"lat": 45.66407
+},
+{
+"id": 395986,
+"name": "Square Mountain Lake",
+"cls": "Lake",
+"lon": -115.865345,
+"lat": 45.605977
+},
+{
+"id": 398170,
+"name": "Square Rock",
+"cls": "Summit",
+"lon": -115.009215,
+"lat": 45.978715
+},
+{
+"id": 391271,
+"name": "Square Rock Lake",
+"cls": "Lake",
+"lon": -115.014788,
+"lat": 45.985727
+},
+{
+"id": 391324,
+"name": "Squirrel Creek",
+"cls": "Stream",
+"lon": -115.283193,
+"lat": 46.013808
+},
+{
+"id": 391395,
+"name": "Steckner Creek",
+"cls": "Stream",
+"lon": -115.305413,
+"lat": 45.739917
+},
+{
+"id": 391417,
+"name": "Steep Creek",
+"cls": "Stream",
+"lon": -114.989287,
+"lat": 45.546865
+},
+{
+"id": 391461,
+"name": "Stillman Creek",
+"cls": "Stream",
+"lon": -115.51959,
+"lat": 46.061858
+},
+{
+"id": 391463,
+"name": "Stillman Point",
+"cls": "Cliff",
+"lon": -115.464866,
+"lat": 46.057971
+},
+{
+"id": 398187,
+"name": "Stites",
+"cls": "Populated Place",
+"lon": -115.976266,
+"lat": 46.091565
+},
+{
+"id": 391499,
+"name": "Storm Creek",
+"cls": "Stream",
+"lon": -115.846819,
+"lat": 45.941012
+},
+{
+"id": 391519,
+"name": "Straight Creek",
+"cls": "Stream",
+"lon": -115.504029,
+"lat": 45.532692
+},
+{
+"id": 391552,
+"name": "Stuart Hot Springs",
+"cls": "Spring",
+"lon": -115.090687,
+"lat": 46.137978
+},
+{
+"id": 391559,
+"name": "Studebaker Saddle",
+"cls": "Gap",
+"lon": -115.950976,
+"lat": 45.421571
+},
+{
+"id": 391586,
+"name": "Sugarloaf",
+"cls": "Summit",
+"lon": -115.947193,
+"lat": 45.942113
+},
+{
+"id": 391587,
+"name": "Sugarloaf Butte",
+"cls": "Summit",
+"lon": -115.655807,
+"lat": 45.450392
+},
+{
+"id": 391617,
+"name": "Summit Creek",
+"cls": "Stream",
+"lon": -115.310134,
+"lat": 45.57325
+},
+{
+"id": 391621,
+"name": "Summit Creek",
+"cls": "Stream",
+"lon": -116.017645,
+"lat": 45.497402
+},
+{
+"id": 391629,
+"name": "Summit Flat",
+"cls": "Flat",
+"lon": -115.584311,
+"lat": 45.73991
+},
+{
+"id": 391657,
+"name": "Sunny Bar",
+"cls": "Bar",
+"lon": -115.043734,
+"lat": 45.513531
+},
+{
+"id": 391689,
+"name": "Surveyor Creek",
+"cls": "Stream",
+"lon": -115.759316,
+"lat": 45.795183
+},
+{
+"id": 391694,
+"name": "Suttler Creek",
+"cls": "Stream",
+"lon": -115.758485,
+"lat": 46.145464
+},
+{
+"id": 391700,
+"name": "Swale Creek",
+"cls": "Stream",
+"lon": -115.44653,
+"lat": 45.849081
+},
+{
+"id": 391716,
+"name": "Swan Creek",
+"cls": "Stream",
+"lon": -115.889042,
+"lat": 45.904899
+},
+{
+"id": 391717,
+"name": "Swan Creek",
+"cls": "Stream",
+"lon": -115.748207,
+"lat": 46.136853
+},
+{
+"id": 395027,
+"name": "Swartz Meadow",
+"cls": "Flat",
+"lon": -116.114043,
+"lat": 45.78045
+},
+{
+"id": 397229,
+"name": "Swartz Meadow Point",
+"cls": "Summit",
+"lon": -116.115209,
+"lat": 45.783832
+},
+{
+"id": 391757,
+"name": "Swede Creek",
+"cls": "Stream",
+"lon": -115.910153,
+"lat": 45.907121
+},
+{
+"id": 391762,
+"name": "Swede Ridge",
+"cls": "Ridge",
+"lon": -115.884323,
+"lat": 45.89304
+},
+{
+"id": 397231,
+"name": "Sweeny Hill",
+"cls": "Summit",
+"lon": -115.450514,
+"lat": 45.827462
+},
+{
+"id": 391765,
+"name": "Sweet Anise Spring",
+"cls": "Spring",
+"lon": -115.859331,
+"lat": 45.517503
+},
+{
+"id": 391778,
+"name": "Swift Creek",
+"cls": "Stream",
+"lon": -115.893205,
+"lat": 45.694902
+},
+{
+"id": 391781,
+"name": "Swiftwater Creek",
+"cls": "Stream",
+"lon": -115.573203,
+"lat": 46.115191
+},
+{
+"id": 400464,
+"name": "T-Bone Creek",
+"cls": "Stream",
+"lon": -115.767364,
+"lat": 45.45213
+},
+{
+"id": 393847,
+"name": "T-Bone Creek Rapids",
+"cls": "Rapids",
+"lon": -115.767919,
+"lat": 45.451853
+},
+{
+"id": 391798,
+"name": "Table Meadows",
+"cls": "Flat",
+"lon": -115.512922,
+"lat": 45.932691
+},
+{
+"id": 400548,
+"name": "Tahoe",
+"cls": "Populated Place",
+"lon": -115.807097,
+"lat": 46.096294
+},
+{
+"id": 391817,
+"name": "Tahoe Creek",
+"cls": "Stream",
+"lon": -115.768763,
+"lat": 46.121296
+},
+{
+"id": 391818,
+"name": "Tahoe Ridge",
+"cls": "Ridge",
+"lon": -115.846914,
+"lat": 46.097136
+},
+{
+"id": 391827,
+"name": "Tamarack Creek",
+"cls": "Stream",
+"lon": -115.155964,
+"lat": 45.86992
+},
+{
+"id": 391834,
+"name": "Tamarack Ridge",
+"cls": "Ridge",
+"lon": -115.995104,
+"lat": 45.782061
+},
+{
+"id": 391837,
+"name": "Tamarack Saddle",
+"cls": "Gap",
+"lon": -115.187076,
+"lat": 45.849919
+},
+{
+"id": 391840,
+"name": "Tango Creek",
+"cls": "Stream",
+"lon": -115.041518,
+"lat": 46.103534
+},
+{
+"id": 391869,
+"name": "Taylor Creek",
+"cls": "Stream",
+"lon": -115.782369,
+"lat": 45.658516
+},
+{
+"id": 400465,
+"name": "Taylor Gulch",
+"cls": "Valley",
+"lon": -115.973583,
+"lat": 45.439415
+},
+{
+"id": 391887,
+"name": "Telcher Creek",
+"cls": "Stream",
+"lon": -116.259325,
+"lat": 45.926832
+},
+{
+"id": 391894,
+"name": "Telephone Creek",
+"cls": "Stream",
+"lon": -116.079592,
+"lat": 45.572121
+},
+{
+"id": 391898,
+"name": "Telephone Creek",
+"cls": "Stream",
+"lon": -115.422085,
+"lat": 45.864359
+},
+{
+"id": 391903,
+"name": "Telephone Ridge",
+"cls": "Ridge",
+"lon": -116.111321,
+"lat": 45.573845
+},
+{
+"id": 391918,
+"name": "Tenmile Creek",
+"cls": "Stream",
+"lon": -115.683481,
+"lat": 45.806018
+},
+{
+"id": 391919,
+"name": "Tenmile Flat",
+"cls": "Flat",
+"lon": -115.797374,
+"lat": 45.948514
+},
+{
+"id": 391920,
+"name": "Tenmile Hill",
+"cls": "Summit",
+"lon": -115.712797,
+"lat": 45.69409
+},
+{
+"id": 391921,
+"name": "Tenmile Meadows",
+"cls": "Flat",
+"lon": -115.706257,
+"lat": 45.681018
+},
+{
+"id": 391923,
+"name": "Tenmile Ridge",
+"cls": "Ridge",
+"lon": -115.681376,
+"lat": 45.651704
+},
+{
+"id": 391932,
+"name": "Tepee Creek",
+"cls": "Stream",
+"lon": -115.22958,
+"lat": 46.048809
+},
+{
+"id": 393915,
+"name": "Tepee Creek",
+"cls": "Stream",
+"lon": -115.460136,
+"lat": 45.429637
+},
+{
+"id": 397239,
+"name": "Tepee Creek",
+"cls": "Stream",
+"lon": -116.02932,
+"lat": 45.774618
+},
+{
+"id": 391938,
+"name": "Tepee Flats",
+"cls": "Flat",
+"lon": -115.674587,
+"lat": 45.53741
+},
+{
+"id": 375508,
+"name": "Thacker Lateral",
+"cls": "Canal",
+"lon": -116.632923,
+"lat": 43.561278
+},
+{
+"id": 375508,
+"name": "Thacker Lateral",
+"cls": "Canal",
+"lon": -116.632923,
+"lat": 43.561278
+},
+{
+"id": 375508,
+"name": "Thacker Lateral",
+"cls": "Canal",
+"lon": -116.632923,
+"lat": 43.561278
+},
+{
+"id": 391967,
+"name": "The Horn",
+"cls": "Summit",
+"lon": -115.815789,
+"lat": 46.09526
+},
+{
+"id": 391977,
+"name": "The Narrows",
+"cls": "Valley",
+"lon": -115.598474,
+"lat": 45.875215
+},
+{
+"id": 392078,
+"name": "Three Devils Creek",
+"cls": "Stream",
+"lon": -115.64376,
+"lat": 46.135745
+},
+{
+"id": 400135,
+"name": "Three Links Creek",
+"cls": "Stream",
+"lon": -115.072074,
+"lat": 46.098256
+},
+{
+"id": 392089,
+"name": "Three Prong Creek",
+"cls": "Stream",
+"lon": -115.114573,
+"lat": 45.825476
+},
+{
+"id": 392103,
+"name": "Threemile Creek",
+"cls": "Stream",
+"lon": -115.980433,
+"lat": 46.049619
+},
+{
+"id": 392166,
+"name": "Timothy Flats",
+"cls": "Flat",
+"lon": -115.26736,
+"lat": 46.076031
+},
+{
+"id": 392209,
+"name": "Tollgate Creek",
+"cls": "Stream",
+"lon": -116.09071,
+"lat": 45.797116
+},
+{
+"id": 392226,
+"name": "Tomato Point",
+"cls": "Summit",
+"lon": -115.715127,
+"lat": 45.418792
+},
+{
+"id": 399316,
+"name": "Too Kush Creek",
+"cls": "Stream",
+"lon": -115.941265,
+"lat": 46.137957
+},
+{
+"id": 392281,
+"name": "Trail Creek",
+"cls": "Stream",
+"lon": -115.601812,
+"lat": 45.827965
+},
+{
+"id": 392290,
+"name": "Trail Creek",
+"cls": "Stream",
+"lon": -115.240411,
+"lat": 45.760752
+},
+{
+"id": 392351,
+"name": "Trapper Creek",
+"cls": "Stream",
+"lon": -115.345136,
+"lat": 45.673527
+},
+{
+"id": 392409,
+"name": "Trough Creek",
+"cls": "Stream",
+"lon": -116.074872,
+"lat": 45.629342
+},
+{
+"id": 392410,
+"name": "Trout Creek",
+"cls": "Stream",
+"lon": -115.330967,
+"lat": 45.495749
+},
+{
+"id": 392416,
+"name": "Trout Creek",
+"cls": "Stream",
+"lon": -115.890984,
+"lat": 45.758512
+},
+{
+"id": 392425,
+"name": "Trout Creek Ridge",
+"cls": "Ridge",
+"lon": -115.310397,
+"lat": 45.450466
+},
+{
+"id": 392458,
+"name": "Turnbull Creek",
+"cls": "Stream",
+"lon": -116.092091,
+"lat": 45.522677
+},
+{
+"id": 400553,
+"name": "Turner",
+"cls": "Populated Place",
+"lon": -115.937921,
+"lat": 45.456293
+},
+{
+"id": 392484,
+"name": "Twentymile Bar",
+"cls": "Bar",
+"lon": -115.467089,
+"lat": 46.08686
+},
+{
+"id": 392485,
+"name": "Twentymile Butte",
+"cls": "Summit",
+"lon": -115.74772,
+"lat": 45.712204
+},
+{
+"id": 392486,
+"name": "Twentymile Creek",
+"cls": "Stream",
+"lon": -115.763482,
+"lat": 45.794905
+},
+{
+"id": 398269,
+"name": "Twentymile Lake",
+"cls": "Lake",
+"lon": -115.74311,
+"lat": 45.703215
+},
+{
+"id": 392492,
+"name": "Twentythree Mile Creek",
+"cls": "Stream",
+"lon": -115.412365,
+"lat": 46.076028
+},
+{
+"id": 375622,
+"name": "Twin Buttes",
+"cls": "Summit",
+"lon": -116.127794,
+"lat": 46.108767
+},
+{
+"id": 392501,
+"name": "Twin Cabins Creek",
+"cls": "Stream",
+"lon": -116.065431,
+"lat": 45.765729
+},
+{
+"id": 392521,
+"name": "Twin Lakes",
+"cls": "Lake",
+"lon": -115.829869,
+"lat": 45.626849
+},
+{
+"id": 392526,
+"name": "Twin Lakes",
+"cls": "Lake",
+"lon": -115.837094,
+"lat": 45.621608
+},
+{
+"id": 392531,
+"name": "Twin Lakes Creek",
+"cls": "Stream",
+"lon": -115.827648,
+"lat": 45.664348
+},
+{
+"id": 392602,
+"name": "Umatilla Creek",
+"cls": "Stream",
+"lon": -115.548754,
+"lat": 45.69519
+},
+{
+"id": 392604,
+"name": "Umbrella Butte",
+"cls": "Summit",
+"lon": -115.9528,
+"lat": 45.586374
+},
+{
+"id": 400149,
+"name": "Upper Gospel Lake",
+"cls": "Lake",
+"lon": -115.951686,
+"lat": 45.630535
+},
+{
+"id": 400150,
+"name": "Upper Knob Lake",
+"cls": "Lake",
+"lon": -115.919626,
+"lat": 45.619083
+},
+{
+"id": 400152,
+"name": "Upper Slate Lake",
+"cls": "Lake",
+"lon": -115.947448,
+"lat": 45.592734
+},
+{
+"id": 392659,
+"name": "Upper Trilby Lake",
+"cls": "Lake",
+"lon": -115.003256,
+"lat": 45.656112
+},
+{
+"id": 392683,
+"name": "Van Buren Creek",
+"cls": "Stream",
+"lon": -116.08348,
+"lat": 45.532399
+},
+{
+"id": 392686,
+"name": "Van Creek",
+"cls": "Stream",
+"lon": -116.139311,
+"lat": 45.427121
+},
+{
+"id": 392695,
+"name": "Van Ridge",
+"cls": "Ridge",
+"lon": -116.13422,
+"lat": 45.487457
+},
+{
+"id": 392720,
+"name": "Vermilion Creek",
+"cls": "Stream",
+"lon": -115.115685,
+"lat": 45.896587
+},
+{
+"id": 392721,
+"name": "Vermilion Peak",
+"cls": "Summit",
+"lon": -115.136983,
+"lat": 45.928787
+},
+{
+"id": 392723,
+"name": "Vetter Creek",
+"cls": "Stream",
+"lon": -115.515975,
+"lat": 45.641302
+},
+{
+"id": 392726,
+"name": "Vicory Creek",
+"cls": "Stream",
+"lon": -115.615424,
+"lat": 45.857409
+},
+{
+"id": 392730,
+"name": "Victor Creek",
+"cls": "Stream",
+"lon": -116.100424,
+"lat": 45.510177
+},
+{
+"id": 392740,
+"name": "Vinegar Creek",
+"cls": "Stream",
+"lon": -115.904032,
+"lat": 45.459627
+},
+{
+"id": 400467,
+"name": "Vinegar Creek Rapids",
+"cls": "Rapids",
+"lon": -115.906532,
+"lat": 45.459071
+},
+{
+"id": 400488,
+"name": "Vitta Point",
+"cls": "Summit",
+"lon": -115.308847,
+"lat": 45.55684
+},
+{
+"id": 392792,
+"name": "Wall Creek",
+"cls": "Stream",
+"lon": -115.9521,
+"lat": 46.010452
+},
+{
+"id": 392794,
+"name": "Wall Point",
+"cls": "Summit",
+"lon": -115.851166,
+"lat": 45.965014
+},
+{
+"id": 392893,
+"name": "Warm Springs Creek",
+"cls": "Stream",
+"lon": -116.179866,
+"lat": 45.415731
+},
+{
+"id": 400468,
+"name": "Warnock Ridge",
+"cls": "Ridge",
+"lon": -115.903925,
+"lat": 45.48104
+},
+{
+"id": 392907,
+"name": "Wart Creek",
+"cls": "Stream",
+"lon": -115.514868,
+"lat": 46.00408
+},
+{
+"id": 392911,
+"name": "Wash Creek",
+"cls": "Stream",
+"lon": -115.413476,
+"lat": 46.07575
+},
+{
+"id": 392947,
+"name": "Waterspout Creek",
+"cls": "Stream",
+"lon": -116.118761,
+"lat": 45.639341
+},
+{
+"id": 392960,
+"name": "Weasel Creek",
+"cls": "Stream",
+"lon": -115.062352,
+"lat": 46.095756
+},
+{
+"id": 392963,
+"name": "Weasel Point",
+"cls": "Summit",
+"lon": -115.062553,
+"lat": 46.07311
+},
+{
+"id": 393018,
+"name": "West Branch South Fork Clear Creek",
+"cls": "Stream",
+"lon": -115.763763,
+"lat": 45.980737
+},
+{
+"id": 393037,
+"name": "West Fork Allison Creek",
+"cls": "Stream",
+"lon": -116.169312,
+"lat": 45.450731
+},
+{
+"id": 393038,
+"name": "West Fork American River",
+"cls": "Stream",
+"lon": -115.466254,
+"lat": 45.913248
+},
+{
+"id": 393040,
+"name": "West Fork Anderson Creek",
+"cls": "Stream",
+"lon": -115.282914,
+"lat": 45.903251
+},
+{
+"id": 393049,
+"name": "West Fork Big Creek",
+"cls": "Stream",
+"lon": -115.515141,
+"lat": 45.622135
+},
+{
+"id": 393051,
+"name": "West Fork Big Elk Creek",
+"cls": "Stream",
+"lon": -115.495144,
+"lat": 45.879636
+},
+{
+"id": 393072,
+"name": "West Fork Chamberlain Creek",
+"cls": "Stream",
+"lon": -115.16707,
+"lat": 45.382696
+},
+{
+"id": 393074,
+"name": "West Fork Clear Creek",
+"cls": "Stream",
+"lon": -115.822653,
+"lat": 46.042681
+},
+{
+"id": 393079,
+"name": "West Fork Cougar Creek",
+"cls": "Stream",
+"lon": -115.866541,
+"lat": 45.847123
+},
+{
+"id": 393086,
+"name": "West Fork Crooked Creek",
+"cls": "Stream",
+"lon": -115.623196,
+"lat": 45.471022
+},
+{
+"id": 393087,
+"name": "West Fork Crooked River",
+"cls": "Stream",
+"lon": -115.548754,
+"lat": 45.69519
+},
+{
+"id": 393108,
+"name": "West Fork Gedney Creek",
+"cls": "Stream",
+"lon": -115.294305,
+"lat": 46.093808
+},
+{
+"id": 393110,
+"name": "West Fork Gospel Creek",
+"cls": "Stream",
+"lon": -115.89376,
+"lat": 45.683513
+},
+{
+"id": 393113,
+"name": "West Fork Grouse Creek",
+"cls": "Stream",
+"lon": -115.978209,
+"lat": 45.820175
+},
+{
+"id": 393144,
+"name": "West Fork Meadow Creek",
+"cls": "Stream",
+"lon": -116.005701,
+"lat": 45.518235
+},
+{
+"id": 393156,
+"name": "West Fork Newsome Creek",
+"cls": "Stream",
+"lon": -115.617924,
+"lat": 45.864632
+},
+{
+"id": 393160,
+"name": "West Fork O'Hara Creek",
+"cls": "Stream",
+"lon": -115.523757,
+"lat": 45.998802
+},
+{
+"id": 393165,
+"name": "West Fork Peasley Creek",
+"cls": "Stream",
+"lon": -115.800984,
+"lat": 45.899347
+},
+{
+"id": 393169,
+"name": "West Fork Point",
+"cls": "Summit",
+"lon": -115.551052,
+"lat": 46.005694
+},
+{
+"id": 393178,
+"name": "West Fork Rattlesnake Creek",
+"cls": "Stream",
+"lon": -115.139571,
+"lat": 45.561863
+},
+{
+"id": 393179,
+"name": "West Fork Red River",
+"cls": "Stream",
+"lon": -115.402638,
+"lat": 45.652971
+},
+{
+"id": 393181,
+"name": "West Fork Robbins Creek",
+"cls": "Stream",
+"lon": -116.031533,
+"lat": 45.442402
+},
+{
+"id": 393186,
+"name": "West Fork Sable Creek",
+"cls": "Stream",
+"lon": -115.220967,
+"lat": 45.857419
+},
+{
+"id": 393212,
+"name": "West Fork Three Links Creek",
+"cls": "Stream",
+"lon": -115.09402,
+"lat": 46.142978
+},
+{
+"id": 393216,
+"name": "West Fork Twentymile Creek",
+"cls": "Stream",
+"lon": -115.757926,
+"lat": 45.766016
+},
+{
+"id": 393224,
+"name": "West Fork Wickiup Creek",
+"cls": "Stream",
+"lon": -115.882374,
+"lat": 45.833511
+},
+{
+"id": 393267,
+"name": "Wet Meadows",
+"cls": "Flat",
+"lon": -115.267076,
+"lat": 45.471306
+},
+{
+"id": 393277,
+"name": "Wheeler Creek",
+"cls": "Stream",
+"lon": -115.482086,
+"lat": 45.786302
+},
+{
+"id": 393278,
+"name": "Wheeler Mountain",
+"cls": "Summit",
+"lon": -115.457905,
+"lat": 45.770185
+},
+{
+"id": 393291,
+"name": "Whiskey Creek",
+"cls": "Stream",
+"lon": -115.501254,
+"lat": 45.829358
+},
+{
+"id": 393296,
+"name": "Whiskey Gulch",
+"cls": "Valley",
+"lon": -115.535692,
+"lat": 45.861331
+},
+{
+"id": 400171,
+"name": "Whisky Bob Creek",
+"cls": "Stream",
+"lon": -115.717363,
+"lat": 45.445187
+},
+{
+"id": 393306,
+"name": "Whistling Pig Canyon",
+"cls": "Valley",
+"lon": -115.6223,
+"lat": 45.609956
+},
+{
+"id": 399710,
+"name": "Whistling Pig Creek",
+"cls": "Stream",
+"lon": -115.622365,
+"lat": 45.610188
+},
+{
+"id": 393308,
+"name": "Whitaker Creek",
+"cls": "Stream",
+"lon": -115.417363,
+"lat": 45.853526
+},
+{
+"id": 393315,
+"name": "White Bird Meadow",
+"cls": "Flat",
+"lon": -115.190962,
+"lat": 45.515751
+},
+{
+"id": 393369,
+"name": "White Sand Creek",
+"cls": "Stream",
+"lon": -116.022645,
+"lat": 45.493235
+},
+{
+"id": 393394,
+"name": "Whitman Creek",
+"cls": "Stream",
+"lon": -115.91682,
+"lat": 45.904898
+},
+{
+"id": 393405,
+"name": "Wickiup Creek",
+"cls": "Stream",
+"lon": -115.878763,
+"lat": 45.826567
+},
+{
+"id": 393409,
+"name": "Widow Bar",
+"cls": "Bar",
+"lon": -115.349578,
+"lat": 45.482416
+},
+{
+"id": 393413,
+"name": "Wigwam Creek",
+"cls": "Stream",
+"lon": -115.356249,
+"lat": 45.821583
+},
+{
+"id": 393442,
+"name": "Wildhorse Creek",
+"cls": "Stream",
+"lon": -115.638755,
+"lat": 45.633521
+},
+{
+"id": 393445,
+"name": "Wildhorse Lake",
+"cls": "Lake",
+"lon": -115.645482,
+"lat": 45.652728
+},
+{
+"id": 393461,
+"name": "Williams Creek",
+"cls": "Stream",
+"lon": -115.656535,
+"lat": 45.730186
+},
+{
+"id": 393470,
+"name": "Williams Creek Ridge",
+"cls": "Ridge",
+"lon": -115.612379,
+"lat": 45.725651
+},
+{
+"id": 393491,
+"name": "Willow Creek",
+"cls": "Stream",
+"lon": -116.109872,
+"lat": 45.63823
+},
+{
+"id": 393517,
+"name": "Willow Flat",
+"cls": "Flat",
+"lon": -116.046538,
+"lat": 45.629065
+},
+{
+"id": 393545,
+"name": "Wilson Creek",
+"cls": "Stream",
+"lon": -115.817375,
+"lat": 46.145462
+},
+{
+"id": 393566,
+"name": "Wind River",
+"cls": "Stream",
+"lon": -115.942921,
+"lat": 45.455182
+},
+{
+"id": 393567,
+"name": "Wind River Meadows",
+"cls": "Flat",
+"lon": -115.932647,
+"lat": 45.593791
+},
+{
+"id": 375970,
+"name": "Windy Saddle",
+"cls": "Gap",
+"lon": -115.042349,
+"lat": 45.882977
+},
+{
+"id": 393595,
+"name": "Wing Creek",
+"cls": "Stream",
+"lon": -115.776816,
+"lat": 45.794627
+},
+{
+"id": 400176,
+"name": "Winona",
+"cls": "Populated Place",
+"lon": -116.107934,
+"lat": 46.132118
+},
+{
+"id": 400432,
+"name": "Wisdom Creek",
+"cls": "Stream",
+"lon": -115.851809,
+"lat": 45.461017
+},
+{
+"id": 393608,
+"name": "Wiseboy Creek",
+"cls": "Stream",
+"lon": -115.714034,
+"lat": 45.651296
+},
+{
+"id": 400234,
+"name": "Wiseboy Lakes",
+"cls": "Lake",
+"lon": -115.700251,
+"lat": 45.629048
+},
+{
+"id": 393613,
+"name": "Witsher Creek",
+"cls": "Stream",
+"lon": -115.969696,
+"lat": 45.442673
+},
+{
+"id": 393621,
+"name": "Wolf Creek",
+"cls": "Stream",
+"lon": -115.126799,
+"lat": 46.088533
+},
+{
+"id": 393636,
+"name": "Wolf Point",
+"cls": "Cliff",
+"lon": -115.099297,
+"lat": 46.070755
+},
+{
+"id": 376009,
+"name": "Yellow Bull Spring",
+"cls": "Spring",
+"lon": -116.164666,
+"lat": 46.098217
+},
+{
+"id": 393749,
+"name": "Yellow Pine Bar",
+"cls": "Bar",
+"lon": -115.251798,
+"lat": 45.543806
+},
+{
+"id": 393765,
+"name": "Yew Creek",
+"cls": "Stream",
+"lon": -115.854319,
+"lat": 45.934623
+},
+{
+"id": 393767,
+"name": "Yew Ridge",
+"cls": "Ridge",
+"lon": -115.845695,
+"lat": 45.926562
+},
+{
+"id": 394322,
+"name": "York",
+"cls": "Populated Place",
+"lon": -115.479588,
+"lat": 45.909081
+}
+]

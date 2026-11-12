@@ -31,6 +31,13 @@ URL options: `?nointro=1`, `?on=sma,mlrs`, `?off=terr`, `?shot=target&n=1` (also
 `build.py` reads the Elk City folders in `/workspace` (`elk-city-prospect`, `elk_city_gold`, `elk-city-geology`) and the statewide Idaho BLM SMA data, and writes `data/*.js` and `img/`.
 Needs shapely, rasterio, pyproj, Pillow. Then `python3 build.py`.
 
+`tools/fetch_refs.py` caches the independent location references in `tools/ref/` (USGS GNIS names, BLM PLSS sections). build.py uses them to anchor every hand-placed marker and to check MRDS points.
+
+## Location checks (Nov 2026)
+- District markers and old-report leads are no longer typed coordinates. Each is anchored by name or ID to a USGS GNIS feature or an MRDS record, and the anchor is shown in its popup. The Crooked River (IC-7023) and upper Newsome Creek leads also draw their reach on the NHD stream line.
+- MRDS points are never moved. Each is tested against the PLSS section in its own record and its own "N mi DIR of TOWN" text. Points that disagree by more than about 1 to 1.5 km, and district-level records, get an "Approx. location" badge with the reason.
+- The score and frontier overlays are warped to Web Mercator, which removes a drift of about 15 m mid-image.
+
 ## Verify
 `tools/verify_layers.mjs` toggles every layer on and reports console errors (Playwright). `tools/take_shots.mjs` regenerates `shots/`.
 
@@ -38,6 +45,6 @@ Needs shapely, rasterio, pyproj, Pillow. Then `python3 build.py`.
 - Screening only. No grade, tonnage or production data exist for any target.
 - Most high scores are historic workings. The realistic play is brownfield benches and paleochannels.
 - Suction dredging is closed on all South Fork tributaries and below Harpster Bridge. Check the current IDWR/DEQ/USFS rules, and whether anything changed for 2027.
-- Land status is generalized. "Private / unknown" is not confirmed private. MLRS polygons are PLSS-approximate. District markers are approximate.
+- Land status is generalized. "Private / unknown" is not confirmed private. MLRS polygons are PLSS-approximate. District markers sit at a GNIS town or stream mouth, not a surveyed district centre. About 50 MRDS records are flagged where their own data disagree.
 
 Basemaps © Esri and contributors. Data sources are listed in the app (Rules and History tabs).

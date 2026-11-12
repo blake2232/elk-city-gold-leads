@@ -185,7 +185,7 @@ async function ensure(id) {
 }
 async function toggleLayer(id, on) {
   vis[id] = on; const L = BYID[id];
-  if (L.dom) { (markers[id] || []).forEach((m) => (m.getElement().style.display = on ? '' : 'none')); return; }
+  if (L.dom) { (markers[id] || []).forEach((m) => (m.getElement().style.display = on ? '' : 'none')); if (id === 'leads' && map.getLayer('lead-reach')) map.setLayoutProperty('lead-reach', 'visibility', on ? 'visible' : 'none'); return; }
   if (on) await ensure(id);
   for (const lid of L.ids) if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', on ? 'visible' : 'none');
 }
@@ -205,13 +205,18 @@ function buildItems() {
     const lc = landCls(t.sma), fr = t.sel !== 'full-model';
     addMarker(it, 'targets', mkEl('tgt' + (t.rank === 1 ? ' top' : '') + (fr ? ' fr' : ''), String(t.rank), LAND_COLOR[lc]));
   }
+  const reaches = C.leads.filter((l) => l.line).map((l) => ({ type: 'Feature', geometry: l.line, properties: { id: l.id } }));
+  if (reaches.length && !map.getSource('lead-reach')) {
+    map.addSource('lead-reach', { type: 'geojson', data: { type: 'FeatureCollection', features: reaches } });
+    map.addLayer({ id: 'lead-reach', type: 'line', source: 'lead-reach', layout: { visibility: vis.leads ? 'visible' : 'none', 'line-cap': 'round' }, paint: { 'line-color': '#ff8a3d', 'line-width': 4, 'line-dasharray': [1.5, 1.2], 'line-opacity': 0.95 } }, B.pt);
+  }
   for (const l of C.leads) { const it = { kind: 'lead', key: l.id, l, lat: l.lat, lon: l.lon, name: l.name, sub: l.src, tag: 'Lead' }; items.push(it); addMarker(it, 'leads', mkEl('lead', '★')); }
   for (const d of C.districts) { const it = { kind: 'district', key: d.id, d, lat: d.lat, lon: d.lon, name: d.name + (['american-river', 'red-river', 'crooked-orogrande'].includes(d.id) ? '' : ' district'), sub: d.anchor, tag: 'History' }; items.push(it); d.item = it; addMarker(it, 'districts', mkEl('dist', 'H')); }
   for (const s of C.sites) items.push({ kind: 'site', key: 's' + s.id, s, lat: s.lat, lon: s.lon, name: s.name, sub: `${s.t === 'Not typed' ? '' : s.t + ' · '}${s.st}${s.di ? ' · ' + s.di : ''}`, tag: 'MRDS' });
   for (const s of C.others) items.push({ kind: 'other', key: 'o' + s.id, s, lat: s.lat, lon: s.lon, name: s.name, sub: `non-gold MRDS · ${s.cm} · ${s.st}`, tag: 'MRDS' });
   for (const f of C.sf.stretches.features) {
     const p = f.properties, cs = f.geometry.coordinates.flat(), lons = cs.map((c) => c[0]), lats = cs.map((c) => c[1]);
-    items.push({ kind: 'feat', key: 'st' + p.rank, lat: (Math.min(...lats) + Math.max(...lats)) / 2, lon: (Math.min(...lons) + Math.max(...lons)) / 2, bounds: [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], name: `Dredge stretch rank ${p.rank}`, sub: p.title, tag: 'South Fork', f: stretchFeat(p) });
+    items.push({ kind: 'feat', key: 'st' + p.rank, lat: p.mid ? p.mid[1] : (Math.min(...lats) + Math.max(...lats)) / 2, lon: p.mid ? p.mid[0] : (Math.min(...lons) + Math.max(...lons)) / 2, bounds: [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], name: `Dredge stretch rank ${p.rank}`, sub: p.title, tag: 'South Fork', f: stretchFeat(p) });
   }
 }
 
@@ -273,21 +278,24 @@ function renderTarget(it) {
 function renderSite(it) {
   const s = it.s, lc = landCls(s.land);
   const rows = [['Commodities', s.cm], ['Deposit type', s.t], ['Model', s.mt], ['Status', s.st], ['Size', s.size], ['District', s.di], ['Host rock', s.host], ['Relative location', s.rel], ['Production (MRDS)', s.prod], ['Land (BLM SMA at point)', `${LAND_TXT[lc]}${s.wild ? ' · inside ' + s.wild : ''}`], ['Mapped claim polygons within 250 m', s.claims250 != null ? s.claims250 : '']].filter((r) => r[1] !== '' && r[1] != null);
-  return head(esc(s.name), `USGS MRDS record ${esc(s.id)}${s.st ? ' · ' + esc(s.st) : ''}`, [s.t === 'Placer' ? '<span class="badge b-PLACER">Placer</span>' : s.t === 'Lode' ? '<span class="badge b-LODE">Lode</span>' : '<span class="badge b-Other">' + esc(s.t) + '</span>', landBadge(s.land), s.wild ? '<span class="badge b-Other">Wilderness</span>' : ''], true) +
+  return head(esc(s.name), `USGS MRDS record ${esc(s.id)}${s.st ? ' · ' + esc(s.st) : ''}`, [s.t === 'Placer' ? '<span class="badge b-PLACER">Placer</span>' : s.t === 'Lode' ? '<span class="badge b-LODE">Lode</span>' : '<span class="badge b-Other">' + esc(s.t) + '</span>', landBadge(s.land), s.approx ? '<span class="badge b-Other">Approx. location</span>' : '', s.wild ? '<span class="badge b-Other">Wilderness</span>' : ''], true) +
     `<div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}</div>` +
     `<div class="facts">${rows.map(([k, v]) => `<div class="fact"><b>${k}</b>${esc(v)}</div>`).join('')}</div>` +
     (s.note ? `<div class="fact q"><b>Historical note ${citeHTML(s.nsrc)}</b><span>${esc(s.note)}</span></div>` : '') +
+    (s.locw ? `<div class="warn"><b>Location uncertain.</b> ${s.locw.map(esc).join(' ')} The marker is left at the MRDS coordinates because no source confirms a better spot.</div>` : '') +
+    (s.same ? `<p class="mini">Other MRDS records plotted at exactly this point: ${esc(s.same.join(', '))}.</p>` : '') +
     `<div class="warn">MRDS point locations are approximate and often only to the nearest section or creek. ${s.t === 'Not typed' || s.t === 'Unspecified' ? 'This record has no deposit type in the source CSV. ' : ''}Land status is generalized and "Private / unknown" is not confirmed private ownership — check title and claims before going.</div>` +
     `<p class="src">Source: USGS MRDS via elk-city-geology/gold_occurrences.csv${s.inaoi ? '' : ' (outside the placer-study AOI)'}${s.imp ? ' · import id ' + esc(s.imp) : ''}.</p>`;
 }
 function renderOther(it) {
   const s = it.s;
-  return head(esc(s.name), 'Non-gold MRDS record', ['<span class="badge b-Other">Non-gold</span>', landBadge(s.land)], true) + `<div class="facts"><div class="fact"><b>Commodity code</b>${esc(s.cm)}</div><div class="fact"><b>Status</b>${esc(s.st)}</div></div><div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}</div><p class="src">Source: elk-city-geology/mineral_deposits.csv (MRDS records without gold as a listed commodity).</p>`;
+  return head(esc(s.name), 'Non-gold MRDS record', ['<span class="badge b-Other">Non-gold</span>', landBadge(s.land)], true) + `<div class="facts"><div class="fact"><b>Commodity code</b>${esc(s.cm)}</div><div class="fact"><b>Status</b>${esc(s.st)}</div></div><div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}</div>${s.locw ? `<div class="warn"><b>Location uncertain.</b> ${s.locw.map(esc).join(' ')}</div>` : ''}<p class="src">Source: elk-city-geology/mineral_deposits.csv (MRDS records without gold as a listed commodity).</p>`;
 }
 function renderLead(it) {
   const l = it.l;
   return head(esc(l.name), `${esc(l.src)}`, ['<span class="badge b-CLAIMED">Lead, unverified</span>', landBadge(l.land), l.approx ? '<span class="badge b-Other">Approx. location</span>' : '', l.wild ? '<span class="badge b-Other">Wilderness</span>' : ''], true) +
     `<div class="fact q"><b>What the old report says ${citeHTML(l.cite)}</b><span>${esc(l.body)}</span></div><div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', gmView(it), 'View in Maps')}</div>` +
+    (l.anchor ? `<div class="fact"><b>Where the marker is${l.line ? ' (dashed line = the reach)' : ''}</b>${esc(l.anchor)}</div>` : '') +
     `<div class="warn">A lead is a pointer from a historical text, not a verified occurrence. ${l.approx ? 'The point is approximate (placed from the text description). ' : ''}Check land status, claims and access.</div>`;
 }
 function renderDistrict(it) {
@@ -404,20 +412,21 @@ function bindClicks() {
     map.on('mouseleave', id, () => (map.getCanvas().style.cursor = ''));
   });
   const byKey = (k) => items.find((i) => i.key === k);
+  const claimHit = (f) => { const p = f.properties; showGeneric({ title: p.name || 'Mining claim', sub: `${p.type || ''} · ${p.status || ''}`, pills: ['<span class="badge b-PRIVATE">Claim polygon (approx.)</span>'], rows: [['Case serial', p.cse], ['Sections', p.trs], ['Acres', p.acres]], warn: 'BLM MLRS record geocoded to PLSS sections: an approximation, not a surveyed claim boundary. Verify in MLRS and with the claimant.', src: 'Source: BLM MLRS Active Mining Claims public service (as fetched by the project).' }); };
   hit(['sites-pt'], (f) => { const it = byKey('s' + f.properties.id); if (it) select(it); });
   hit(['others-pt'], (f) => { const it = byKey('o' + f.properties.id); if (it) select(it); });
   hit(['sites-cl'], (f) => { map.getSource('sites').getClusterExpansionZoom(f.properties.cluster_id).then((z) => map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 })); });
-  hit(['stretch'], (f) => { const it = byKey('st' + f.properties.rank); if (it) select(it); });
   hit(['mouths'], (f) => showGeneric({ title: f.properties.n, sub: 'Tributary mouth (approximate, from NHD)', pills: ['<span class="badge b-PRIVATE">Closed to dredging</span>'], rows: [['Rule', 'Tributaries are closed to suction dredging (IDG370000 table and DEQ 2023 summary).']], warn: 'Position approximate. Dredging 300 ft downstream of any perennial tributary is also a permit condition on the open reach.', src: 'Source: south_fork.md §0, §1.3; mouth points from the project map script (NHD).' }));
   hit(['delin'], (f) => showGeneric({ title: `2024 USFS-delineated reach #${f.properties.n}`, sub: 'South Fork Clearwater dredge reach (operator omitted)', pills: ['<span class="badge b-OPEN">Delineated 2024</span>'], rows: [['What it is', '100–150 ft dredge reach delineated by the Forest Service with the miner and IDWR in mid-July 2024.']], warn: 'Historic delineation, not a current claim or entitlement. 2024 had 8 active operators out of 9 delineated reaches.', src: 'Source: south_fork.md §1.5 (FS 2024 report).' }));
+  hit(['lead-reach'], (f) => { const it = byKey(f.properties.id); if (it) select(it); });
+  hit(['stretch'], (f) => { const it = byKey('st' + f.properties.rank); if (it) select(it); });
   hit(['sf-open'], (f) => showGeneric({ title: f.properties.title, pills: ['<span class="badge b-OPEN">Open (permitted)</span>'], rows: [['Rule', f.properties.body]], warn: 'Check the current IDWR supplement and DEQ permit before relying on this.', src: 'Source: south_fork.md §1.' }));
   hit(['sf-closed'], (f) => showGeneric({ title: f.properties.title, pills: ['<span class="badge b-PRIVATE">Closed</span>'], rows: [['Rule', f.properties.body]], src: 'Source: south_fork.md §1.3.' }));
-  hit(['terr-fill'], (f) => { const p = f.properties; showGeneric({ title: `Flat valley surface #${p.id}`, sub: p.cl, pills: ['<span class="badge b-INFO">Lidar terrace/bench</span>'], rows: [['Area', fmt(p.ha, 1) + ' ha'], ['Median height above drainage (HAND)', fmt(p.hand, 1) + ' m']], warn: 'Computed from 1 m lidar: slope < 8°, ≥ 30 m wide, ≥ 1 ha. Flat does not mean gold-bearing, and many floodplain surfaces are historic tailings.', src: 'Source: elk-city-prospect layers/terrace_bench_patches_ge1ha.geojson.' }); });
-  hit(['tpoly-fill'], (f) => { const it = byKey('t' + f.properties.rank); if (it) select(it); });
-  const claimHit = (f) => { const p = f.properties; showGeneric({ title: p.name || 'Mining claim', sub: `${p.type || ''} · ${p.status || ''}`, pills: ['<span class="badge b-PRIVATE">Claim polygon (approx.)</span>'], rows: [['Case serial', p.cse], ['Sections', p.trs], ['Acres', p.acres]], warn: 'BLM MLRS record geocoded to PLSS sections: an approximation, not a surveyed claim boundary. Verify in MLRS and with the claimant.', src: 'Source: BLM MLRS Active Mining Claims public service (as fetched by the project).' }); };
-  hit(['mlrs-fill'], claimHit); hit(['sfclaims-fill'], claimHit);
   hit(['faults'], (f) => { const p = f.properties; showGeneric({ title: p.name || 'Mapped fault', sub: p.ft, pills: ['<span class="badge b-INFO">Fault</span>'], rows: [['Confidence', p.conf], ['Length', fmt(p.km, 1) + ' km'], ['Source', p.src]], src: 'Source: Idaho Geological Survey map database as included in the elk-city-prospect layers.' }); });
   hit(['lineaments'], (f) => { const p = f.properties; showGeneric({ title: 'DEM lineament', pills: ['<span class="badge b-INFO">Not scored</span>'], rows: [['Kind', p.kind], ['Azimuth', p.az + '°'], ['Length', fmt(p.km, 1) + ' km']], warn: 'Lineaments did not discriminate gold sites from random points (AUC 0.42–0.54), so they are mapped but not scored.', src: 'Source: elk-city-prospect report.md §4.' }); });
+  hit(['tpoly-fill'], (f) => { const it = byKey('t' + f.properties.rank); if (it) select(it); });
+  hit(['terr-fill'], (f) => { const p = f.properties; showGeneric({ title: `Flat valley surface #${p.id}`, sub: p.cl, pills: ['<span class="badge b-INFO">Lidar terrace/bench</span>'], rows: [['Area', fmt(p.ha, 1) + ' ha'], ['Median height above drainage (HAND)', fmt(p.hand, 1) + ' m']], warn: 'Computed from 1 m lidar: slope < 8°, ≥ 30 m wide, ≥ 1 ha. Flat does not mean gold-bearing, and many floodplain surfaces are historic tailings.', src: 'Source: elk-city-prospect layers/terrace_bench_patches_ge1ha.geojson.' }); });
+  hit(['mlrs-fill'], claimHit); hit(['sfclaims-fill'], claimHit);
   hit(['alt'], () => showGeneric({ title: 'Sentinel-2 iron/clay anomaly', pills: ['<span class="badge b-INFO">Remote sensing</span>'], rows: [['What it is', 'Pixels with high iron-oxide (B4/B2) or clay (B11/B12) ratio z-scores on exposed ground, Jul–Sep 2026 median composite.']], warn: 'Sparse and forest-masked. Colour anomalies also arise from bare soil, roads and old mine dumps.', src: 'Source: elk-city-prospect report.md §3.' }));
   hit(['sma-fill'], (f) => { const c = f.properties; showGeneric({ title: 'Surface management: ' + (c.label || c.code), pills: [landBadge(c.code === 'ST' ? 'State' : c.code === 'PVT' ? 'Private' : c.code)], rows: [['Layer', 'BLM Surface Management Agency (generalized)']], warn: '"Private / unknown" is not confirmed private ownership. Verify with county records and the managing agency.', src: 'Source: BLM SMA statewide Idaho layer, clipped to the study area.' }); });
   hit(['wild-fill'], (f) => showGeneric({ title: f.properties.name, pills: ['<span class="badge b-USFS">Wilderness</span>'], rows: [], warn: 'Check status and access rules with the Forest Service before planning any activity.', src: 'Source: USFS wilderness boundary polygons as bundled by the project.' }));

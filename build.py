@@ -75,11 +75,68 @@ claims = json.load(open(P + '/raw/mlrs_active_claims.geojson'))
 claim_geoms = [shape(f['geometry']) for f in claims['features']]
 claim_tree = STRtree(claim_geoms)
 to_utm = Transformer.from_crs(4326, 26911, always_xy=True)
+from_utm = Transformer.from_crs(26911, 4326, always_xy=True)
+from shapely.ops import transform as shp_transform, linemerge, substring
 def claims_near(lon, lat, r=250):
+    # true r-metre circle: buffer in UTM 11N, then back to lon/lat (claims are lon/lat polygons)
     x, y = to_utm.transform(lon, lat)
-    # claims are lon/lat polygons; approximate radius in degrees
-    p = Point(lon, lat).buffer(r / 111320.0 / math.cos(math.radians(lat)) * 1.0)
+    p = shp_transform(from_utm.transform, Point(x, y).buffer(r, 32))
     return sum(1 for i in claim_tree.query(p, predicate='intersects'))
+
+# ------------------------------------------------------------------ location references (independent of the research folders)
+# tools/fetch_refs.py caches USGS GNIS names and BLM PLSS sections; MRDS WGS84 coordinates come from mrds_bbox.xml.
+# Every hand-placed marker (leads, districts) is now anchored to one of these by name/ID instead of typed coordinates.
+import xml.etree.ElementTree as ET
+GNIS = json.load(open(A + '/tools/ref/gnis_elk.json'))
+def gnis(name, cls):
+    hits = [g for g in GNIS if g['name'] == name and g['cls'] == cls and EXT.contains(Point(g['lon'], g['lat']))]
+    assert len(hits) == 1, f'GNIS {name!r}/{cls}: {len(hits)} matches in extent'
+    g = hits[0]
+    return dict(lat=g['lat'], lon=g['lon'], ref=f"USGS GNIS {g['cls'].lower()} \"{g['name']}\" (feature {g['id']})")
+MRDS_XML = {}
+for rec in ET.parse(G + '/mrds_bbox.xml').getroot().iter('record'):
+    gc = rec.find('.//geo_coordinates')
+    MRDS_XML[rec.get('dep_id')] = dict(name=rec.get('site_name'), lon=float(rec.get('x')), lat=float(rec.get('y')),
+                                       rel=(gc.get('rel_pos') if gc is not None else '') or '',
+                                       plss=[dict(e.attrib) for e in rec.iter('plss_coordinates')])
+def mrds(dep_id):
+    m = MRDS_XML[str(dep_id)]
+    return dict(lat=m['lat'], lon=m['lon'], ref=f"USGS MRDS {dep_id} \"{m['name']}\" (WGS84)")
+PLSS = {}
+for f in json.load(open(A + '/tools/ref/plss_sections.geojson'))['features']:
+    k = (f['properties']['plss'], f['properties']['sec']); g = shape(f['geometry'])
+    PLSS[k] = PLSS[k].union(g) if k in PLSS else g
+def plss_keys(p):
+    mt = re.match(r'\s*0*(\d+)\s*([NS])', (p.get('township') or '').upper()); mr = re.match(r'\s*0*(\d+)\s*([EW])', (p.get('range') or '').upper())
+    if not mt or not mr or p.get('meridian', 'Boise') != 'Boise': return []
+    base = 'ID08%03d0%s%03d0%s0' % (int(mt.group(1)), mt.group(2), int(mr.group(1)), mr.group(2))
+    return [(base, '%02d' % int(x), f"T{int(mt.group(1))}{mt.group(2)} R{int(mr.group(1))}{mr.group(2)} sec. {int(x)}") for x in re.findall(r'\d+', p.get('section') or '')]
+def utm_geom(g): return shp_transform(to_utm.transform, g)
+def plss_check(dep_id, lon, lat):
+    """distance (m) from the MRDS point to the nearest PLSS section named in its own record; None if not testable"""
+    best = None; pu = Point(*to_utm.transform(lon, lat))
+    for p in MRDS_XML.get(str(dep_id), {}).get('plss', []):
+        for b, sec, lab in plss_keys(p):
+            g = PLSS.get((b, sec))
+            if g is None: continue
+            d = 0.0 if g.contains(Point(lon, lat)) else utm_geom(g).distance(pu)
+            if best is None or d < best[0]: best = (d, lab)
+    return best
+TOWNS = {g['name'].upper(): g for g in GNIS if g['cls'] == 'Populated Place' and EXT.contains(Point(g['lon'], g['lat']))}
+TOWNS['OROGRANDE'] = TOWNS['OROGRANDE']; TOWNS['ORGRANDE'] = TOWNS['OROGRANDE']
+BEAR = {'N': 0, 'NNE': 22.5, 'NE': 45, 'ENE': 67.5, 'E': 90, 'ESE': 112.5, 'SE': 135, 'SSE': 157.5, 'S': 180, 'SSW': 202.5, 'SW': 225, 'WSW': 247.5, 'W': 270, 'WNW': 292.5, 'NW': 315, 'NNW': 337.5}
+REL_RX = re.compile(r'(?:ABOUT |APPROX\.? )?(\d*\.?\d+)\s*(?:OR \d*\.?\d+ )?MI(?:LES?)?\.?\s+(N|S|E|W|NE|NW|SE|SW|NNE|NNW|SSE|SSW|ENE|ESE|WNW|WSW)\.?\s+(?:BY ROAD )?(?:OF|FROM)\s+(?:THE )?(?:TOWN OF )?([A-Z][A-Z .]+?)\s*(?:\(TOWN\))?(?:[,;(]|$| AND| ON| IN| AT)')
+def rel_check(rel, lon, lat):
+    """compare the MRDS point with its own 'N mi DIR of TOWN' text (towns from GNIS); returns (km_off, text) or None"""
+    m = REL_RX.search((rel or '').upper())
+    if not m or 'BY ROAD' in m.group(0): return None
+    t = TOWNS.get(m.group(3).strip())
+    if not t: return None
+    km = float(m.group(1)) * 1.609344; th = math.radians(BEAR[m.group(2)])
+    x0, y0 = to_utm.transform(t['lon'], t['lat']); x, y = to_utm.transform(lon, lat)
+    ex, ey = x0 + 1000 * km * math.sin(th), y0 + 1000 * km * math.cos(th)
+    off = math.hypot(x - ex, y - ey) / 1000
+    return (off, km) if off > max(1.5, 0.5 * km) else None
 
 # ------------------------------------------------------------------ images
 print('images ...')
@@ -175,20 +232,84 @@ for s in sites.values():
     site_list.append(s)
 for o in others:
     o['land'] = SMA_LABEL.get(sma_at(o['lon'], o['lat']), 'Not covered')
+
+# location quality: test every MRDS point against its own record (PLSS section, 'N mi DIR of TOWN' text), never move it
+from collections import Counter, defaultdict
+LOCQ = Counter()
+at_xy = defaultdict(list)
+for s in site_list + others: at_xy[(round(s['lon'], 5), round(s['lat'], 5))].append(s['name'])
+for s in site_list + others:
+    w = []
+    if s['id'].startswith('600'):
+        w.append('This is a district-level MRDS record: the point is a nominal district centre, not a mine or prospect.'); LOCQ['district record'] += 1
+    pc = plss_check(s['id'], s['lon'], s['lat'])
+    if pc and pc[0] > 1000:
+        w.append(f"The MRDS coordinates fall {pc[0]/1000:.1f} km outside {pc[1]} (BLM PLSS), the section given in the same MRDS record, so either the point or the section is wrong."); LOCQ['plss>1km'] += 1
+    rel = s.get('rel') or MRDS_XML.get(s['id'], {}).get('rel', '')
+    rc = rel_check(rel, s['lon'], s['lat'])
+    if rc:
+        w.append(f"The record describes the site as \"{rel.strip()}\", but the plotted point is {rc[0]:.1f} km from where that description puts it (town positions from USGS GNIS)."); LOCQ['rel text'] += 1
+    same = [n for n in at_xy[(round(s['lon'], 5), round(s['lat'], 5))] if n != s['name']]
+    if same:
+        s['same'] = sorted(set(same))[:6]; LOCQ['shared point'] += 1
+    if w:
+        s['locw'] = w; s['approx'] = True; LOCQ['flagged approximate'] += 1
+    s['plss_m'] = round(pc[0]) if pc else None
+print('MRDS location checks', dict(LOCQ))
 print('sites', len(site_list), 'others', len(others))
-from collections import Counter
 print(Counter(s['t'] for s in site_list), Counter(s['land'] for s in site_list), sum(1 for s in site_list if s['wild']))
 
 # ------------------------------------------------------------------ leads (build_maps.py + summary.md section 5)
+# lead anchors: an MRDS record or a GNIS feature, plus (for stream reaches described in IC-7023) the reach drawn on the NHD line
+NHD_T = json.load(open(G + '/south_fork_src/nhd_tribs.geojson'))['features']
+def nhd_line(name):
+    g = linemerge(unary_union([shape(f['geometry']) for f in NHD_T if f['properties'].get('gnis_name') == name]))
+    assert g.geom_type == 'LineString', name
+    return utm_geom(g)
+def reach(name, a_pt, a_shift_m, b_pt, b_shift_m, upstream_is_low=True):
+    """sub-line of an NHD stream between two anchor points (projected onto it) shifted along the channel by the stated distances"""
+    ln = nhd_line(name)
+    pa = ln.project(Point(*to_utm.transform(a_pt['lon'], a_pt['lat']))) + a_shift_m
+    pb = ln.project(Point(*to_utm.transform(b_pt['lon'], b_pt['lat']))) + b_shift_m
+    pa, pb = sorted((max(0, pa), min(ln.length, pb)))
+    sub = substring(ln, pa, pb); mid = sub.interpolate(0.5, normalized=True)
+    lon, lat = from_utm.transform(mid.x, mid.y)
+    return dict(lat=round(lat, 5), lon=round(lon, 5)), geom_out(shp_transform(from_utm.transform, sub), 0.00003, 5), sub.length
+def ln_dir(name):
+    ln = nhd_line(name); a = from_utm.transform(*ln.coords[0]); b = from_utm.transform(*ln.coords[-1])
+    return 1 if a[1] < b[1] else -1   # +1: line runs south->north (Crooked River and Newsome Creek both flow north/south resp.)
+MI = 1609.344
+BO = mrds(10071635); RELIEF = gnis('Relief Creek', 'Stream'); HAYS = gnis('Haysfork Creek', 'Stream')
+# Crooked River flows north; NHD line digitised upstream(south)->downstream(north) is checked below
+assert ln_dir('Crooked River') == 1
+cr_mid, cr_line, cr_len = reach('Crooked River', BO, -0.25 * MI, RELIEF, +2 * MI)
+# Newsome Creek flows south: upstream = towards the north end of the line
+nd = ln_dir('Newsome Creek')
+nc_ln = nhd_line('Newsome Creek'); h = nc_ln.project(Point(*to_utm.transform(HAYS['lon'], HAYS['lat'])))
+nc_sub = substring(nc_ln, h, min(nc_ln.length, h + 3 * MI)) if nd == 1 else substring(nc_ln, max(0, h - 3 * MI), h)
+nc_line = geom_out(shp_transform(from_utm.transform, nc_sub), 0.00003, 5)
+print(f'L3 Crooked River reach {cr_len/MI:.2f} mi (IC-7023: about 5 mi); L5 Newsome reach {nc_sub.length/MI:.2f} mi (IC-7023: about 3 mi)')
+_lt = lambda d, txt, approx, **kw: dict(lat=d['lat'], lon=d['lon'], anchor=txt + ' [' + d['ref'] + ']' if 'ref' in d else txt, approx=approx, **kw)
+ELKC = gnis('Elk City', 'Populated Place'); BIGELK = gnis('Big Elk Creek', 'Stream')
+ANCH = {
+ 'L1': _lt(mrds(10071637), 'MRDS Petsite Mine point', False),
+ 'L2': _lt(mrds(10289902), 'MRDS "Elk City Mines Buffalo Gulch" point; the gold zone follows the north-striking Buffalo Gulch fault, so the point marks the area, not a sampled spot', True),
+ 'L3': dict(lat=cr_mid['lat'], lon=cr_mid['lon'], anchor=f'Midpoint of the reach drawn on the NHD Crooked River line: from 1/4 mi above the Butte & Orogrande mine (MRDS 10071635) to 2 mi below the Relief Creek mouth (USGS GNIS), {cr_len/MI:.1f} mi along the channel (IC-7023: "approximately 5 miles")', approx=True, line=cr_line),
+ 'L4': _lt(mrds(10071631), 'MRDS American Eagle Mine point. IC-7023 places the worked ground on Seigal (Siegel) Creek about 1 and 2 miles above the mine; that exact spot is not georeferenced', True),
+ 'L5': dict(lat=HAYS['lat'], lon=HAYS['lon'], anchor=f'Mouth of Haysfork Creek on Newsome Creek ({HAYS["ref"]}), the lower end of the reach IC-7023 calls virgin; the line shows the next 3 mi up the NHD Newsome Creek line', approx=True, line=nc_line),
+ 'L6': _lt(mrds(10096357), 'MRDS Umatilla Prospect point', True),
+ 'L7': _lt(mrds(10071453), 'MRDS Fisher Placer point', False),
+ 'L8': _lt(BIGELK, 'Junction of Big and Little Elk Creeks just north of Elk City, the first ground IC-7023 names; the report covers several creeks, so this is a reference point only', True),
+}
 LEADS = [
- dict(id='L1', name='Petsite (Knob Hill) untested lode', lat=45.68765, lon=-115.5357, body='MRDS Petsite point. Assays ran from $1.34 to $76 per ton in vein quartz and $1.82 to $3 per ton in mineralized dacite. "Very little prospecting has been done... systematic sampling has not been attempted." The dacite at the north end of the stock is silicified and carries disseminated sulfides.', src='USGS Circular 9 (Shenon & Reed 1934)', cite='C9', approx=False),
- dict(id='L2', name='Buffalo Gulch disseminated gold', lat=45.83877, lon=-115.48318, body='MRDS "Elk City Mines Buffalo Gulch" point, about 2 mi WNW of Elk City. Low-grade, disseminated gold in arsenic-rich pyrite in the footwall of the north-striking Buffalo Gulch fault; an exception to the district\'s narrow quartz veins.', src='IGS DWM-206 (Elk City quadrangle)', cite='DWM206', approx=True),
- dict(id='L3', name='Crooked River untested placer reach', lat=45.70767, lon=-115.54188, body='Anchored at the Butte & Orogrande mine. Placer ground runs about 5 mi, from a quarter mile above the Orogrande mine to the canyon head about 2 mi below Relief Creek. "this ground has never been tested systematically throughout." Average width about 300 ft, gradient about 65 ft/mile; many conflicting claims slowed development (1937).', src='USBM IC-7023 (Lorain & Metzger 1938), pp. 41-42', cite='IC7023', approx=True),
- dict(id='L4', name='Red River tributary near American Eagle', lat=45.79097, lon=-115.36097, body='Anchored at the American Eagle mine; ground about 2 mi above it. Operators failed because black sand blinded the riffles; "60 to 75 percent of the deposits remain unworked."', src='USBM IC-7023, p. 27', cite='IC7023', approx=True),
- dict(id='L5', name='Upper Newsome Creek gravels reported "virgin"', lat=45.90407, lon=-115.63128, body='Anchored at the Newsome House placer. Newsome gravels were worked imperfectly, often only the top 3-5 ft; the report says the deposits are "virgin" over about 3 mi from Hays Fork to the upper end (the OCR of this passage is garbled, so "Hays Fork" is a reading, not certain). Pilot Creek gravels "have not been tested systematically". Location not georeferenced in the source.', src='USBM IC-7023', cite='IC7023', approx=True),
- dict(id='L6', name='Umatilla quartz vein, Orogrande area', lat=45.7069, lon=-115.5754, body='A quartz vein with "considerable disseminated pyrite" in the NW end of the crosscut "has not been followed".', src='USGS Circular 9', cite='C9', approx=True),
- dict(id='L7', name='Fisher placer bench channel', lat=45.84267, lon=-115.92569, body='Old bench channel about 200 ft above the river near Meadow Creek (South Fork Clearwater, far downstream of Elk City). "a large volume of unworked gravel remains"; the unworked face sampled 18 cents/yard (1930s dollars, operator-reported, not assays).', src='USBM IC-7023; south_fork.md', cite='IC7023', approx=False),
- dict(id='L8', name='Possible dredging ground: Elk Creek / upper American River / Red River', lat=45.8277, lon=-115.4382, body='IC-7023 p. 17: ground suitable for small dredge or dragline remained on Little Elk Creek and possibly upper American River and lower Crooked River (Elk City district), and Red Horse Creek and Seigal Creek (Red River district). "additional large volumes of possible dredging ground remain on Big and Little Elk Creeks and on Red River." Marker at Elk City townsite for reference only.', src='USBM IC-7023, pp. 17-18', cite='IC7023', approx=True),
+ dict(id='L1', name='Petsite (Knob Hill) untested lode', **ANCH['L1'], body='MRDS Petsite point. Assays ran from $1.34 to $76 per ton in vein quartz and $1.82 to $3 per ton in mineralized dacite. "Very little prospecting has been done... systematic sampling has not been attempted." The dacite at the north end of the stock is silicified and carries disseminated sulfides.', src='USGS Circular 9 (Shenon & Reed 1934)', cite='C9'),
+ dict(id='L2', name='Buffalo Gulch disseminated gold', **ANCH['L2'], body='MRDS "Elk City Mines Buffalo Gulch" point, about 2 mi WNW of Elk City. Low-grade, disseminated gold in arsenic-rich pyrite in the footwall of the north-striking Buffalo Gulch fault; an exception to the district\'s narrow quartz veins.', src='IGS DWM-206 (Elk City quadrangle)', cite='DWM206'),
+ dict(id='L3', name='Crooked River untested placer reach', **ANCH['L3'], body='Placer ground runs about 5 mi, from a quarter mile above the Orogrande mine to the canyon head about 2 mi below Relief Creek. "this ground has never been tested systematically throughout." Average width about 300 ft, gradient about 65 ft/mile; many conflicting claims slowed development (1937).', src='USBM IC-7023 (Lorain & Metzger 1938), pp. 41-42', cite='IC7023'),
+ dict(id='L4', name='Seigal (Siegel) Creek gravels above American Eagle', **ANCH['L4'], body='Seigal Creek is one of the larger tributaries of lower Red River. Stream gravels begin about a mile northeast of the road crossing and run about 3.5 mi up the creek; "it is stated" they run 50 to 75 cents a yard (1930s, unverified). Plants were tried about 1 and 2 mi above the American Eagle mine; operators failed because black sand blinded the riffles, and "60 to 75 percent of the deposits remain unworked."', src='USBM IC-7023, pp. 26-27', cite='IC7023'),
+ dict(id='L5', name='Upper Newsome Creek gravels reported "virgin"', **ANCH['L5'], body='Newsome gravels were worked imperfectly, often only the top 3-5 ft; the report says the deposits are "virgin" over about 3 mi from Hays Fork to the upper end ("Hays Fork" is the present Haysfork Creek in USGS GNIS; the report adds that "very little is known of the virgin placers above Hays Fork"). Pilot Creek gravels "have not been tested systematically". The marker sits at the Haysfork Creek mouth (lower end of that reach); the source gives no coordinates.', src='USBM IC-7023', cite='IC7023'),
+ dict(id='L6', name='Umatilla quartz vein, Orogrande area', **ANCH['L6'], body='A quartz vein with "considerable disseminated pyrite" in the NW end of the crosscut "has not been followed".', src='USGS Circular 9', cite='C9'),
+ dict(id='L7', name='Fisher placer bench channel', **ANCH['L7'], body='Old bench channel about 200 ft above the river near Meadow Creek (South Fork Clearwater, far downstream of Elk City). "a large volume of unworked gravel remains"; the unworked face sampled 18 cents/yard (1930s dollars, operator-reported, not assays).', src='USBM IC-7023; south_fork.md', cite='IC7023'),
+ dict(id='L8', name='Possible dredging ground: Elk Creek / upper American River / Red River', **ANCH['L8'], body='IC-7023 p. 17: ground suitable for small dredge or dragline remained on Little Elk Creek and possibly upper American River and lower Crooked River (Elk City district), and Red Horse Creek and Seigal Creek (Red River district). "additional large volumes of possible dredging ground remain on Big and Little Elk Creeks and on Red River." Marker at the Big/Little Elk Creek junction (GNIS) for reference only.', src='USBM IC-7023, pp. 17-18', cite='IC7023'),
 ]
 for l in LEADS:
     l['land'] = SMA_LABEL.get(sma_at(l['lon'], l['lat']), 'Not covered')
@@ -208,8 +329,9 @@ SRC = {
  'MRDS': ['USGS Mineral Resources Data System', 'https://mrdata.usgs.gov/mrds/'],
  'RPT': ['Placer prospectivity study (elk-city-prospect/report.md, 2026-10-28)', ''],
 }
+def _da(p, txt): return dict(lat=p['lat'], lon=p['lon'], anchor=f"{txt} [{p['ref']}]")
 D = [
- dict(id='elk-city', name='Elk City', lat=45.8277, lon=-115.4382, anchor='Elk City townsite (point from the project map script; district centre is approximate)',
+ dict(id='elk-city', name='Elk City', **_da(gnis('Elk City', 'Populated Place'), 'Elk City townsite; district centre is approximate'),
   facts=[
    ('Parts of Tps. 29 and 30 N., R. 8 E.; first gold discovery in Idaho County was at Elk City in 1861.', 'PP610'),
    ('Gold had been noticed in 1856 by a traveler on the Nez Perce Trail; gold was found before the end of May 1861 and a mining district was organized June 14, 1861.', 'MII9'),
@@ -222,7 +344,7 @@ D = [
    ('Veins are quartz lenses up to 20 ft thick and 300 ft long, arranged radially in gneiss near the quartz monzonite contact; placers are in so-called high-level gravels of Tertiary age. Placers were active through 1957; lode mines have been inactive since World War II.', 'PP610'),
    ('USBM (1937): Elk City basin floor is about 4,000 ft above sea level; reconcentration of gold from high-level gravels enriched the later stream deposits. "Probably the largest gold resources of the district are contained in the immense deposits of high-level gravels" but only a few favored locations had proved workable.', 'IC7023'),
   ], cites=['PP610', 'MII9', 'B19', 'IC7023', 'SUM']),
- dict(id='american-river', name='American River', lat=45.8082, lon=-115.4751, anchor='American/Red River confluence (NHD, approx.); American River is a stream area inside the Elk City district, not a separately named district in these sources',
+ dict(id='american-river', name='American River', **_da(gnis('American River', 'Stream'), 'Mouth of the American River at its confluence with Red River (head of the South Fork Clearwater); American River is a stream area inside the Elk City district, not a separately named district in these sources'),
   facts=[
    ('The American River joins the Red River about 2 miles southwest of Elk City to form the South Fork of the Clearwater; river bottom there about 3,900 ft above sea level. Gradient between 40 and 60 ft/mile from the confluence to the Greckwell Ranch.', 'IC7023'),
    ('The lower half mile flows through a narrow canyon with no placers except possibly very small bars; above it about three-fourths mile of open canyon holds placer deposits 50 to 150 ft wide. "Considerable testing" was done there but no accurate data were available; the section is too narrow and bouldery for a bucket-line dredge.', 'IC7023'),
@@ -230,7 +352,7 @@ D = [
    ('Dyer pit face averaged 6 cents/yd with about 35 cents/yd on 6-7 ft of gravel on bedrock; gravel 12-22 ft deep (average about 15 ft) above Elk Creek was tested for dredging (1930s dollars, operator-reported).', 'SF'),
    ('In the placer prospectivity study, ranked targets 2, 4, 8 and 14 sit on American River / Elk Creek reaches; most of those reaches already show historic working texture on 1 m lidar.', 'RPT'),
   ], cites=['IC7023', 'SF', 'RPT']),
- dict(id='red-river', name='Red River', lat=45.7910, lon=-115.3610, anchor='American Eagle mine (MRDS point), on Seigal Creek in the Red River district',
+ dict(id='red-river', name='Red River', **_da(gnis('Siegel Creek', 'Stream'), 'Mouth of Seigal (Siegel) Creek on Red River, in the Red River district of IC-7023; the American Eagle mine (MRDS) is about 1.7 mi (straight line) up Siegel Creek to the northeast'),
   facts=[
    ('IC-7023 treats a Red River district adjoining the Elk City district; the two are separated only by the Red River canyon and the divide between Red Horse Creek and Kirks Fork. Elk City is the supply point for both.', 'IC7023'),
    ('Red River is about 25 miles long; gradient of the lower 15 miles is 25 to 40 ft/mile. The lower 6 miles is a steep canyon with boulders of 1/2 to 25 tons ("unfavorable for dragline or other mechanical operations"); virtually all of it was worked by hand in the early days.', 'IC7023'),
@@ -238,7 +360,7 @@ D = [
    ('The American Eagle mine (Seigal Creek) is on one of the larger veins: USBM table 9,931 t ore, 5,223.12 oz Au; total reported about $110,000, mostly from one ore shoot; shut down in 1923. Operators on a nearby tributary failed because black sand blinded the riffles; "60 to 75 percent of the deposits remain unworked."', 'SUM,C9,IC7023'),
    ('Ranked placer target 3 (Red River meadow, 0.33 % gradient, 160 km2 drainage) and target 10 (Red River / Loon Creek, State land) lie on Red River; the study notes very low gradient and large drainage suggest fine gold, possibly deep.', 'RPT'),
   ], cites=['IC7023', 'SUM', 'RPT']),
- dict(id='crooked-orogrande', name='Crooked River / Orogrande', lat=45.7154, lon=-115.5390, anchor='Orogrande (point from the project map script; district centre approximate)',
+ dict(id='crooked-orogrande', name='Crooked River / Orogrande', **_da(gnis('Orogrande', 'Populated Place'), 'Orogrande townsite on Crooked River; district centre is approximate'),
   facts=[
    ('The Orogrande district is in T. 27 N., R. 7 E., about 12 miles southwest of Elk City. Lode mines were developed in the late 1890s; the largest, the Orogrande-Frisco and the Gnome, were not productive until 1902 and 1932.', 'PP610'),
    ('The Gnome produced 11,582 oz of gold from 1932 to 1937 when it closed; the district total through 1959 was about 32,000 oz, almost all from lodes.', 'PP610'),
@@ -250,7 +372,7 @@ D = [
    ('Although an important lode centre, the district "has produced comparatively little placer gold" (rich gulch diggings were developed at only a few points, notably Relief Creek), yet IC-7023 saw a "considerable volume of potential dredging ground" on Crooked River.', 'IC7023'),
    ('In the placer study, Crooked River corridor reaches (targets 1, 6, 7, 11, 12, 15) score high; 1 m lidar shows corrugated/hummocky floors consistent with prior working in much of it. Targets 11, 12 and 15 are "frontier" analogue reaches.', 'RPT'),
   ], cites=['PP610', 'MII9', 'IC7023', 'NPS', 'RPT']),
- dict(id='newsome', name='Newsome', lat=45.9041, lon=-115.6313, anchor='Newsome House placer (MRDS point), Newsome basin; PP610 places Newsome basin in the Tenmile district',
+ dict(id='newsome', name='Newsome', **_da(gnis('Newsome', 'Populated Place'), 'Newsome townsite in Newsome basin; PP610 places Newsome basin in the Tenmile district'),
   facts=[
    ('John Newsome discovered placer ground on Newsome Creek in the early summer of 1861 and three hundred men were at work in July; most early production came from the lower part of the stream.', 'MII9'),
    ('Clearwater Station (near the Leggett Creek placers, just below the mouth of Newsome) was second only to Elk City among the South Fork camps by 1863.', 'MII9'),
@@ -260,7 +382,7 @@ D = [
    ('Buckeye placer (1902-03) 380.27 oz from about 125,000 yd3; Newsome & Leggett Creek placer 930.37 oz (1904-12), pit about 1,000 ft long and 30-100 ft deep.', 'SUM,C9'),
    ('The town was named for John Newsome; a cemetery holds about a half dozen graves.', 'NPS'),
   ], cites=['MII9', 'PP610', 'IC7023', 'SUM', 'NPS']),
- dict(id='dixie', name='Dixie', lat=45.51348, lon=-115.45819, anchor='Dixie Comstock (MRDS past producer); district is south of the placer study area',
+ dict(id='dixie', name='Dixie', **_da(gnis('Dixie', 'Populated Place'), 'Dixie townsite; the district is south of the placer study area'),
   facts=[
    ('Tps. 25 and 26 N., R. 8 E., about 20 miles south of Elk City. Gold placers were discovered in 1861 and extensively mined in the early years; lode deposits were developed in 1891 but hampered by remoteness.', 'PP610'),
    ('$270,500 (13,000 oz) of placer gold was shipped from 1861 to 1863; Lorain & Metzger put total placer production at probably less than $1 million, Thomson & Ballard at $1.5 million; lode mines about $50,000; total through 1959 approximately 40,000 to 75,000 oz.', 'PP610'),
@@ -268,7 +390,7 @@ D = [
    ('Geology resembles Elk City: quartz monzonite or granodiorite of the Idaho batholith with schist, gneiss and quartzite inclusions; pyrite-gold quartz veins.', 'PP610'),
    ('Dixie was probably founded in 1862 (some say 1864); Midasville on 4th of July Creek near Dixie was established in 1897; the Dixie cemetery holds seven graves.', 'NPS'),
   ], cites=['PP610', 'MII9', 'NPS']),
- dict(id='buffalo-hump', name='Buffalo Hump', lat=45.583, lon=-115.667, anchor='Centre of the bounding box given in PP610 (lat 45 30\'-45 40\' N, long 115 35\'-115 45\' W); mostly outside the placer study area. Jumbo mine MRDS point is at 45.559, -115.680',
+ dict(id='buffalo-hump', name='Buffalo Hump', **_da(gnis('Concord', 'Populated Place'), "Concord, one of the three Buffalo Hump camps named in the sources (Hump Town, Frog Town, Concord), among the district's MRDS mine cluster; Buffalo Hump peak itself is about 4 km north. Mostly outside the placer study area"),
   facts=[
    ('Gold was discovered in 1898 at the Big Buffalo property, its chief producer. "The rush to this new area was more frantic than to most areas" and the lawlessness and excesses it became known for were perhaps intensified by remoteness.', 'PP610'),
    ('Quartz prospects had been known since 1894; claims were located August 10, 1898 (MII9). The Nezperce history instead says Charles F. Robbins and Bert Rigley Young staked the Big Buffalo and Merrimac claims on August 7, 1898 (NPS). The two sources differ by three days.', 'MII9,NPS'),
@@ -277,7 +399,7 @@ D = [
    ('About 20 veins occupy an area 5 miles long and 0.5 to 1.75 miles wide in a shear zone along the crest of an overturned anticline of quartzite and schist invaded by quartz monzonite; ore minerals include pyrite, tetrahedrite, sphalerite, chalcopyrite, galena and native gold.', 'PP610'),
    ('Jumbo mine: located 1898; four stamps yielded over $40,000 in about a year; USBM shows 18,179.43 oz Au for 1903-15.', 'SUM,C9'),
   ], cites=['PP610', 'MII9', 'NPS', 'SUM']),
- dict(id='tenmile', name='Tenmile', lat=45.8332, lon=-115.6677, anchor='MRDS "Tenmile District" record (45.8332, -115.6677); only 4 Tenmile-district MRDS sites fall inside the placer study area',
+ dict(id='tenmile', name='Tenmile', **_da(gnis('Golden', 'Populated Place'), 'Golden, the camp Circular 9 pairs with the district ("Tenmile (Golden)"); only 4 Tenmile-district MRDS sites fall inside the placer study area'),
   facts=[
    ('The Tenmile district lies between lat 45 33\' and 45 55\' N. and long 115 31\' and 115 44\' W., immediately north of Buffalo Hump and west of Elk City. Both placers and lodes were worked, the placers more productive.', 'PP610'),
    ('Gold was discovered in 1861 in Newsome basin in the gravels of Newsome Creek, which yielded approximately $2 million (about 100,000 oz).', 'PP610'),
@@ -316,7 +438,12 @@ stretches = []
 for s in sf['stretches']:
     if not s['coords']: continue
     t, b = STRETCH_TEXT[s['rank']]
-    stretches.append(feat(ml(s['coords']), rank=int(s['rank']), title=t, body=b, label=s['name']))
+    g_ = ml(s['coords']); gl = shape(g_)
+    # point used for search/selection/Google Maps: halfway along the stretch, on the river (not the bbox centre)
+    gl_u = linemerge(utm_geom(gl)) if gl.geom_type == 'MultiLineString' else utm_geom(gl)
+    longest = max(getattr(gl_u, 'geoms', [gl_u]), key=lambda x: x.length)
+    mp = longest.interpolate(0.5, normalized=True); mlon, mlat = from_utm.transform(mp.x, mp.y)
+    stretches.append(feat(g_, rank=int(s['rank']), title=t, body=b, label=s['name'], mid=[round(mlon, 5), round(mlat, 5)]))
 sf_open = feat(ml(sf['open']['coordinates'], 0.0001), kind='open', title='South Fork Clearwater: dredge-eligible reach (above Harpster Bridge)', body='Open to permitted small suction dredging July 15 to August 15 only; at most 15 operators a year (IDG370000 / DEQ fact sheet 2024; IDWR 2026 supplement). Needs IPDES approval (DEQ), IDWR small-scale mining approval and a USFS/BLM Plan of Operations before dredging.')
 sf_closed = feat(ml(sf['closed']['coordinates'], 0.0001), kind='closed', title='South Fork Clearwater below Harpster Bridge: no dredge discharge', body='Below Harpster Bridge no discharge is allowed at any time (DEQ fact sheet 2024 / IDG370000). Harpster Bridge position is approximated from the OSM Harpster hamlet point.')
 mouths = [dict(name=k, lat=v[0], lon=v[1]) for k, v in sf['mouths'].items() if k not in ('Red River',)]
@@ -413,11 +540,13 @@ print('rasters ...')
 def overlay(tif, out, lo=0.35, hi=0.92):
     with rasterio.open(tif) as src:
         arr = src.read(1, masked=True).astype('float32')
-        dst_crs = 'EPSG:4326'
+        # MapLibre stretches image sources linearly in Web Mercator, so warp to EPSG:3857 (not 4326, which drifted ~15 m mid-image)
+        dst_crs = 'EPSG:3857'
         tr, w, h = calculate_default_transform(src.crs, dst_crs, src.width, src.height, *src.bounds)
         dst = np.full((h, w), np.nan, dtype='float32')
         reproject(source=arr.filled(np.nan), destination=dst, src_transform=src.transform, src_crs=src.crs, dst_transform=tr, dst_crs=dst_crs, resampling=Resampling.bilinear, src_nodata=np.nan, dst_nodata=np.nan)
-        west, north = tr * (0, 0); east, south = tr * (w, h)
+        to_ll = Transformer.from_crs(3857, 4326, always_xy=True)
+        west, north = to_ll.transform(*(tr * (0, 0))); east, south = to_ll.transform(*(tr * (w, h)))
     v = np.clip((dst - lo) / (hi - lo), 0, 1)
     # ramp: dark violet -> red -> orange -> yellow
     stops = np.array([[0, 60, 20, 110], [0.35, 190, 40, 90], [0.7, 245, 130, 40], [1.0, 255, 235, 90]], float)
