@@ -1,0 +1,9 @@
+{
+ "_about": "Field/desk GPS positions published by the Idaho Department of Environmental Quality (DEQ) in CERCLA Preliminary Assessment reports, transcribed verbatim (longitudes are given as degrees W in the reports; stored here as negative decimal degrees). Used by build.py to place MRDS records whose own coordinates disagree with their record.",
+ "sites": {
+  "bengal": {"lat": 45.80751, "lon": -115.41379, "doc": "Idaho DEQ, Abbreviated Preliminary Assessment of the Bengal Mine, Elk City Mining District (site visit 21 Sep 2011; report 25 Oct 2011)", "url": "https://www2.deq.idaho.gov/admin/LEIA/api/document/download/5607", "quote": "Township 29 North, Range 8 East, Section 36 / Latitude: 45.80751\u00b0N Longitude: -115.41379\u00b0W"},
+  "dice": {"lat": 45.62395, "lon": -115.68715, "doc": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table", "url": "https://www2.deq.idaho.gov/admin/LEIA/api/document/download/5576", "quote": "Dice Mine | ... | Virginia Lode Claims Dice Virginia Christel Lake | 26N | 6E | 2 | 45.62395 | 115.687150 | NRAP"},
+  "ajax": {"lat": 45.587633, "lon": -115.6866, "doc": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table", "url": "https://www2.deq.idaho.gov/admin/LEIA/api/document/download/5576", "quote": "Ajax Mine | ... | Phoenix Group Lost Lake War Eagle Fraction Water Eagle Phoenix Ajax Ajax Fraction Phoenix Fraction Blue Rock | 26N | 6E | 23 | 45.587633 | 115.686600 | NRAP"},
+  "atlas": {"lat": 45.592433, "lon": -115.68485, "doc": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table", "url": "https://www2.deq.idaho.gov/admin/LEIA/api/document/download/5576", "quote": "Atlas Mine and Mill | ... | Fortune Deposit General Armstrong Fortune Monterey Baltic CBDK Atlas Lode | 26N | 6E | 11, 14 | 45.592433 | 115.68485 | NRAP"}
+ }
+}

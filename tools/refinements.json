@@ -1,0 +1,178 @@
+[
+ {
+  "id": "10192883",
+  "name": "Buffalo Hill Placer",
+  "method": "refine",
+  "ref": "EC0021",
+  "moved_m": 812,
+  "src": "Idaho Geological Survey DD-1 site EC0021 \"Buffalo Hill Placer\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.47318,
+   45.82207
+  ],
+  "lonlat_after": [
+   -115.4629,
+   45.82339
+  ]
+ },
+ {
+  "id": "10089230",
+  "name": "Frustration Placer",
+  "method": "refine",
+  "ref": "EC0041",
+  "moved_m": 1729,
+  "src": "Idaho Geological Survey DD-1 site EC0041 \"Frustration Placer\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.39038,
+   45.81047
+  ],
+  "lonlat_after": [
+   -115.36971,
+   45.81622
+  ]
+ },
+ {
+  "id": "10071489",
+  "name": "Revenue Prospect",
+  "method": "refine",
+  "ref": "EC0024",
+  "moved_m": 1393,
+  "src": "Idaho Geological Survey DD-1 site EC0024 \"Revenue Prospect\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.47318,
+   45.80457
+  ],
+  "lonlat_after": [
+   -115.45943,
+   45.81261
+  ]
+ },
+ {
+  "id": "10071499",
+  "name": "J and M Placer Claim",
+  "method": "refine",
+  "ref": "EC0564",
+  "moved_m": 1434,
+  "src": "Idaho Geological Survey DD-1 site EC0564 \"J and M Placer Claim\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.38127,
+   45.77157
+  ],
+  "lonlat_after": [
+   -115.3711,
+   45.78233
+  ]
+ },
+ {
+  "id": "10071495",
+  "name": "Grangeville Prospect",
+  "method": "refine",
+  "ref": "EC0068",
+  "moved_m": 935,
+  "src": "USGS GNIS mine feature 382517 \"Grangeville Mine\" (from the USGS 1:24,000 Elk City topographic map), which agrees with Idaho Geological Survey DD-1 site EC0068 \"Grangeville Prospect\" (located to within 1/4 mile; Orogrande district)",
+  "lonlat_before": [
+   -115.49488,
+   45.75847
+  ],
+  "lonlat_after": [
+   -115.48763,
+   45.76518
+  ]
+ },
+ {
+  "id": "10071633",
+  "name": "Hercules Prospect",
+  "method": "refine",
+  "ref": "EC0561",
+  "moved_m": 859,
+  "src": "USGS GNIS mine feature 383111 \"Hercules Mine\" (from the USGS 1:24,000 Black Hawk Mountain topographic map), which agrees with Idaho Geological Survey DD-1 site EC0561 \"Hercules Prospect\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.30567,
+   45.75738
+  ],
+  "lonlat_after": [
+   -115.29846,
+   45.76324
+  ]
+ },
+ {
+  "id": "10093590",
+  "name": "Alberta Prospect",
+  "method": "refine",
+  "ref": "EC0560",
+  "moved_m": 1742,
+  "src": "USGS GNIS mine feature 376498 \"Alberta Mine\" (from the USGS 1:24,000 Black Hawk Mountain topographic map), which agrees with Idaho Geological Survey DD-1 site EC0560 \"Alberta Mine\" (IGS location class: more than 1/4 mile; no district)",
+  "lonlat_before": [
+   -115.29597,
+   45.76348
+  ],
+  "lonlat_after": [
+   -115.27984,
+   45.77436
+  ]
+ },
+ {
+  "id": "10071606",
+  "name": "Moose Creek Placer",
+  "method": "refine",
+  "ref": "EC0497",
+  "moved_m": 813,
+  "src": "Idaho Geological Survey DD-1 site EC0497 \"Moose Creek Placer\" (located to within 1/4 mile; Tenmile district)",
+  "lonlat_before": [
+   -115.59678,
+   45.82797
+  ],
+  "lonlat_after": [
+   -115.60244,
+   45.83412
+  ]
+ },
+ {
+  "id": "10071453",
+  "name": "Fisher Placer",
+  "method": "refine",
+  "ref": "EC0454",
+  "moved_m": 2024,
+  "src": "USGS GNIS mine feature 397704 \"Fisher Mine\" (from the USGS 1:24,000 Hungry Ridge topographic map), which agrees with Idaho Geological Survey DD-1 site EC0454 \"Fisher Placer\" (located to within 1/4 mile; no district)",
+  "lonlat_before": [
+   -115.92569,
+   45.84267
+  ],
+  "lonlat_after": [
+   -115.90931,
+   45.8285
+  ]
+ },
+ {
+  "id": "10071511",
+  "name": "Crooked Creek Placer",
+  "method": "refine",
+  "ref": "EC0186",
+  "moved_m": 868,
+  "src": "Idaho Geological Survey DD-1 site EC0186 \"Crooked Creek Placer\" (located to within 1/4 mile; Dixie (Idaho County) district)",
+  "lonlat_before": [
+   -115.45875,
+   45.54459
+  ],
+  "lonlat_after": [
+   -115.46026,
+   45.55233
+  ]
+ },
+ {
+  "id": "10217009",
+  "name": "Strickna",
+  "method": "refine",
+  "ref": "EC0563",
+  "moved_m": 781,
+  "src": "USGS GNIS mine feature 391396 \"Steckner Mine\" (from the USGS 1:24,000 Trapper Creek topographic map), which agrees with Idaho Geological Survey DD-1 site EC0563 \"Steckner Mine\" (IGS location class: more than 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.32597,
+   45.74927
+  ],
+  "lonlat_after": [
+   -115.31707,
+   45.74602
+  ]
+ }
+]

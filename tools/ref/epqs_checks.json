@@ -1,0 +1,15 @@
+{"about": "USGS 3DEP elevation (EPQS, metres) at candidate positions for MRDS records whose own coordinates and PLSS disagree; compared with the elevation stated in the MRDS record. Refreshed by tools/fetch_refs.py.",
+ "points": [
+  {"dep_id": "10120120", "what": "MRDS point", "lon": -115.64288, "lat": 45.64797, "elev_m": 2238},
+  {"dep_id": "10120120", "what": "centre of T27N R6E sec. 26 (record PLSS)", "lon": -115.68008, "lat": 45.64287, "elev_m": 2489},
+  {"dep_id": "10289582", "what": "MRDS point", "lon": -115.53288, "lat": 45.69547, "elev_m": 1675},
+  {"dep_id": "10289582", "what": "centre of T28N R8E sec. 27 (record PLSS)", "lon": -115.45472, "lat": 45.73476, "elev_m": 1855},
+  {"dep_id": "10241852", "what": "MRDS point", "lon": -115.68848, "lat": 45.53817, "elev_m": 2226},
+  {"dep_id": "10241852", "what": "IGS DD-1 EC1440 Victory Prospect", "lon": -115.6936, "lat": 45.8151, "elev_m": 1427},
+  {"dep_id": "10217194", "what": "MRDS point", "lon": -115.51928, "lat": 45.65177, "elev_m": 2042},
+  {"dep_id": "10217194", "what": "IGS DD-1 EC0596 Big Creek Placer", "lon": -115.51554, "lat": 45.62566, "elev_m": 1944},
+  {"dep_id": "10241948", "what": "MRDS point", "lon": -115.68288, "lat": 45.80907, "elev_m": 1044},
+  {"dep_id": "10241948", "what": "centre of T27N R7E sec. 12 (record PLSS)", "lon": -115.54056, "lat": 45.69745, "elev_m": 1548},
+  {"dep_id": "10289285", "what": "MRDS point", "lon": -115.25657, "lat": 45.71458, "elev_m": 1878},
+  {"dep_id": "10289285", "what": "centre of T28N R9E sec. 34 (record PLSS)", "lon": -115.33112, "lat": 45.72029, "elev_m": 1341}
+ ]}

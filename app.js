@@ -115,14 +115,14 @@ const ADDERS = {
   },
   lowgrad() { ADDERS.streams(); },
   sites() {
-    const feats = C.sites.map((s) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, n: s.name, t: s.t, r: s.st === 'Producer' ? 8 : s.st === 'Past Producer' ? 6 : s.st === 'Prospect' ? 4.5 : 3.8 } }));
+    const feats = C.sites.filter((s) => !s.dist).map((s) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, n: s.name, t: s.t, r: s.st === 'Producer' ? 8 : s.st === 'Past Producer' ? 6 : s.st === 'Prospect' ? 4.5 : 3.8 } }));
     map.addSource('sites', { type: 'geojson', data: { type: 'FeatureCollection', features: feats }, cluster: true, clusterRadius: 40, clusterMaxZoom: 11 });
     map.addLayer({ id: 'sites-cl', type: 'circle', source: 'sites', filter: ['has', 'point_count'], layout: vis0('sites'), paint: { 'circle-color': ['step', ['get', 'point_count'], '#6b5a2a', 15, '#9a7a2a', 50, '#d29b2c'], 'circle-radius': ['step', ['get', 'point_count'], 14, 15, 19, 50, 25], 'circle-opacity': 0.88, 'circle-stroke-width': 2, 'circle-stroke-color': 'rgba(242,184,75,.35)' } }, B.pt);
     map.addLayer({ id: 'sites-cn', type: 'symbol', source: 'sites', filter: ['has', 'point_count'], layout: { ...vis0('sites'), 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } }, B.pt);
     map.addLayer({ id: 'sites-pt', type: 'circle', source: 'sites', filter: ['!', ['has', 'point_count']], layout: vis0('sites'), paint: { 'circle-color': ['match', ['get', 't'], 'Placer', '#4da3ff', 'Lode', '#f2b84b', 'Unspecified', '#d0d7de', '#8b96a3'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, ['*', ['get', 'r'], 0.8], 13, ['*', ['get', 'r'], 1.3]], 'circle-opacity': 0.92, 'circle-stroke-width': 1, 'circle-stroke-color': '#0d1117' } }, B.pt);
   },
   others() {
-    const feats = C.others.map((s) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, n: s.name } }));
+    const feats = C.others.filter((s) => !s.dist).map((s) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] }, properties: { id: s.id, n: s.name } }));
     map.addSource('others', { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
     map.addLayer({ id: 'others-pt', type: 'circle', source: 'others', layout: vis0('others'), paint: { 'circle-color': '#ff7eb6', 'circle-radius': 5, 'circle-stroke-width': 1, 'circle-stroke-color': '#0d1117' } }, B.pt);
   },
@@ -212,7 +212,7 @@ function buildItems() {
   }
   for (const l of C.leads) { const it = { kind: 'lead', key: l.id, l, lat: l.lat, lon: l.lon, name: l.name, sub: l.src, tag: 'Lead' }; items.push(it); addMarker(it, 'leads', mkEl('lead', '★')); }
   for (const d of C.districts) { const it = { kind: 'district', key: d.id, d, lat: d.lat, lon: d.lon, name: d.name + (['american-river', 'red-river', 'crooked-orogrande'].includes(d.id) ? '' : ' district'), sub: d.anchor, tag: 'History' }; items.push(it); d.item = it; addMarker(it, 'districts', mkEl('dist', 'H')); }
-  for (const s of C.sites) items.push({ kind: 'site', key: 's' + s.id, s, lat: s.lat, lon: s.lon, name: s.name, sub: `${s.t === 'Not typed' ? '' : s.t + ' · '}${s.st}${s.di ? ' · ' + s.di : ''}`, tag: 'MRDS' });
+  for (const s of C.sites) items.push({ kind: 'site', key: 's' + s.id, s, lat: s.lat, lon: s.lon, name: s.name, sub: s.dist ? 'District-level MRDS record (shown on the district marker)' : `${s.t === 'Not typed' ? '' : s.t + ' · '}${s.st}${s.di ? ' · ' + s.di : ''}`, tag: 'MRDS' });
   for (const s of C.others) items.push({ kind: 'other', key: 'o' + s.id, s, lat: s.lat, lon: s.lon, name: s.name, sub: `non-gold MRDS · ${s.cm} · ${s.st}`, tag: 'MRDS' });
   for (const f of C.sf.stretches.features) {
     const p = f.properties, cs = f.geometry.coordinates.flat(), lons = cs.map((c) => c[0]), lats = cs.map((c) => c[1]);
@@ -275,21 +275,31 @@ function renderTarget(it) {
     `<div class="warn"><b>Caveat.</b> ${esc(t.caveat)} ${fr ? 'Frontier targets are analogue reaches with no MRDS placer within 1 km and are the least validated. ' : ''}Most high scores are historic workings: the realistic play is brownfield benches and paleochannels, not virgin ground. Suction dredging is closed on all tributaries and on the South Fork below Harpster Bridge.</div>` +
     `<p class="src">Source: elk-city-prospect report.md §7–8 · targets_points.geojson · BLM SMA/MLRS overlay. Coordinates ${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}.</p>`;
 }
+function locHTML(s) {
+  const km = (m) => (m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m) + ' m');
+  let h = '';
+  if (s.dist) h += `<div class="fact"><b>District record</b>This MRDS record describes a whole mining district, not a mine, so it is shown on the district marker instead of as a mine pin. ${s.moved_m ? `The USGS point for it was ${km(s.moved_m)} away (a nominal district centre).` : ''}</div>`;
+  else if (s.loc) h += `<div class="fact"><b>${s.approx ? 'Location not resolved' : 'Located by'}</b>${esc(s.loc)}</div>` + (s.locwhy ? `<div class="fact"><b>Why here</b>${esc(s.locwhy)}${s.locelev ? ' Elevation check: ' + esc(s.locelev) + '.' : ''}</div>` : '');
+  if (s.lowprec) h += `<div class="warn"><b>Low-precision record.</b> ${esc(s.lowprec)}</div>`;
+  if (s.orig && s.moved_m >= 30 && !s.dist) h += `<p class="mini">Moved ${km(s.moved_m)} from the USGS MRDS coordinates (${s.orig[1].toFixed(5)}, ${s.orig[0].toFixed(5)}).${s.conf && s.conf.length ? ' What was wrong: ' + esc(s.conf.join(' ')) : ''}</p>`;
+  else if (s.conf && s.conf.length && !s.dist) h += `<p class="mini">Checked: ${esc(s.conf.join(' '))}</p>`;
+  return h;
+}
 function renderSite(it) {
   const s = it.s, lc = landCls(s.land);
   const rows = [['Commodities', s.cm], ['Deposit type', s.t], ['Model', s.mt], ['Status', s.st], ['Size', s.size], ['District', s.di], ['Host rock', s.host], ['Relative location', s.rel], ['Production (MRDS)', s.prod], ['Land (BLM SMA at point)', `${LAND_TXT[lc]}${s.wild ? ' · inside ' + s.wild : ''}`], ['Mapped claim polygons within 250 m', s.claims250 != null ? s.claims250 : '']].filter((r) => r[1] !== '' && r[1] != null);
-  return head(esc(s.name), `USGS MRDS record ${esc(s.id)}${s.st ? ' · ' + esc(s.st) : ''}`, [s.t === 'Placer' ? '<span class="badge b-PLACER">Placer</span>' : s.t === 'Lode' ? '<span class="badge b-LODE">Lode</span>' : '<span class="badge b-Other">' + esc(s.t) + '</span>', landBadge(s.land), s.approx ? '<span class="badge b-Other">Approx. location</span>' : '', s.wild ? '<span class="badge b-Other">Wilderness</span>' : ''], true) +
-    `<div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}</div>` +
+  return head(esc(s.name), `USGS MRDS record ${esc(s.id)}${s.st ? ' · ' + esc(s.st) : ''}`, [s.t === 'Placer' ? '<span class="badge b-PLACER">Placer</span>' : s.t === 'Lode' ? '<span class="badge b-LODE">Lode</span>' : '<span class="badge b-Other">' + esc(s.t) + '</span>', landBadge(s.land), s.dist ? '<span class="badge b-INFO">District record</span>' : '', s.approx ? '<span class="badge b-Other">Approx. location</span>' : '', s.lowprec ? '<span class="badge b-Other">Low precision</span>' : '', s.wild ? '<span class="badge b-Other">Wilderness</span>' : ''], true) +
+    `<div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}${s.locurl ? btn('', s.locurl, 'DEQ report') : ''}</div>` +
     `<div class="facts">${rows.map(([k, v]) => `<div class="fact"><b>${k}</b>${esc(v)}</div>`).join('')}</div>` +
     (s.note ? `<div class="fact q"><b>Historical note ${citeHTML(s.nsrc)}</b><span>${esc(s.note)}</span></div>` : '') +
-    (s.locw ? `<div class="warn"><b>Location uncertain.</b> ${s.locw.map(esc).join(' ')} The marker is left at the MRDS coordinates because no source confirms a better spot.</div>` : '') +
+    locHTML(s) +
     (s.same ? `<p class="mini">Other MRDS records plotted at exactly this point: ${esc(s.same.join(', '))}.</p>` : '') +
     `<div class="warn">MRDS point locations are approximate and often only to the nearest section or creek. ${s.t === 'Not typed' || s.t === 'Unspecified' ? 'This record has no deposit type in the source CSV. ' : ''}Land status is generalized and "Private / unknown" is not confirmed private ownership — check title and claims before going.</div>` +
     `<p class="src">Source: USGS MRDS via elk-city-geology/gold_occurrences.csv${s.inaoi ? '' : ' (outside the placer-study AOI)'}${s.imp ? ' · import id ' + esc(s.imp) : ''}.</p>`;
 }
 function renderOther(it) {
   const s = it.s;
-  return head(esc(s.name), 'Non-gold MRDS record', ['<span class="badge b-Other">Non-gold</span>', landBadge(s.land)], true) + `<div class="facts"><div class="fact"><b>Commodity code</b>${esc(s.cm)}</div><div class="fact"><b>Status</b>${esc(s.st)}</div></div><div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}</div>${s.locw ? `<div class="warn"><b>Location uncertain.</b> ${s.locw.map(esc).join(' ')}</div>` : ''}<p class="src">Source: elk-city-geology/mineral_deposits.csv (MRDS records without gold as a listed commodity).</p>`;
+  return head(esc(s.name), 'Non-gold MRDS record', ['<span class="badge b-Other">Non-gold</span>', landBadge(s.land), s.approx ? '<span class="badge b-Other">Approx. location</span>' : '', s.lowprec ? '<span class="badge b-Other">Low precision</span>' : ''], true) + `<div class="facts"><div class="fact"><b>Commodity code</b>${esc(s.cm)}</div><div class="fact"><b>Status</b>${esc(s.st)}</div></div><div class="btns">${btn('pri', gmDir(it), 'Directions')}${btn('', s.url, 'MRDS record')}</div>${locHTML(s)}<p class="src">Source: elk-city-geology/mineral_deposits.csv (MRDS records without gold as a listed commodity).</p>`;
 }
 function renderLead(it) {
   const l = it.l;
@@ -303,6 +313,7 @@ function renderDistrict(it) {
   const rel = C.targets.filter((t) => d.id === 'elk-city' ? t.lon > -115.50 && t.lat > 45.78 : d.id === 'crooked-orogrande' ? t.lon < -115.50 && t.lat > 45.69 : d.id === 'american-river' ? t.lon > -115.50 && t.lat < 45.82 && t.lat > 45.74 : d.id === 'red-river' ? t.lon > -115.40 && t.lat < 45.78 : false);
   return head(esc(d.name), `Approximate marker: ${esc(d.anchor)}`, ['<span class="badge b-INFO">District history</span>'], true) +
     `<ul class="facts2">${d.facts.map(([t, c]) => `<li>${esc(t)}${citeHTML(c)}</li>`).join('')}</ul>` +
+    (d.mrds && d.mrds.length ? `<div class="sec">District-level USGS MRDS records</div><div class="chips">${d.mrds.map((m) => `<button class="chip" data-sel="${C.sites.some((x) => x.id === m.id) ? 's' : 'o'}${esc(m.id)}">${esc(m.name)} · ${esc(m.id)}${m.cm ? ' · ' + esc(m.cm) : ''}</button>`).join('')}</div>` : '') +
     (rel.length ? `<div class="sec">Placer-study targets nearby (by position)</div><div class="chips">${rel.map((t) => `<button class="chip" data-sel="t${t.rank}">#${t.rank} ${esc(t.drainage.split(',')[0])}</button>`).join('')}</div>` : '') +
     `<div class="sec">Sources</div><div class="legend">${d.cites.map((k) => { const s = C.src[k] || [k, '']; return `<div>${citeHTML(k)} ${s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : esc(s[0])}</div>`; }).join('')}</div>` +
     `<div class="warn">History is compiled only from the project's source files (Prof. Paper 610, Idaho Mining History 9, Circular 9, IC-7023, Bulletin 19, summary.md). Marker position is approximate; district boundaries are not mapped here.</div>`;

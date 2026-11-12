@@ -98,14 +98,20 @@ for rec in ET.parse(G + '/mrds_bbox.xml').getroot().iter('record'):
     gc = rec.find('.//geo_coordinates')
     MRDS_XML[rec.get('dep_id')] = dict(name=rec.get('site_name'), lon=float(rec.get('x')), lat=float(rec.get('y')),
                                        rel=(gc.get('rel_pos') if gc is not None else '') or '',
+                                       prec=int(gc.get('loc_prec') or 0) if gc is not None else 0,
+                                       elev=gc.get('elev') if gc is not None else None,
+                                       imp=[re.sub(r'^([A-Z]+)_*(\d+)$', lambda m: m.group(1) + m.group(2).zfill(4), o.get('rec_id')) for o in rec.iter('other_dbs') if o.get('code') == 'IMP'],
                                        plss=[dict(e.attrib) for e in rec.iter('plss_coordinates')])
 def mrds(dep_id):
     m = MRDS_XML[str(dep_id)]
     return dict(lat=m['lat'], lon=m['lon'], ref=f"USGS MRDS {dep_id} \"{m['name']}\" (WGS84)")
+# surveyed sections (SN) and protraction blocks (PB) that carry a section number 1-36; PB blocks numbered 37+ are not sections
+from shapely.validation import make_valid
 PLSS = {}
 for f in json.load(open(A + '/tools/ref/plss_sections.geojson'))['features']:
-    k = (f['properties']['plss'], f['properties']['sec']); g = shape(f['geometry'])
-    PLSS[k] = PLSS[k].union(g) if k in PLSS else g
+    if not f['properties']['sec'].isdigit() or int(f['properties']['sec']) > 36: continue
+    k = (f['properties']['plss'], f['properties']['sec']); g = make_valid(shape(f['geometry']))
+    PLSS[k] = unary_union([PLSS[k], g]) if k in PLSS else g
 def plss_keys(p):
     mt = re.match(r'\s*0*(\d+)\s*([NS])', (p.get('township') or '').upper()); mr = re.match(r'\s*0*(\d+)\s*([EW])', (p.get('range') or '').upper())
     if not mt or not mr or p.get('meridian', 'Boise') != 'Boise': return []
@@ -233,7 +239,7 @@ for s in sites.values():
 for o in others:
     o['land'] = SMA_LABEL.get(sma_at(o['lon'], o['lat']), 'Not covered')
 
-# location quality: test every MRDS point against its own record (PLSS section, 'N mi DIR of TOWN' text), never move it
+# location quality: test every MRDS point against its own record (PLSS section, 'N mi DIR of TOWN' text); flagged records are resolved below
 from collections import Counter, defaultdict
 LOCQ = Counter()
 at_xy = defaultdict(list)
@@ -256,16 +262,182 @@ for s in site_list + others:
         s['locw'] = w; s['approx'] = True; LOCQ['flagged approximate'] += 1
     s['plss_m'] = round(pc[0]) if pc else None
 print('MRDS location checks', dict(LOCQ))
-print('sites', len(site_list), 'others', len(others))
-print(Counter(s['t'] for s in site_list), Counter(s['land'] for s in site_list), sum(1 for s in site_list if s['wild']))
 
-# ------------------------------------------------------------------ leads (build_maps.py + summary.md section 5)
-# lead anchors: an MRDS record or a GNIS feature, plus (for stream reaches described in IC-7023) the reach drawn on the NHD line
+# ------------------------------------------------------------------ relocation: put each flagged MRDS record where its sources agree
+# Every position below is read from a cached source by ID (tools/ref/*): USGS GNIS 2021 mine features (from the 1:24,000 topo maps),
+# Idaho Geological Survey DD-1 sites (the 'IMP' records MRDS itself cites), Idaho DEQ Preliminary Assessment GPS, the centre of a
+# BLM PLSS section, or a named NHD stream line. No coordinate is typed here. Priority: DEQ field GPS / GNIS topo mine / IGS DD-1
+# located to <= 1/4 mi; then the record's own PLSS section when another source (written location, IGS, record elevation) agrees;
+# then keeping the MRDS point when the record's PLSS is a township-level placeholder or a transcription slip and IGS agrees.
+IGS = {r['IGSID']: r for r in json.load(open(A + '/tools/ref/igs_mines_elk.json'))}
+G21 = {str(g['id']): g for g in json.load(open(A + '/tools/ref/gnis2021_elk.json'))}
+DEQ = json.load(open(A + '/tools/ref/deq_locations.json'))['sites']
+EPQS = defaultdict(list)
+for p in json.load(open(A + '/tools/ref/epqs_checks.json'))['points']: EPQS[p['dep_id']].append(p)
+def sec_key(label):
+    m = re.match(r'T(\d+)N R(\d+)E sec\. (\d+)$', label)
+    return ('ID08%03d0N%03d0E0' % (int(m.group(1)), int(m.group(2))), '%02d' % int(m.group(3)))
+def sec_centre(label):
+    c = utm_geom(PLSS[sec_key(label)]).centroid; lon, lat = from_utm.transform(c.x, c.y); return lon, lat
+def igs_txt(i):
+    r = IGS[i]; return f"Idaho Geological Survey DD-1 site {i} \"{r['NameList'].split(',')[0].strip()}\" ({'located to within 1/4 mile' if r['LocationType'] == 1 else 'IGS location class: more than 1/4 mile'}; {r['MiningDistrict'] or 'no'} district)"
+def elev_txt(dep):
+    e = MRDS_XML[dep]['elev']
+    return '; '.join(f"{p['what']}: {p['elev_m']} m" for p in EPQS[dep]) + f" (USGS 3DEP); the record gives {e} m" if EPQS[dep] else ''
+def snap_line(name, lon, lat):
+    ln = nhd_line(name); q = ln.interpolate(ln.project(Point(*to_utm.transform(lon, lat)))); return from_utm.transform(q.x, q.y)
 NHD_T = json.load(open(G + '/south_fork_src/nhd_tribs.geojson'))['features']
 def nhd_line(name):
     g = linemerge(unary_union([shape(f['geometry']) for f in NHD_T if f['properties'].get('gnis_name') == name]))
     assert g.geom_type == 'LineString', name
     return utm_geom(g)
+# (method, reference, why) per MRDS dep_id; methods: deq | gnis | igs | plss | river | keep | district | approx
+RELOC = {
+ # --- Elk City
+ '10145007': ('keep', 'EC0011', 'The record\'s only PLSS, T27N R9E sec. 16, is a township-level placeholder (section 16 is the centre section; USGS rates this record to +/-10 km) and lies 18 km SE in another drainage. IGS DD-1 site EC0011, the Idaho Mines & Prospects record this MRDS record cites, keeps Rich Hill in the Elk City district at the MRDS position, and no topo-map, DEQ or other named source places it anywhere else.'),
+ '10089240': ('plss', 'T29N R8E sec. 25', 'The record lists T29N R8E secs. 25, 35, 36 and "1.5 mi SE of Elk City"; that distance and bearing from the GNIS Elk City point falls on the line between secs. 25 and 36, so the marker is the centre of sec. 25, the stated section nearest the written location. The old MRDS point (also copied to IGS EC0004) sat 3.6 km away in sec. 13, outside every section the record names.'),
+ '10145123': ('deq', 'bengal', 'Idaho DEQ visited the Bengal in 2011 and gave this GPS position (T29N R8E sec. 36); the record\'s T27N R9E sec. 16 is a township-level placeholder 15 km away.'),
+ '10089233': ('igs', 'EC0059', 'IGS DD-1 locates this placer to within 1/4 mile inside T28N R9E sec. 7, the section in the record. The record\'s "4 mi SW of Elk City" disagrees with both and points west of the Red River, so it was not used.'),
+ '10071622': ('gnis', '376580', 'The USGS topo map labels the Altemont Mine here, inside T29N R9E sec. 34 as the record says. "About 7 mi SE of Elk City" is a road-style distance and does not fit the section.'),
+ '10071607': ('river', 'Crooked River', 'The record\'s "6 mi E of Fall Creek" and the MRDS point agree (0.3 km), and IGS DD-1 also calls it the Crooked River Placer, so the marker is that point moved onto the NHD Crooked River channel. The record lists several sections (T29N R7E 25, 36; T28N R7E 1, 2, 5) along the river.'),
+ '10071630': ('keep', 'EC0557', 'The MRDS point lies inside T28N R9E sec. 3, the section in the record (the earlier check missed it because that section is a BLM protraction block); IGS DD-1 EC0557 is 0.4 km away in the same section. "5.5 mi SE of Elk City" is a road-style distance.'),
+ '10216527': ('keep', 'EC0038', 'The record\'s T27N R9E sec. 26 has the same section number as the section the MRDS point is in (T29N R8E sec. 26), so the township and range were mis-keyed; IGS DD-1 EC0038 keeps it in the Elk City district at this position.'),
+ # --- Red River / Moose Butte / Orogrande
+ '10241949': ('gnis', '387937', 'The USGS topo map labels the Old Portland Mine here (IGS DD-1 lists "Old Portland Mine" as an alias). The record\'s T27N R8E sec. 13 is 9 km south and is not supported by any other source.'),
+ '10071501': ('igs', 'EC0570', 'IGS DD-1 locates the Gibler-Homestead placer to within 1/4 mile in T28N R9E sec. 30, one of the two sections in the record, beside the GNIS Gibler locale. "7 mi SSW of Elk City" does not fit any source.'),
+ '10071502': ('igs', 'EC0575', 'IGS DD-1 locates the Patrin claims to within 1/4 mile, 0.5 km from where the record\'s "7.5 mi SSE of Elk City" puts them. The record\'s T29N R8E secs. 30-32 are 12 km north near Elk City, which conflicts with the written location.'),
+ '10266240': ('keep', 'EC0090', 'The record\'s T28N R8E sec. 16 is a township-level placeholder (centre section; USGS rates this record to +/-5 km). The MRDS point is in the same township, and IGS DD-1 EC0090 keeps it here in the Orogrande district. No source names its creek.'),
+ '10071503': ('igs', 'EC0578', 'IGS DD-1 locates the Elizabeth placer to within 1/4 mile, on the line between the two sections in the record (T28N R9E sec. 31 and T27N R9E sec. 5).'),
+ '10217042': ('igs', 'EC0579', 'IGS DD-1 locates the Little Moose placers to within 1/4 mile (T27N R9E sec. 6), just south of the record\'s T28N R9E sec. 30.'),
+ '10071626': ('gnis', '387818', 'The USGS topo map labels the North Hill Mine here; IGS DD-1 EC0076 (located to within 1/4 mile) is at the same spot, on the line with the record\'s T28N R7E sec. 21.'),
+ '10192518': ('gnis', '380575', 'The USGS topo map labels the Diamond Hitch Mine here (IGS DD-1 lists "Diamond Hitch" as an alias of Double Diamond Hitch #1). The record\'s T28N R7E sec. 20 is 9 km away and the USGS record is only rated to +/-10 km.'),
+ '10289582': ('plss', 'T28N R8E sec. 27', 'The record gives 1,890 m elevation; the centre of its own section, T28N R8E sec. 27, is at 1,855 m, while the MRDS point sits at 1,675 m in the Orogrande valley 7.5 km away. No named source exists for this unnamed prospect, so the marker is the section centre (within about 1 km).'),
+ '10105756': ('gnis', '383275', 'The USGS topo map labels the Homestake Mine here, between the sections in the record (T27N R7E 12, 13, 24; T27N R8E 19); IGS DD-1 EC0115 (to within 1/4 mile) agrees. "About 4 mi SE of Orogrande" is a road-style distance.'),
+ '10217194': ('keep', 'EC0596', 'This is a GPS-type record (USGS precision 10 m) and the ground at the MRDS point is 2,042 m against 2,048 m in the record. The record\'s T27N R7E sec. 30 has the same section number as the section the point is in (T27N R8E sec. 30), so only the range was mis-keyed. IGS DD-1 EC0596 "Big Creek Placer, Big Creek Meadows" is a separate, older record 2.9 km south at 1,944 m.'),
+ '10241948': ('plss', 'T27N R7E sec. 12', 'The MRDS point is on the Tenmile Creek floor at 1,044 m, 650 m below the 1,700 m in the record. The centre of the record\'s own section, T27N R7E sec. 12 (the Pasadena/Orogrande lode area), is at 1,548 m and is the better fit. IGS DD-1 EC0508 repeats the MRDS point and adds no independent evidence.'),
+ # --- Tenmile / Golden
+ '10071600': ('gnis', '377957', 'The USGS topo map labels the Bluebird Placer Mine here. IGS DD-1 EC0494 "Key Placer, Blue Bird, Keyes Placer, Bluebird" (to within 1/4 mile) is 70 m away in T29N R6E sec. 24, the section in the record.'),
+ '10193015': ('igs', 'EC0488', 'IGS DD-1 locates the Anaconda (Graham-Ross) to within 1/4 mile, near the New York and Illinois mines it belongs with. The record\'s T29N R7E sec. 21 is 4.7 km east and is not supported by any other source.'),
+ '10105750': ('gnis', '387538', 'The USGS topo map labels the New York Mine here, inside T29N R6E sec. 23 as the record says; IGS DD-1 EC0492 (to within 1/4 mile) agrees.'),
+ '10071602': ('gnis', '386006', 'The USGS topo map labels the Lone Pine Mine here; IGS DD-1 EC0507 (to within 1/4 mile) is at the same spot, next to the record\'s T29N R6E sec. 26 and 0.8 km from Golden.'),
+ '10241852': ('igs', 'EC1440', 'The MRDS point is 30 km away in the Gospel-Hump wilderness at 2,226 m. The record\'s own T29N R6E sec. 35, near Golden, holds IGS DD-1 EC1440 "Victory Prospect" 0.2 km from the section, and the ground there is 1,427 m against 1,402 m in the record.'),
+ # --- Buffalo Hump
+ '10120120': ('plss', 'T27N R6E sec. 26', 'The record gives 2,522 m; the centre of its own section, T27N R6E sec. 26, is at 2,489 m, while the MRDS point (also copied to IGS EC0614) is at 2,238 m, 3 km east. No named source exists for this unnamed occurrence.'),
+ '10144880': ('deq', 'dice', 'Idaho DEQ (2011) places the patented Dice claims (Virginia, Dice, Christel Lake) here in T26N R6E sec. 2, inside the township the record gives. DEQ notes that the MRDS/IGS point 0.9 km north is the separate Rob Roy workings.'),
+ '10119582': ('keep', 'EC0128', 'The record\'s T26N R6E sec. 16 is a township-level placeholder (centre section; USGS rates this record to +/-10 km). The MRDS point is in that township, and IGS DD-1 EC0128 "Buffalo Chief, Starlight, Iron Clad" keeps it here. The Buffalo Chief is not in the DEQ Buffalo Hump survey or on the topo map.'),
+ '10119712': ('igs', 'EC0140', 'IGS DD-1 EC0140, the record this MRDS record cites, is located to within 1/4 mile. The record\'s sec. 16 is a township-level placeholder.'),
+ '10119998': ('keep', 'EC0131', 'The record\'s T26N R6E sec. 16 is a township-level placeholder (centre section; USGS rates this record to +/-10 km). The MRDS point is in that township, and IGS DD-1 EC0131 keeps it here. Dobbins is not in the DEQ survey or on the topo map.'),
+ '10169200': ('deq', 'ajax', 'Idaho DEQ (2011) lists the Phoenix Fraction among the claims of the Ajax Mine group and gives this position. The record\'s sec. 16 is a township-level placeholder.'),
+ '10169263': ('deq', 'atlas', 'Idaho DEQ (2011) gives this position for the Atlas Mine and Mill. IGS DD-1 EC0130 (to within 1/4 mile) is 20 m away, and the USGS topo Atlas Mine label is 0.2 km away. The record\'s sec. 16 is a township-level placeholder.'),
+ '10169452': ('deq', 'ajax', 'Idaho DEQ (2011) lists Lost Lake among the claims of the Ajax Mine group and gives this position. The record\'s sec. 16 is a placeholder, and its IMP id is shared with the Colonel.'),
+ '10193162': ('keep', 'EC0137', 'The record\'s T26N R6E sec. 16 is a township-level placeholder (centre section; USGS rates this record to +/-10 km). The MRDS point is in that township, and IGS DD-1 EC0137 keeps it here. This California is not in the DEQ survey or on the topo map.'),
+ # --- Dixie
+ '10071656': ('gnis', '390629', 'The USGS topo map labels the Slip Easy Mine here, in T26N R8E sec. 22 as the record says; IGS DD-1 EC0169 (to within 1/4 mile) agrees. The "1.75 mi NW of Dixie" text is loose.'),
+ '10071659': ('gnis', '380649', 'The USGS topo map labels the Dixie Queen Mine here, in T26N R8E sec. 33 as the record says; IGS DD-1 EC0185 agrees.'),
+ '10071664': ('gnis', '377745', 'The USGS topo map labels the Black Diamond Mine here, in T25N R8E sec. 3 as the record says; IGS DD-1 EC0199 (to within 1/4 mile) agrees.'),
+ '10071666': ('gnis', '389456', 'The USGS topo map labels the Robinson Dike Mine here, by T25N R8E sec. 9 as the record says; IGS DD-1 EC0202 (to within 1/4 mile) agrees.'),
+ '10168926': ('gnis', '387968', 'The USGS topo map labels the Ontario Mine here; IGS DD-1 EC0190 agrees. The record\'s sec. 16 is a township-level placeholder.'),
+ '10169314': ('gnis', '379607', 'The USGS topo map labels the Comstock Mine here (IGS DD-1 EC0204 "Dixie Comstock Mine, Idaho Comstock", to within 1/4 mile, is 40 m away), next to the record\'s T25N R8E sec. 11.'),
+ '10193042': ('keep', 'EC0164', 'The record\'s T27N R9E sec. 21 has the same section number as the section the MRDS point is in (T26N R8E sec. 21), so the township and range were mis-keyed. IGS DD-1 EC0164 keeps Lola here in the Dixie district. USGS rates this record to +/-10 km.'),
+ '10216581': ('gnis', '381503', 'The USGS topo map labels the Eutopia Mine here; IGS DD-1 EC0603 "Utopia, Eutopia" (to within 1/4 mile) agrees, next to the record\'s T26N R7E sec. 1.'),
+ '10192480': ('igs', 'EC1413', 'IGS DD-1 locates the Sweet Baby Bagely placer to within 1/4 mile (T26N R9E sec. 7), 0.2 km from the MRDS point. The record\'s T26N R8E sec. 13 is the adjoining section to the west, so the range was mis-keyed.'),
+ # --- placeholder 'sec. 16' records that the PLSS protraction blocks made testable
+ '10144612': ('keep', 'EC0081', 'The record\'s T30N R8E sec. 16 is a township-level placeholder (centre section; USGS rates this record to +/-10 km) shared by several unrelated records. IGS DD-1 EC0081 "Toby, Baker Gulch", the record this MRDS record cites, keeps it at this position.'),
+ '10192388': ('keep', 'EC0038', 'The record\'s T30N R8E sec. 16 is a township-level placeholder (USGS rates this record to +/-10 km). Its IGS cross-reference, EC0038, is the Deadwood Canyon site in the same section as this MRDS point (T29N R8E sec. 26).'),
+ '10193032': ('igs', 'EC0084', 'IGS DD-1 EC0084 "Little Occo, Rainbow Creek", the record this MRDS record cites, is located to within 1/4 mile. The record\'s T30N R8E sec. 16 is a township-level placeholder 23 km away.'),
+ '10266558': ('keep', 'EC0523', 'The record\'s T30N R8E sec. 16 is a township-level placeholder (centre section; USGS rates this record to +/-10 km). The MRDS point is in the same township, and IGS DD-1 EC0523 keeps it here.'),
+ # --- non-gold
+ '10289285': ('approx', None, 'Unresolved. The record says T28N R9E sec. 34 (by the Red River Ranger Station), but the MRDS point is 5.8 km east in T28N R10E sec. 32. Neither spot matches the record\'s 1,605 m elevation (the point is at 1,878 m, the section centre at 1,341 m), and no topo, IGS or DEQ record names this quarry.'),
+}
+DIST_REC = {'60000947': 'elk-city', '60000218': 'elk-city', '60000023': 'tenmile', '60000254': 'tenmile', '60000235': 'crooked-orogrande', '60000227': 'dixie'}
+RELQ = Counter(); moves = []
+by_id = {s['id']: s for s in site_list + others}
+for dep, (meth, ref, why) in RELOC.items():
+    s = by_id[dep]; lon0, lat0 = s['lon'], s['lat']; src = ''
+    if meth == 'deq':
+        d = DEQ[ref]; lon, lat = d['lon'], d['lat']; src = f"{d['doc']}: \"{d['quote']}\""; s['locurl'] = d['url']
+    elif meth == 'gnis':
+        g = G21[ref]; lon, lat = g['lon'], g['lat']; src = f"USGS GNIS mine feature {ref} \"{g['name']}\" (from the USGS 1:24,000 {g['map']} topographic map)"
+    elif meth == 'igs':
+        r = IGS[ref]; lon, lat = r['WGS84lon'], r['WGS84lat']; src = igs_txt(ref)
+    elif meth == 'plss':
+        lon, lat = sec_centre(ref); src = f"Centre of {ref}, Boise Meridian (BLM CadNSDI PLSS), the section given in the MRDS record"
+    elif meth == 'river':
+        lon, lat = snap_line(ref, lon0, lat0); src = f"MRDS point moved onto the NHD {ref} channel"
+    elif meth == 'keep':
+        lon, lat = lon0, lat0; src = f"USGS MRDS coordinates, which match {igs_txt(ref)}"
+    else:
+        lon, lat = lon0, lat0
+    lon, lat = round(lon, 5), round(lat, 5)
+    x0, y0 = to_utm.transform(lon0, lat0); x1, y1 = to_utm.transform(lon, lat); mv = math.hypot(x1 - x0, y1 - y0)
+    s['conf'] = s.pop('locw', [])
+    s['orig'] = [lon0, lat0]; s['moved_m'] = round(mv)
+    s['lon'], s['lat'] = lon, lat
+    et = elev_txt(dep)
+    if meth == 'approx':
+        s['approx'] = True; s['loc'] = 'Not resolved: ' + why
+    else:
+        s['approx'] = False; s['loc'] = src; s['locwhy'] = why
+        if et and meth in ('plss', 'igs', 'keep') and EPQS[dep]: s['locelev'] = et
+        if meth == 'keep' and MRDS_XML[dep]['prec'] >= 5000: s['lowprec'] = f"USGS rates this record's position to +/-{MRDS_XML[dep]['prec']//1000} km, and no source gives a closer one."
+    RELQ[meth] += 1
+    moves.append((dep, s['name'], meth, ref, round(mv)))
+    p = Point(lon, lat); s['land'] = SMA_LABEL.get(sma_at(lon, lat), 'Not covered')
+    if 'wild' in s:
+        s['wild'] = wilderness_at(lon, lat) or ''; s['inaoi'] = AOI.contains(p); s['claims250'] = claims_near(lon, lat) if s['inaoi'] else None
+for dep in DIST_REC: by_id[dep]['dist'] = DIST_REC[dep]; by_id[dep]['conf'] = by_id[dep].pop('locw', []); by_id[dep]['approx'] = False
+left = [s['name'] for s in site_list + others if s.get('approx') and s['id'] not in RELOC and s['id'] not in DIST_REC]
+assert not left, f'flagged MRDS records without a relocation decision: {left}'
+print('relocations', dict(RELQ), 'district records', len(DIST_REC))
+for m in sorted(moves, key=lambda m: -m[4]): print(f'  {m[0]} {m[1][:34]:34s} {m[2]:5s} {str(m[3]):18s} moved {m[4]/1000:6.2f} km')
+json.dump([dict(id=m[0], name=m[1], method=m[2], ref=m[3], moved_m=m[4], src=by_id[m[0]].get('loc'), lonlat_before=by_id[m[0]]['orig'], lonlat_after=[by_id[m[0]]['lon'], by_id[m[0]]['lat']]) for m in moves], open(A + '/tools/relocations.json', 'w'), indent=1)
+# second pass over the records that passed the self-checks: if the IGS DD-1 site the record cites (or the USGS topo label of the same
+# mine) sits inside the record's own PLSS section but more than 800 m from the MRDS point, the topo label / IGS position is used
+def _nm(n): return re.sub(r'\s+', ' ', re.sub(r'\b(mines?|placers?|prospects?|deposit|claims?|group|no|lode|the|historical|co|mining|and)\b|[^a-z0-9 ]', ' ', n.lower())).strip()
+G21_MINES = [g for g in G21.values() if g['cls'] == 'Mine']
+def _d(a, b):
+    x0, y0 = to_utm.transform(*a); x1, y1 = to_utm.transform(*b); return math.hypot(x1 - x0, y1 - y0)
+def _sec_d(dep, lon, lat):
+    ds = [0.0 if PLSS[(b, sec)].contains(Point(lon, lat)) else utm_geom(PLSS[(b, sec)]).distance(Point(*to_utm.transform(lon, lat))) for p in MRDS_XML[dep]['plss'] for b, sec, _ in plss_keys(p) if (b, sec) in PLSS]
+    return min(ds) if ds else None
+REFINED = []
+for s in site_list + others:
+    dep = s['id']
+    if dep in RELOC or dep in DIST_REC or dep not in MRDS_XML: continue
+    for imp in MRDS_XML[dep]['imp']:
+        r = IGS.get(imp)
+        if not r: continue
+        ip = (r['WGS84lon'], r['WGS84lat']); names = {_nm(s['name'])} | {_nm(x) for x in r['NameList'].split(',')}; names.discard('')
+        gm = [g for g in G21_MINES if _nm(g['name']) in names and _d((g['lon'], g['lat']), ip) < 500]
+        if not (r['LocationType'] == 1 or gm): continue
+        sd = _sec_d(dep, *ip)
+        if _d((s['lon'], s['lat']), ip) < 800 or sd is None or sd > 500: continue
+        if gm:
+            g = gm[0]; lon, lat = g['lon'], g['lat']; src = f"USGS GNIS mine feature {g['id']} \"{g['name']}\" (from the USGS 1:24,000 {g['map']} topographic map), which agrees with {igs_txt(imp)}"
+        else:
+            lon, lat = ip; src = igs_txt(imp)
+        lon, lat = round(lon, 5), round(lat, 5)
+        s['orig'] = [s['lon'], s['lat']]; s['moved_m'] = round(_d((s['lon'], s['lat']), (lon, lat))); s['lon'], s['lat'] = lon, lat
+        s['loc'] = src; s['locwhy'] = f"The MRDS point is inside the record's own section but {s['moved_m']/1000:.1f} km from the better-located IGS / topo-map position of the same mine, which is also inside that section."
+        s['land'] = SMA_LABEL.get(sma_at(lon, lat), 'Not covered')
+        if 'wild' in s:
+            s['wild'] = wilderness_at(lon, lat) or ''; s['inaoi'] = AOI.contains(Point(lon, lat)); s['claims250'] = claims_near(lon, lat) if s['inaoi'] else None
+        REFINED.append((dep, s['name'], imp, s['moved_m'])); break
+print('refined from IGS/topo', len(REFINED))
+for m in REFINED: print(f'  {m[0]} {m[1][:34]:34s} {m[2]} moved {m[3]/1000:.2f} km')
+json.dump([dict(id=m[0], name=m[1], method='refine', ref=m[2], moved_m=m[3], src=by_id[m[0]]['loc'], lonlat_before=by_id[m[0]]['orig'], lonlat_after=[by_id[m[0]]['lon'], by_id[m[0]]['lat']]) for m in REFINED], open(A + '/tools/refinements.json', 'w'), indent=1)
+# shared-point notes, recomputed on the final positions
+at_xy = defaultdict(list)
+for s in site_list + others: at_xy[(round(s['lon'], 5), round(s['lat'], 5))].append(s['name'])
+for s in site_list + others:
+    same = [n for n in at_xy[(round(s['lon'], 5), round(s['lat'], 5))] if n != s['name']]
+    if same: s['same'] = sorted(set(same))[:6]
+    else: s.pop('same', None)
+print('sites', len(site_list), 'others', len(others))
+print(Counter(s['t'] for s in site_list), Counter(s['land'] for s in site_list), sum(1 for s in site_list if s['wild']))
+
+# ------------------------------------------------------------------ leads (build_maps.py + summary.md section 5)
+# lead anchors: an MRDS record or a GNIS feature, plus (for stream reaches described in IC-7023) the reach drawn on the NHD line
 def reach(name, a_pt, a_shift_m, b_pt, b_shift_m, upstream_is_low=True):
     """sub-line of an NHD stream between two anchor points (projected onto it) shifted along the channel by the stated distances"""
     ln = nhd_line(name)
@@ -298,7 +470,7 @@ ANCH = {
  'L4': _lt(mrds(10071631), 'MRDS American Eagle Mine point. IC-7023 places the worked ground on Seigal (Siegel) Creek about 1 and 2 miles above the mine; that exact spot is not georeferenced', True),
  'L5': dict(lat=HAYS['lat'], lon=HAYS['lon'], anchor=f'Mouth of Haysfork Creek on Newsome Creek ({HAYS["ref"]}), the lower end of the reach IC-7023 calls virgin; the line shows the next 3 mi up the NHD Newsome Creek line', approx=True, line=nc_line),
  'L6': _lt(mrds(10096357), 'MRDS Umatilla Prospect point', True),
- 'L7': _lt(mrds(10071453), 'MRDS Fisher Placer point', False),
+ 'L7': _lt(dict(lat=by_id['10071453']['lat'], lon=by_id['10071453']['lon'], ref=by_id['10071453'].get('loc') or 'USGS MRDS 10071453'), 'Fisher Placer', False),
  'L8': _lt(BIGELK, 'Junction of Big and Little Elk Creeks just north of Elk City, the first ground IC-7023 names; the report covers several creeks, so this is a reference point only', True),
 }
 LEADS = [
@@ -409,6 +581,16 @@ D = [
    ('The Golden/Tenmile area lies directly south of Newsome and was productive on high gravels, with hydraulic pits (IC-7023, as summarized in south_fork.md).', 'SF'),
   ], cites=['PP610', 'SUM', 'SF']),
 ]
+# district-level MRDS records sit on their district marker and are listed in its popup, not drawn as mine pins
+DD = {d['id']: d for d in D}
+for s in site_list + others:
+    if s.get('dist'):
+        d = DD[s['dist']]; s['orig'] = [s['lon'], s['lat']]
+        x0, y0 = to_utm.transform(s['lon'], s['lat']); x1, y1 = to_utm.transform(d['lon'], d['lat']); s['moved_m'] = round(math.hypot(x1 - x0, y1 - y0))
+        s['lon'], s['lat'] = d['lon'], d['lat']; s['loc'] = f"District marker for {d['name']} ({d['anchor']})"
+        s['land'] = SMA_LABEL.get(sma_at(s['lon'], s['lat']), 'Not covered'); s['wild'] = wilderness_at(s['lon'], s['lat']) or ''; s['claims250'] = None
+        d.setdefault('mrds', []).append(dict(id=s['id'], name=s['name'], cm=s['cm'], st=s['st'], url=s['url']))
+        print(f"  district record {s['id']} {s['name']} -> {d['id']} marker, moved {s['moved_m']/1000:.2f} km")
 # Overview facts used in the History panel header
 HIST_NOTE = ('Circular 9 area (Elk City, Orogrande, Buffalo Hump, Tenmile): probably $15 million to $25 million in total, and "most of the production has come from placer mines" (USGS Circular 9, via summary.md). '
              'By 1872 the richest placers were depleted and Chinese miners took over most workings; after 1900 low-grade placers were worked locally and a real placer revival came only in the 1930s with higher gold prices, new equipment and better transport (PP610, citing Lorain & Metzger 1938).')

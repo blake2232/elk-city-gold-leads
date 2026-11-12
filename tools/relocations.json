@@ -1,0 +1,770 @@
+[
+ {
+  "id": "10145007",
+  "name": "Rich Hill",
+  "method": "keep",
+  "ref": "EC0011",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0011 \"Rich Hill\" (IGS location class: more than 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.41208,
+   45.83767
+  ],
+  "lonlat_after": [
+   -115.41208,
+   45.83767
+  ]
+ },
+ {
+  "id": "10089240",
+  "name": "Rare Find No. 3 Placer Claim",
+  "method": "plss",
+  "ref": "T29N R8E sec. 25",
+  "moved_m": 2463,
+  "src": "Centre of T29N R8E sec. 25, Boise Meridian (BLM CadNSDI PLSS), the section given in the MRDS record",
+  "lonlat_before": [
+   -115.41628,
+   45.84377
+  ],
+  "lonlat_after": [
+   -115.41228,
+   45.82178
+  ]
+ },
+ {
+  "id": "10145123",
+  "name": "Bengal",
+  "method": "deq",
+  "ref": "bengal",
+  "moved_m": 424,
+  "src": "Idaho DEQ, Abbreviated Preliminary Assessment of the Bengal Mine, Elk City Mining District (site visit 21 Sep 2011; report 25 Oct 2011): \"Township 29 North, Range 8 East, Section 36 / Latitude: 45.80751\u00b0N Longitude: -115.41379\u00b0W\"",
+  "lonlat_before": [
+   -115.41488,
+   45.80377
+  ],
+  "lonlat_after": [
+   -115.41379,
+   45.80751
+  ]
+ },
+ {
+  "id": "10089233",
+  "name": "Forest Service Administrative Land Placer",
+  "method": "igs",
+  "ref": "EC0059",
+  "moved_m": 106,
+  "src": "Idaho Geological Survey DD-1 site EC0059 \"Forest Service Administrative Land Placer\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.38908,
+   45.78297
+  ],
+  "lonlat_after": [
+   -115.38943,
+   45.78205
+  ]
+ },
+ {
+  "id": "10071622",
+  "name": "Altemont Prospect",
+  "method": "gnis",
+  "ref": "376580",
+  "moved_m": 556,
+  "src": "USGS GNIS mine feature 376580 \"Altemont Mine\" (from the USGS 1:24,000 Black Hawk Mountain topographic map)",
+  "lonlat_before": [
+   -115.32927,
+   45.80927
+  ],
+  "lonlat_after": [
+   -115.3354,
+   45.81185
+  ]
+ },
+ {
+  "id": "10071607",
+  "name": "Alma Placer",
+  "method": "river",
+  "ref": "Crooked River",
+  "moved_m": 193,
+  "src": "MRDS point moved onto the NHD Crooked River channel",
+  "lonlat_before": [
+   -115.53208,
+   45.81067
+  ],
+  "lonlat_after": [
+   -115.52961,
+   45.81083
+  ]
+ },
+ {
+  "id": "10071630",
+  "name": "Ten Million Prospect",
+  "method": "keep",
+  "ref": "EC0557",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0557 \"Ten Million Prospect\" (IGS location class: more than 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.32737,
+   45.79567
+  ],
+  "lonlat_after": [
+   -115.32737,
+   45.79567
+  ]
+ },
+ {
+  "id": "10216527",
+  "name": "Deadwood Canyon",
+  "method": "keep",
+  "ref": "EC0038",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0038 \"Deadwood Canyon\" (IGS location class: more than 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.43068,
+   45.81658
+  ],
+  "lonlat_after": [
+   -115.43068,
+   45.81658
+  ]
+ },
+ {
+  "id": "10241949",
+  "name": "Portland Mine",
+  "method": "gnis",
+  "ref": "387937",
+  "moved_m": 52,
+  "src": "USGS GNIS mine feature 387937 \"Old Portland Mine\" (from the USGS 1:24,000 Moose Butte topographic map)",
+  "lonlat_before": [
+   -115.47188,
+   45.74847
+  ],
+  "lonlat_after": [
+   -115.47235,
+   45.7488
+  ]
+ },
+ {
+  "id": "10071501",
+  "name": "Gibler - Homestead Placer",
+  "method": "igs",
+  "ref": "EC0570",
+  "moved_m": 1006,
+  "src": "Idaho Geological Survey DD-1 site EC0570 \"Gibler-Homestead Placer\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.40457,
+   45.73157
+  ],
+  "lonlat_after": [
+   -115.39665,
+   45.73872
+  ]
+ },
+ {
+  "id": "10071502",
+  "name": "Patrin Placer Claims",
+  "method": "igs",
+  "ref": "EC0575",
+  "moved_m": 511,
+  "src": "Idaho Geological Survey DD-1 site EC0575 \"Patrin Placer Claims\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.38817,
+   45.72597
+  ],
+  "lonlat_after": [
+   -115.38999,
+   45.73039
+  ]
+ },
+ {
+  "id": "10266240",
+  "name": "Red Bee Placer",
+  "method": "keep",
+  "ref": "EC0090",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0090 \"Red Bee Placer\" (IGS location class: more than 1/4 mile; Orogrande district)",
+  "lonlat_before": [
+   -115.48658,
+   45.72657
+  ],
+  "lonlat_after": [
+   -115.48658,
+   45.72657
+  ]
+ },
+ {
+  "id": "10071503",
+  "name": "Elizabeth Placer",
+  "method": "igs",
+  "ref": "EC0578",
+  "moved_m": 393,
+  "src": "Idaho Geological Survey DD-1 site EC0578 \"Elizabeth Placer\" (located to within 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.38537,
+   45.71267
+  ],
+  "lonlat_after": [
+   -115.3811,
+   45.71455
+  ]
+ },
+ {
+  "id": "10217042",
+  "name": "Little Moose Placer",
+  "method": "igs",
+  "ref": "EC0579",
+  "moved_m": 81,
+  "src": "Idaho Geological Survey DD-1 site EC0579 \"Little Moose Placers\" (located to within 1/4 mile; no district)",
+  "lonlat_before": [
+   -115.40067,
+   45.70927
+  ],
+  "lonlat_after": [
+   -115.39971,
+   45.709
+  ]
+ },
+ {
+  "id": "10071626",
+  "name": "North Hill Mine",
+  "method": "gnis",
+  "ref": "387818",
+  "moved_m": 34,
+  "src": "USGS GNIS mine feature 387818 \"North Hill Mine\" (from the USGS 1:24,000 Orogrande topographic map)",
+  "lonlat_before": [
+   -115.58638,
+   45.74567
+  ],
+  "lonlat_after": [
+   -115.5868,
+   45.74574
+  ]
+ },
+ {
+  "id": "10192518",
+  "name": "Double Diamond Hitch No. 1",
+  "method": "gnis",
+  "ref": "380575",
+  "moved_m": 1806,
+  "src": "USGS GNIS mine feature 380575 \"Diamond Hitch Mine\" (from the USGS 1:24,000 Orogrande topographic map)",
+  "lonlat_before": [
+   -115.53068,
+   45.69927
+  ],
+  "lonlat_after": [
+   -115.51846,
+   45.68546
+  ]
+ },
+ {
+  "id": "10289582",
+  "name": "Unnamed Prospect",
+  "method": "plss",
+  "ref": "T28N R8E sec. 27",
+  "moved_m": 7489,
+  "src": "Centre of T28N R8E sec. 27, Boise Meridian (BLM CadNSDI PLSS), the section given in the MRDS record",
+  "lonlat_before": [
+   -115.53288,
+   45.69547
+  ],
+  "lonlat_after": [
+   -115.45472,
+   45.73476
+  ]
+ },
+ {
+  "id": "10105756",
+  "name": "Homestake Mine",
+  "method": "gnis",
+  "ref": "383275",
+  "moved_m": 358,
+  "src": "USGS GNIS mine feature 383275 \"Homestake Mine\" (from the USGS 1:24,000 Orogrande topographic map)",
+  "lonlat_before": [
+   -115.52876,
+   45.66348
+  ],
+  "lonlat_after": [
+   -115.52485,
+   45.66518
+  ]
+ },
+ {
+  "id": "10217194",
+  "name": "Big Creek Placer",
+  "method": "keep",
+  "ref": "EC0596",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0596 \"Big Creek Placer\" (located to within 1/4 mile; Dixie (Idaho County) district)",
+  "lonlat_before": [
+   -115.51928,
+   45.65177
+  ],
+  "lonlat_after": [
+   -115.51928,
+   45.65177
+  ]
+ },
+ {
+  "id": "10241948",
+  "name": "Golden Eagle",
+  "method": "plss",
+  "ref": "T27N R7E sec. 12",
+  "moved_m": 16625,
+  "src": "Centre of T27N R7E sec. 12, Boise Meridian (BLM CadNSDI PLSS), the section given in the MRDS record",
+  "lonlat_before": [
+   -115.68288,
+   45.80907
+  ],
+  "lonlat_after": [
+   -115.54056,
+   45.69745
+  ]
+ },
+ {
+  "id": "10071600",
+  "name": "Keyes Placer",
+  "method": "gnis",
+  "ref": "377957",
+  "moved_m": 727,
+  "src": "USGS GNIS mine feature 377957 \"Bluebird Placer Mine\" (from the USGS 1:24,000 Golden topographic map)",
+  "lonlat_before": [
+   -115.65318,
+   45.83157
+  ],
+  "lonlat_after": [
+   -115.65652,
+   45.83768
+  ]
+ },
+ {
+  "id": "10193015",
+  "name": "Anaconda",
+  "method": "igs",
+  "ref": "EC0488",
+  "moved_m": 689,
+  "src": "Idaho Geological Survey DD-1 site EC0488 \"Anaconda\" (located to within 1/4 mile; Tenmile district)",
+  "lonlat_before": [
+   -115.65878,
+   45.84347
+  ],
+  "lonlat_after": [
+   -115.66333,
+   45.83815
+  ]
+ },
+ {
+  "id": "10105750",
+  "name": "New York Mine",
+  "method": "gnis",
+  "ref": "387538",
+  "moved_m": 131,
+  "src": "USGS GNIS mine feature 387538 \"New York Mine\" (from the USGS 1:24,000 Golden topographic map)",
+  "lonlat_before": [
+   -115.67154,
+   45.83876
+  ],
+  "lonlat_after": [
+   -115.67319,
+   45.83851
+  ]
+ },
+ {
+  "id": "10071602",
+  "name": "Lone Pine Mine",
+  "method": "gnis",
+  "ref": "386006",
+  "moved_m": 198,
+  "src": "USGS GNIS mine feature 386006 \"Lone Pine Mine\" (from the USGS 1:24,000 Golden topographic map)",
+  "lonlat_before": [
+   -115.68879,
+   45.81427
+  ],
+  "lonlat_after": [
+   -115.68763,
+   45.81268
+  ]
+ },
+ {
+  "id": "10241852",
+  "name": "Victory Prospect",
+  "method": "igs",
+  "ref": "EC1440",
+  "moved_m": 30774,
+  "src": "Idaho Geological Survey DD-1 site EC1440 \"Victory Prospect\" (IGS location class: more than 1/4 mile; Tenmile district)",
+  "lonlat_before": [
+   -115.68848,
+   45.53817
+  ],
+  "lonlat_after": [
+   -115.6936,
+   45.8151
+  ]
+ },
+ {
+  "id": "10120120",
+  "name": "Unnamed",
+  "method": "plss",
+  "ref": "T27N R6E sec. 26",
+  "moved_m": 2954,
+  "src": "Centre of T27N R6E sec. 26, Boise Meridian (BLM CadNSDI PLSS), the section given in the MRDS record",
+  "lonlat_before": [
+   -115.64288,
+   45.64797
+  ],
+  "lonlat_after": [
+   -115.68008,
+   45.64287
+  ]
+ },
+ {
+  "id": "10144880",
+  "name": "Dice",
+  "method": "deq",
+  "ref": "dice",
+  "moved_m": 839,
+  "src": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table: \"Dice Mine | ... | Virginia Lode Claims Dice Virginia Christel Lake | 26N | 6E | 2 | 45.62395 | 115.687150 | NRAP\"",
+  "lonlat_before": [
+   -115.68198,
+   45.63057
+  ],
+  "lonlat_after": [
+   -115.68715,
+   45.62395
+  ]
+ },
+ {
+  "id": "10119582",
+  "name": "Buffalo Chief",
+  "method": "keep",
+  "ref": "EC0128",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0128 \"Buffalo Chief\" (IGS location class: more than 1/4 mile; Buffalo Hump district)",
+  "lonlat_before": [
+   -115.66598,
+   45.59237
+  ],
+  "lonlat_after": [
+   -115.66598,
+   45.59237
+  ]
+ },
+ {
+  "id": "10119712",
+  "name": "Colonel",
+  "method": "igs",
+  "ref": "EC0140",
+  "moved_m": 317,
+  "src": "Idaho Geological Survey DD-1 site EC0140 \"Colonel\" (located to within 1/4 mile; Buffalo Hump district)",
+  "lonlat_before": [
+   -115.68458,
+   45.57317
+  ],
+  "lonlat_after": [
+   -115.68582,
+   45.57589
+  ]
+ },
+ {
+  "id": "10119998",
+  "name": "Dobbins",
+  "method": "keep",
+  "ref": "EC0131",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0131 \"Dobbins\" (IGS location class: more than 1/4 mile; Buffalo Hump district)",
+  "lonlat_before": [
+   -115.67568,
+   45.58987
+  ],
+  "lonlat_after": [
+   -115.67568,
+   45.58987
+  ]
+ },
+ {
+  "id": "10169200",
+  "name": "Phoenix Fraction",
+  "method": "deq",
+  "ref": "ajax",
+  "moved_m": 545,
+  "src": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table: \"Ajax Mine | ... | Phoenix Group Lost Lake War Eagle Fraction Water Eagle Phoenix Ajax Ajax Fraction Phoenix Fraction Blue Rock | 26N | 6E | 23 | 45.587633 | 115.686600 | NRAP\"",
+  "lonlat_before": [
+   -115.68038,
+   45.58987
+  ],
+  "lonlat_after": [
+   -115.6866,
+   45.58763
+  ]
+ },
+ {
+  "id": "10169263",
+  "name": "Atlas",
+  "method": "deq",
+  "ref": "atlas",
+  "moved_m": 450,
+  "src": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table: \"Atlas Mine and Mill | ... | Fortune Deposit General Armstrong Fortune Monterey Baltic CBDK Atlas Lode | 26N | 6E | 11, 14 | 45.592433 | 115.68485 | NRAP\"",
+  "lonlat_before": [
+   -115.68038,
+   45.58987
+  ],
+  "lonlat_after": [
+   -115.68485,
+   45.59243
+  ]
+ },
+ {
+  "id": "10169452",
+  "name": "Lost Lake",
+  "method": "deq",
+  "ref": "ajax",
+  "moved_m": 1614,
+  "src": "Idaho DEQ, Buffalo Hump Mining District Preliminary Assessment and Site Inspection Report (Feb 2011), site table: \"Ajax Mine | ... | Phoenix Group Lost Lake War Eagle Fraction Water Eagle Phoenix Ajax Ajax Fraction Phoenix Fraction Blue Rock | 26N | 6E | 23 | 45.587633 | 115.686600 | NRAP\"",
+  "lonlat_before": [
+   -115.68458,
+   45.57317
+  ],
+  "lonlat_after": [
+   -115.6866,
+   45.58763
+  ]
+ },
+ {
+  "id": "10193162",
+  "name": "California",
+  "method": "keep",
+  "ref": "EC0137",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0137 \"California\" (IGS location class: more than 1/4 mile; Buffalo Hump district)",
+  "lonlat_before": [
+   -115.66708,
+   45.58127
+  ],
+  "lonlat_after": [
+   -115.66708,
+   45.58127
+  ]
+ },
+ {
+  "id": "10071656",
+  "name": "Slip Easy Mine",
+  "method": "gnis",
+  "ref": "390629",
+  "moved_m": 286,
+  "src": "USGS GNIS mine feature 390629 \"Slip Easy Mine\" (from the USGS 1:24,000 Dixie topographic map)",
+  "lonlat_before": [
+   -115.45907,
+   45.56877
+  ],
+  "lonlat_after": [
+   -115.46235,
+   45.56991
+  ]
+ },
+ {
+  "id": "10071659",
+  "name": "Dixie Queen Deposit",
+  "method": "gnis",
+  "ref": "380649",
+  "moved_m": 531,
+  "src": "USGS GNIS mine feature 380649 \"Dixie Queen Mine (historical)\" (from the USGS 1:24,000 Dixie topographic map)",
+  "lonlat_before": [
+   -115.47657,
+   45.54927
+  ],
+  "lonlat_after": [
+   -115.47096,
+   45.54657
+  ]
+ },
+ {
+  "id": "10071664",
+  "name": "Black Diamond Mine",
+  "method": "gnis",
+  "ref": "377745",
+  "moved_m": 109,
+  "src": "USGS GNIS mine feature 377745 \"Black Diamond Mine\" (from the USGS 1:24,000 Dixie topographic map)",
+  "lonlat_before": [
+   -115.45377,
+   45.53157
+  ],
+  "lonlat_after": [
+   -115.45262,
+   45.53102
+  ]
+ },
+ {
+  "id": "10071666",
+  "name": "Robinson Dike Mine",
+  "method": "gnis",
+  "ref": "389456",
+  "moved_m": 180,
+  "src": "USGS GNIS mine feature 389456 \"Robinson Dike Mine\" (from the USGS 1:24,000 Dixie topographic map)",
+  "lonlat_before": [
+   -115.47267,
+   45.52377
+  ],
+  "lonlat_after": [
+   -115.47096,
+   45.52269
+  ]
+ },
+ {
+  "id": "10168926",
+  "name": "Ontario",
+  "method": "gnis",
+  "ref": "387968",
+  "moved_m": 223,
+  "src": "USGS GNIS mine feature 387968 \"Ontario Mine\" (from the USGS 1:24,000 Dixie topographic map)",
+  "lonlat_before": [
+   -115.46767,
+   45.54267
+  ],
+  "lonlat_after": [
+   -115.46707,
+   45.54463
+  ]
+ },
+ {
+  "id": "10169314",
+  "name": "Idaho Comstock",
+  "method": "gnis",
+  "ref": "379607",
+  "moved_m": 1703,
+  "src": "USGS GNIS mine feature 379607 \"Comstock Mine\" (from the USGS 1:24,000 Dixie topographic map)",
+  "lonlat_before": [
+   -115.43157,
+   45.52207
+  ],
+  "lonlat_after": [
+   -115.45207,
+   45.51685
+  ]
+ },
+ {
+  "id": "10193042",
+  "name": "Lola",
+  "method": "keep",
+  "ref": "EC0164",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0164 \"Lola\" (IGS location class: more than 1/4 mile; Dixie (Idaho County) district)",
+  "lonlat_before": [
+   -115.46677,
+   45.57597
+  ],
+  "lonlat_after": [
+   -115.46677,
+   45.57597
+  ]
+ },
+ {
+  "id": "10216581",
+  "name": "Utopia",
+  "method": "gnis",
+  "ref": "381503",
+  "moved_m": 596,
+  "src": "USGS GNIS mine feature 381503 \"Eutopia Mine\" (from the USGS 1:24,000 Silver Spur Ridge topographic map)",
+  "lonlat_before": [
+   -115.54518,
+   45.59877
+  ],
+  "lonlat_after": [
+   -115.55041,
+   45.60268
+  ]
+ },
+ {
+  "id": "10192480",
+  "name": "Sweet Baby Bagely Placer",
+  "method": "igs",
+  "ref": "EC1413",
+  "moved_m": 184,
+  "src": "Idaho Geological Survey DD-1 site EC1413 \"Sweet Baby Bagely Placer\" (located to within 1/4 mile; no district)",
+  "lonlat_before": [
+   -115.39707,
+   45.60657
+  ],
+  "lonlat_after": [
+   -115.39603,
+   45.60806
+  ]
+ },
+ {
+  "id": "10144612",
+  "name": "Toby",
+  "method": "keep",
+  "ref": "EC0081",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0081 \"Toby\" (IGS location class: more than 1/4 mile; Orogrande district)",
+  "lonlat_before": [
+   -115.53208,
+   45.74097
+  ],
+  "lonlat_after": [
+   -115.53208,
+   45.74097
+  ]
+ },
+ {
+  "id": "10192388",
+  "name": "Little Butte",
+  "method": "keep",
+  "ref": "EC0038",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0038 \"Deadwood Canyon\" (IGS location class: more than 1/4 mile; Elk City district)",
+  "lonlat_before": [
+   -115.43068,
+   45.81657
+  ],
+  "lonlat_after": [
+   -115.43068,
+   45.81657
+  ]
+ },
+ {
+  "id": "10193032",
+  "name": "Little Occo",
+  "method": "igs",
+  "ref": "EC0084",
+  "moved_m": 243,
+  "src": "Idaho Geological Survey DD-1 site EC0084 \"Little Occo\" (located to within 1/4 mile; Orogrande district)",
+  "lonlat_before": [
+   -115.53488,
+   45.73517
+  ],
+  "lonlat_after": [
+   -115.53276,
+   45.73677
+  ]
+ },
+ {
+  "id": "10266558",
+  "name": "Parr",
+  "method": "keep",
+  "ref": "EC0523",
+  "moved_m": 0,
+  "src": "USGS MRDS coordinates, which match Idaho Geological Survey DD-1 site EC0523 \"Parr\" (IGS location class: more than 1/4 mile; no district)",
+  "lonlat_before": [
+   -115.42018,
+   45.91597
+  ],
+  "lonlat_after": [
+   -115.42018,
+   45.91597
+  ]
+ },
+ {
+  "id": "10289285",
+  "name": "Red River Rock Quarry",
+  "method": "approx",
+  "ref": null,
+  "moved_m": 0,
+  "src": "Not resolved: Unresolved. The record says T28N R9E sec. 34 (by the Red River Ranger Station), but the MRDS point is 5.8 km east in T28N R10E sec. 32. Neither spot matches the record's 1,605 m elevation (the point is at 1,878 m, the section centre at 1,341 m), and no topo, IGS or DEQ record names this quarry.",
+  "lonlat_before": [
+   -115.25657,
+   45.71458
+  ],
+  "lonlat_after": [
+   -115.25657,
+   45.71458
+  ]
+ }
+]

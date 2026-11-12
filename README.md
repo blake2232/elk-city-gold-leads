@@ -31,11 +31,13 @@ URL options: `?nointro=1`, `?on=sma,mlrs`, `?off=terr`, `?shot=target&n=1` (also
 `build.py` reads the Elk City folders in `/workspace` (`elk-city-prospect`, `elk_city_gold`, `elk-city-geology`) and the statewide Idaho BLM SMA data, and writes `data/*.js` and `img/`.
 Needs shapely, rasterio, pyproj, Pillow. Then `python3 build.py`.
 
-`tools/fetch_refs.py` caches the independent location references in `tools/ref/` (USGS GNIS names, BLM PLSS sections). build.py uses them to anchor every hand-placed marker and to check MRDS points.
+`tools/fetch_refs.py` caches the independent location references in `tools/ref/`: USGS GNIS names (current and the 2021 file that still has topo-map mine labels), BLM PLSS sections and protraction blocks, the Idaho Geological Survey DD-1 mines database, USGS 3DEP elevations at candidate spots, and Idaho DEQ Preliminary Assessment GPS positions (`deq_locations.json`, transcribed with the quote). build.py uses them to anchor every hand-placed marker and to check and place MRDS points.
 
 ## Location checks (Nov 2026)
 - District markers and old-report leads are no longer typed coordinates. Each is anchored by name or ID to a USGS GNIS feature or an MRDS record, and the anchor is shown in its popup. The Crooked River (IC-7023) and upper Newsome Creek leads also draw their reach on the NHD stream line.
-- MRDS points are never moved. Each is tested against the PLSS section in its own record and its own "N mi DIR of TOWN" text. Points that disagree by more than about 1 to 1.5 km, and district-level records, get an "Approx. location" badge with the reason.
+- Each MRDS point is tested against the PLSS section in its own record and its own "N mi DIR of TOWN" text. Every record that fails (55) has a decision in `RELOC` in build.py. It goes to an Idaho DEQ field GPS fix, a USGS topo-map mine label, or an IGS DD-1 site located to within 1/4 mile. If none of those exist, it goes to the centre of its own PLSS section when another source agrees (written location, IGS, or record elevation). It stays at the MRDS point only when the record's PLSS is a township-level placeholder or a mis-keyed township and IGS agrees. Each popup shows "Located by" and "Why here". `tools/relocations.json` lists every move.
+- A second pass moves 11 more records that passed the checks but sit more than 800 m from the IGS or topo position of the same mine inside their own section (`tools/refinements.json`).
+- The 6 district-level MRDS records sit on their district marker and are listed in its popup, not drawn as mine pins.
 - The score and frontier overlays are warped to Web Mercator, which removes a drift of about 15 m mid-image.
 
 ## Verify
@@ -45,6 +47,6 @@ Needs shapely, rasterio, pyproj, Pillow. Then `python3 build.py`.
 - Screening only. No grade, tonnage or production data exist for any target.
 - Most high scores are historic workings. The realistic play is brownfield benches and paleochannels.
 - Suction dredging is closed on all South Fork tributaries and below Harpster Bridge. Check the current IDWR/DEQ/USFS rules, and whether anything changed for 2027.
-- Land status is generalized. "Private / unknown" is not confirmed private. MLRS polygons are PLSS-approximate. District markers sit at a GNIS town or stream mouth, not a surveyed district centre. About 50 MRDS records are flagged where their own data disagree.
+- Land status is generalized. "Private / unknown" is not confirmed private. MLRS polygons are PLSS-approximate. District markers sit at a GNIS town or stream mouth, not a surveyed district centre. One MRDS record (Red River Rock Quarry) is still approximate: no source agrees with either its point or its section. 10 kept records carry a "Low precision" badge because USGS rates them to +/-5 to 10 km.
 
 Basemaps © Esri and contributors. Data sources are listed in the app (Rules and History tabs).
