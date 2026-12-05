@@ -23,9 +23,11 @@ Repo: https://github.com/blake2232/elk-city-gold-leads (served by GitHub Pages f
 python3 -m http.server 8000
 # open http://localhost:8000/
 ```
-It needs http (not file://) for fonts and data scripts. Basemaps (Esri) and shaded relief need internet; all project data is bundled.
+It needs http (not file://) for fonts and data scripts. Basemaps and shaded relief need internet; all project data is bundled.
 
-URL options: `?nointro=1`, `?on=sma,mlrs`, `?off=terr`, `?shot=target&n=1` (also `layers|leads|history|district&id=red-river|rules`).
+Basemaps: Dark and Topo (Esri), **Satellite** (Esri World Imagery, native to zoom 19 around Elk City; the map overzooms one step to 20). **Clarity** (older Esri World Imagery Clarity snapshot, native to zoom 18; often crisper, sometimes still snowy). **Hybrid** (Esri imagery plus place and road names). USGS Imagery Only tiles stop at zoom 16 here, and USGS NAIP Plus exportImage was too unreliable (blank tiles on 502/504) to ship as a basemap. Google imagery is not used (terms do not allow it as a free basemap).
+
+URL options: `?nointro=1`, `?base=sat` (also `clarity|hybrid|topo|dark`), `?on=sma,mlrs`, `?off=terr`, `?shot=target&n=1` (also `layers|leads|history|district&id=red-river|rules`).
 
 ## Rebuild the data bundle
 `build.py` reads the Elk City folders in `/workspace` (`elk-city-prospect`, `elk_city_gold`, `elk-city-geology`) and the statewide Idaho BLM SMA data, and writes `data/*.js` and `img/`.

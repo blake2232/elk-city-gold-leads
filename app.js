@@ -20,12 +20,20 @@ const LAND_TXT = { USFS: 'USFS', BLM: 'BLM', State: 'State', Private: 'Private /
 const landBadge = (x) => { const c = landCls(x); return `<span class="badge b-${c}">${LAND_TXT[c]}</span>`; };
 
 /* ---------- basemaps ---------- */
+/* Satellite = Esri World Imagery. Native tiles around Elk City go to z19; z20 is a
+   "Map data not yet available" placeholder, so source maxzoom is 19 and the map
+   may overzoom one step to 20. Clarity is the older Esri snapshot, native to z18.
+   Hybrid is Esri imagery plus place and road labels. */
+const ESRI_WORLD = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const BASES = {
   dark: { name: 'Dark', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'], max: 16, attr: 'Esri, HERE, Garmin, © OpenStreetMap contributors' },
   topo: { name: 'Topo', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'], max: 17, attr: 'Esri, USGS, NOAA, HERE, Garmin' },
-  sat: { name: 'Satellite', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], max: 17, attr: 'Esri, Maxar, Earthstar Geographics' },
+  sat: { name: 'Satellite', tiles: [ESRI_WORLD], max: 19, attr: 'Esri, Vantor, Earthstar Geographics, and the GIS User Community' },
+  clarity: { name: 'Clarity', tiles: ['https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], max: 18, attr: 'Esri World Imagery (Clarity)' },
+  hybrid: { name: 'Hybrid', tiles: [ESRI_WORLD], max: 19, labels: true, attr: 'Esri, Vantor, Earthstar Geographics, and the GIS User Community' },
 };
-let base = localStorage.getItem('ecg-base') || 'dark';
+const params0 = new URLSearchParams(location.search);
+let base = params0.get('base') || localStorage.getItem('ecg-base') || 'dark';
 if (!BASES[base]) base = 'dark';
 const baseUrl = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
 const style = {
@@ -35,15 +43,24 @@ const style = {
   layers: [],
 };
 style.sources.darkref = { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16 };
+style.sources.places = { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 16, attribution: 'Esri' };
+style.sources.roads = { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19, attribution: 'Esri' };
+const labOn = !!(BASES[base] && BASES[base].labels);
 style.layers = [...Object.keys(BASES).map((k) => ({ id: 'base-' + k, type: 'raster', source: k, layout: { visibility: k === base ? 'visible' : 'none' } })),
-  { id: 'base-darkref', type: 'raster', source: 'darkref', layout: { visibility: base === 'dark' ? 'visible' : 'none' } }];
-const map = new maplibregl.Map({ container: 'map', style, bounds: [[-115.80, 45.62], [-115.22, 45.98]], fitBoundsOptions: { padding: { top: 70, bottom: 90, left: 10, right: 10 } }, minZoom: 6, maxZoom: 18, attributionControl: { compact: true }, hash: false });
+  { id: 'base-darkref', type: 'raster', source: 'darkref', layout: { visibility: base === 'dark' ? 'visible' : 'none' } },
+  { id: 'base-places', type: 'raster', source: 'places', layout: { visibility: labOn ? 'visible' : 'none' } },
+  { id: 'base-roads', type: 'raster', source: 'roads', layout: { visibility: labOn ? 'visible' : 'none' } }];
+const map = new maplibregl.Map({ container: 'map', style, bounds: [[-115.80, 45.62], [-115.22, 45.98]], fitBoundsOptions: { padding: { top: 70, bottom: 90, left: 10, right: 10 } }, minZoom: 6, maxZoom: 20, attributionControl: { compact: true }, hash: false });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 map.touchZoomRotate.disableRotation(); map.dragRotate.disable();
 function setBase(k) {
+  if (!BASES[k]) return;
   base = k; localStorage.setItem('ecg-base', k);
   for (const id of Object.keys(BASES)) map.setLayoutProperty('base-' + id, 'visibility', id === k ? 'visible' : 'none');
   map.setLayoutProperty('base-darkref', 'visibility', k === 'dark' ? 'visible' : 'none');
+  const showLab = !!BASES[k].labels;
+  map.setLayoutProperty('base-places', 'visibility', showLab ? 'visible' : 'none');
+  map.setLayoutProperty('base-roads', 'visibility', showLab ? 'visible' : 'none');
   $('#base-name').textContent = BASES[k].name;
 }
 
@@ -343,6 +360,7 @@ function renderTargets() {
 function renderLayers() {
   let h = `<div class="hd"><div class="t"><h2>Layers</h2><div class="sub">Heavy layers load on first use</div></div><button class="close" data-close aria-label="Close">✕</button></div>`;
   h += `<div class="seg" id="seg">${Object.entries(BASES).map(([k, b]) => `<button data-b="${k}" class="${k === base ? 'on' : ''}">${b.name}</button>`).join('')}</div>`;
+  h += `<p class="mini">Satellite is current Esri imagery, sharp to zoom 19 (one more overzoom step to 20). Clarity is an older Esri snapshot that is often crisper and may still show late snow in the high country. Hybrid adds place and road names.</p>`;
   for (const L of LAYERS) {
     if (L.grp) { h += `<div class="lay grp"><b>${esc(L.grp)}</b></div>`; continue; }
     h += `<label class="lay"><span class="sw" style="background:${L.color}"></span><span class="lt">${esc(L.label)}<small>${esc(L.note)}</small></span><span class="tg"><input type="checkbox" data-l="${L.id}" ${vis[L.id] ? 'checked' : ''}><i></i></span></label>`;
@@ -377,7 +395,7 @@ function renderRules() {
     `</ul><button class="btn docbtn" data-doc="southfork">📄 Full South Fork write-up (with source links)</button></div></details>` +
     `<details class="dd"><summary>Land status, private land &amp; claims</summary><div class="in"><ul class="facts2"><li>Land status uses the BLM Surface Management Agency layer (USFS / BLM / State / Private-or-unknown). It is generalized: "Private / unknown" means not federal or state in that layer, <b>not</b> confirmed private ownership. Verify with county records and the managing agency.</li><li>Claim polygons are BLM MLRS records geocoded to PLSS sections or quarter-sections. They are approximations, not surveyed claim lines, and some claims are missing ${S('SF')}. A site inside a polygon may be claimed by someone else.</li><li>An IDWR permit does not allow access to private lands or another person's claim. Check the MLRS system and the county before staking or digging ${S('SF')}.</li><li>${C.sites.filter((s) => s.wild).length} MRDS gold sites fall inside wilderness polygons (Frank Church–River of No Return or Gospel-Hump) in this app's land layer — check status and access with the Forest Service.</li></ul></div></details>` +
     `<details class="dd"><summary>Known gaps in this app</summary><div class="in"><ul class="facts2"><li>District markers are approximate and district boundaries are not mapped. "American River" is not a formal district in the source files.</li><li>${C.sites.filter((s) => s.t === 'Not typed').length} of the ${C.sites.length} gold sites have no deposit type in the source CSV.</li><li>The 2026 biological-opinion outcome, the final 2024 IDG370000 permit PDF and an IDFG wildlife-area page were not found by the research.</li><li>Basemap and shaded-relief tiles need an internet connection; all project data is bundled in the app.</li></ul></div></details>` +
-    `<details class="dd"><summary>Terms &amp; disclaimer</summary><div class="in"><p class="mini">Information only, compiled from public sources, provided as-is with no warranty. Not legal, survey or mining advice. Respect private property, claims, Forest Service rules, fish and wildlife regulations. You are responsible for verifying the status and legality of any activity. Basemaps © Esri and contributors; hillshade © Esri. Source data: USGS MRDS, BLM SMA and MLRS, IGS, USFS, Idaho DEQ/IDWR documents as cited.</p></div></details>` +
+    `<details class="dd"><summary>Terms &amp; disclaimer</summary><div class="in"><p class="mini">Information only, compiled from public sources, provided as-is with no warranty. Not legal, survey or mining advice. Respect private property, claims, Forest Service rules, fish and wildlife regulations. You are responsible for verifying the status and legality of any activity. Basemaps © Esri and contributors (World Imagery, Clarity, topo, dark canvas, labels); hillshade © Esri. Source data: USGS MRDS, BLM SMA and MLRS, IGS, USFS, Idaho DEQ/IDWR documents as cited.</p></div></details>` +
     `<div class="btns"><button class="btn" data-tab-go="history">District history</button><button class="btn" data-tab-go="layers">Layers</button></div>`;
 }
 function render() {
@@ -506,5 +524,5 @@ function applyShot() {
   else if (s === 'rules') { setTab('rules'); go({ name: 'rules' }); }
   if (P.get('full')) sheet.classList.add('full');
 }
-window.ECG = { map, LAYERS, vis, ensure, toggleLayer, items, select, ADDERS, added };
+window.ECG = { map, LAYERS, vis, ensure, toggleLayer, items, select, ADDERS, added, setBase, BASES };
 })();
